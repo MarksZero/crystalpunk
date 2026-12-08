@@ -1,0 +1,37 @@
+{
+  "starting_equipment": [
+    "Dos armas con las que seas competente, o un arma y un escudo si eres competente.",
+    "Una armadura con la que seas competente, si corresponde.",
+    "Un foco de lanzamiento que puedas usar, si corresponde.",
+    "Dos gear packs entregados por tu background y un set de Casual Gear.",
+    "Un gem case con 1d100 x 5 gp.",
+    "Magic items iniciales: meeting stone, bag of holding y un common magic item no consumible."
+  ],
+  "gear_pack_limit": {
+    "default": 2,
+    "strength_13_or_higher": 3,
+    "casual_gear_counts": false
+  },
+  "weapon_prices": {
+    "simple_melee": "5-25 gp",
+    "simple_ranged": "25-50 gp",
+    "martial_melee": "50-100 gp",
+    "martial_ranged": "100-200 gp"
+  },
+  "armor_prices": {
+    "light": "50 gp",
+    "medium": "100 gp",
+    "heavy": "300 gp",
+    "shield": "50 gp"
+  },
+  "weapon_properties": {
+    "arcanic": "Disparo arcano a distancia sin munición; usa el rango indicado. No cuenta como mágico para superar resistencias salvo que el arma sea mágica.",
+    "close-quarters": "No tienes desventaja al atacar a distancia contra objetivos a 5 pies.",
+    "defender": "Cuenta como escudo y otorga +1 CA. Solo puedes beneficiarte de un arma defender o escudo a la vez.",
+    "pierce": "Ataque de dispersión en una línea de 1 pie de ancho.",
+    "burst": "Ataque de dispersión en un cubo de 10 pies.",
+    "erupt": "Ataque de dispersión en un cono de 15 pies.",
+    "cleave": "Ataque de dispersión contra criaturas elegidas dentro de 5 pies."
+  },
+  "spread_attack_dc": "8 + modificador normal de ataque del arma"
+}

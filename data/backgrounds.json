@@ -1,0 +1,898 @@
+[
+  {
+    "name": "Academic",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 88,
+    "summary": "Investigador, profesor, estudiante avanzado o autodidacta obsesionado con el conocimiento.",
+    "skill_proficiencies": [],
+    "skill_choices": [
+      {
+        "count": 2,
+        "options": [
+          "Arcana",
+          "History",
+          "Nature",
+          "Religion"
+        ]
+      }
+    ],
+    "tool_proficiencies": [],
+    "languages": [
+      "any two"
+    ],
+    "optional_cantrips": [
+      "Search*",
+      "Inscribe*"
+    ],
+    "optional_spells": [
+      "Imbue Knowledge*"
+    ],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Savant",
+      "summary": "Tiendes a recordar información de áreas que has estudiado, o sabes dónde conseguirla."
+    }
+  },
+  {
+    "name": "Artist",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 88,
+    "summary": "Creador apasionado: pintor, escritor, músico, performer u otro artista urbano/futurista.",
+    "skill_proficiencies": [
+      "Perception"
+    ],
+    "skill_choices": [
+      {
+        "count": 1,
+        "options": [
+          "Performance",
+          "Sleight of Hand",
+          "Acrobatics"
+        ]
+      }
+    ],
+    "tool_proficiencies": [
+      "Artist's tools",
+      "one musical instrument"
+    ],
+    "languages": [],
+    "optional_cantrips": [
+      "Guidance"
+    ],
+    "optional_spells": [
+      "Holographic Image*"
+    ],
+    "gear_packs": [
+      "artist's tools or performer's kit",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Virtuoso",
+      "summary": "Tu talento artístico puede abrirte puertas, generar interés o darte influencia entre quienes valoran tu obra."
+    }
+  },
+  {
+    "name": "Celebrity",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 89,
+    "summary": "Famoso en moda, música, arcanoradio u otro medio. Tu reputación te precede.",
+    "skill_proficiencies": [
+      "Performance",
+      "Persuasion"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "Cosmetics kit or one musical instrument"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [
+      "Find Familiar",
+      "Alter Self"
+    ],
+    "gear_packs": [
+      "cosmetics kit or performer's kit",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Popularity",
+      "summary": "Algunas personas te reconocen; esto puede abrirte acceso a clubes, fiestas privadas o fans influyentes."
+    }
+  },
+  {
+    "name": "Cultist",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 89,
+    "summary": "Miembro de uno de los siete cultos corporativos que gobiernan Prismatic Falls.",
+    "skill_proficiencies": [
+      "Religion"
+    ],
+    "skill_choices": [
+      {
+        "count": 1,
+        "options": [
+          "Deception",
+          "Intimidation",
+          "Persuasion"
+        ]
+      }
+    ],
+    "tool_proficiencies": [],
+    "languages": [
+      "Celestial",
+      "one other of your choice"
+    ],
+    "optional_cantrips": [
+      "Thaumaturgy"
+    ],
+    "optional_spells": [
+      "Binding Contract*"
+    ],
+    "gear_packs": [
+      "prayer gear",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Corporate",
+      "summary": "Conoces el ambiente corporativo-religioso, saludos, rituales y dobles intenciones de los cultos."
+    },
+    "choices": [
+      {
+        "name": "Cult",
+        "options_source": "Cults of Prismatic Falls, page 137"
+      }
+    ]
+  },
+  {
+    "name": "Criminal",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 89,
+    "summary": "Delincuente urbano con contactos en el bajo mundo.",
+    "skill_proficiencies": [
+      "Deception"
+    ],
+    "skill_choices": [
+      {
+        "count": 1,
+        "options": [
+          "Stealth",
+          "Sleight of Hand",
+          "Streetwise"
+        ]
+      }
+    ],
+    "tool_proficiencies": [
+      "Thieves' tools",
+      "disguise kit or poisoner's kit"
+    ],
+    "languages": [],
+    "optional_cantrips": [
+      "Minor Illusion"
+    ],
+    "optional_spells": [
+      "Disguise Self",
+      "Knock",
+      "Mute*",
+      "Invisibility",
+      "Pass without Trace"
+    ],
+    "gear_packs": [
+      "thieves' tools",
+      "disguise kit or poisoner's kit",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Criminal Network",
+      "summary": "Conoces actores importantes del crimen y puedes obtener información o servicios ilegales."
+    },
+    "variants": [
+      {
+        "name": "Outlaw",
+        "summary": "Versión del Scorching Frontier.",
+        "replace": "Replace Deception proficiency with Intimidation."
+      }
+    ]
+  },
+  {
+    "name": "Dealer",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 89,
+    "summary": "Vendedor de narcóticos mundanos o arcanos; conocedor de sustancias, efectos y mercados turbios.",
+    "skill_proficiencies": [
+      "Nature",
+      "Streetwise"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "Alchemist's supplies",
+      "chemist's tools"
+    ],
+    "languages": [],
+    "optional_cantrips": [],
+    "optional_spells": [
+      "Binding Contract*"
+    ],
+    "gear_packs": [
+      "alchemist's supplies",
+      "chemist's tools",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Shady Dealer",
+      "summary": "Sabes detectar consumo, ubicar sustancias y entender los efectos de drogas comunes."
+    }
+  },
+  {
+    "name": "Detective",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 90,
+    "summary": "Investigador privado, policía detective o vigilante que busca verdades incómodas.",
+    "skill_proficiencies": [
+      "Insight",
+      "Investigation"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [],
+    "languages": [
+      "any two"
+    ],
+    "optional_cantrips": [
+      "Search*",
+      "Snapshot"
+    ],
+    "optional_spells": [
+      "Reveal Secrets*",
+      "Zone of Truth",
+      "Visions of Old*",
+      "Speak with Dead"
+    ],
+    "gear_packs": [
+      "investigation gear",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Hard-Boiled",
+      "summary": "Tienes instinto para detectar historias sospechosas y es difícil manipularte emocionalmente con palabras."
+    }
+  },
+  {
+    "name": "Driver",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 90,
+    "summary": "Piloto, corredor, taxista o entusiasta de vehículos terrestres, acuáticos o aéreos.",
+    "skill_proficiencies": [
+      "Streetwise",
+      "Navigation"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "any two vehicle types"
+    ],
+    "languages": [],
+    "optional_cantrips": [],
+    "optional_spells": [],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Vehicle Enthusiast",
+      "summary": "Conoces vehículos, sus usos, reparaciones, tiendas y posibles descuentos."
+    }
+  },
+  {
+    "name": "Explorer",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 90,
+    "summary": "Viajero de tierras remotas, buscador de ruinas, secretos y peligros fuera de la civilización.",
+    "skill_proficiencies": [
+      "Nature",
+      "Navigation"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "one vehicle type"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [],
+    "gear_packs": [
+      "pathfinding gear",
+      "survival gear",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Survivor",
+      "summary": "Sabes sobrevivir y ayudar a otros en lugares peligrosos, usando técnicas primitivas para la civilización moderna."
+    },
+    "variants": [
+      {
+        "name": "Tribe Member",
+        "summary": "Origen en tierras remotas como el Overgrowth.",
+        "replace": "Replace vehicle proficiency with one exotic language."
+      }
+    ]
+  },
+  {
+    "name": "Fixer",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 90,
+    "summary": "Intermediario, broker de información y organizador de misiones entre clientes, criminales y cultos.",
+    "skill_proficiencies": [
+      "Persuasion",
+      "Streetwise"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [],
+    "languages": [
+      "two of your choice"
+    ],
+    "optional_cantrips": [
+      "Search*"
+    ],
+    "optional_spells": [],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Connections",
+      "summary": "Tus contactos pueden ayudarte a conseguir misiones, información de empleadores o datos sobre facciones."
+    }
+  },
+  {
+    "name": "Law Enforcement",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 90,
+    "summary": "Miembro de la policía de Prismatic Falls o autoridad marcial equivalente.",
+    "skill_proficiencies": [
+      "Athletics",
+      "Perception"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [],
+    "languages": [
+      "any two"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [
+      "Command",
+      "Compelled Duel",
+      "Hold Person"
+    ],
+    "gear_packs": [
+      "enforcement gear",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Vigilant",
+      "summary": "Tienes olfato para detectar actividad criminal y tus contactos pueden darte cierta leniencia ante delitos menores."
+    },
+    "variants": [
+      {
+        "name": "Knight",
+        "summary": "Versión ligada al Shattered Empire y a un código de honor."
+      }
+    ]
+  },
+  {
+    "name": "Manaslave",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 91,
+    "summary": "Trabajador explotado de las fábricas de mana de los slums, pagado por drenar su propia energía.",
+    "skill_proficiencies": [
+      "Arcana",
+      "Persuasion"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "Runetech tools"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Companions",
+      "summary": "Otros trabajadores pobres pueden ayudarte de formas pequeñas pero leales."
+    }
+  },
+  {
+    "name": "Media",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 91,
+    "summary": "Periodista, reportero o broadcaster que persigue historias y transmite la verdad.",
+    "skill_proficiencies": [
+      "Persuasion",
+      "Insight"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [],
+    "languages": [
+      "two of your choice"
+    ],
+    "optional_cantrips": [
+      "Inscribe*",
+      "Snapshot*"
+    ],
+    "optional_spells": [
+      "Find Familiar"
+    ],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "The Scoop",
+      "summary": "Sabes dónde buscar rumores, pistas y personas interesantes para una historia."
+    }
+  },
+  {
+    "name": "Mechanic",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 91,
+    "summary": "Constructor y reparador de maquinaria arcana, runas, cristales y baterías de alma.",
+    "skill_proficiencies": [
+      "Arcana",
+      "Sleight of Hand"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "Runetech tools",
+      "tinker's tools or thieves' tools"
+    ],
+    "languages": [],
+    "optional_cantrips": [],
+    "optional_spells": [
+      "Identify",
+      "Break/Repair*"
+    ],
+    "gear_packs": [
+      "runetech tools",
+      "tinker's tools or thieves' tools",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Runesmith",
+      "summary": "Comprendes dispositivos arcanos, fallas de máquinas mágicas y lugares donde comprar o reparar equipo."
+    }
+  },
+  {
+    "name": "Mercenary",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 91,
+    "summary": "Freelancer armado, guardaespaldas, infiltrador o ejecutor de contratos peligrosos.",
+    "skill_proficiencies": [],
+    "skill_choices": [
+      {
+        "count": 2,
+        "options": [
+          "Acrobatics",
+          "Athletics",
+          "Intimidation",
+          "Perception",
+          "Stealth",
+          "Streetwise"
+        ]
+      }
+    ],
+    "tool_proficiencies": [
+      "one vehicle type or thieves' tools"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [],
+    "gear_packs": [
+      "pathfinding gear or thieves' tools",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Freelancer",
+      "summary": "Tienes conexiones con mercenarios y fixers que pueden recomendarte trabajos o darte información oscura."
+    }
+  },
+  {
+    "name": "Medic",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 92,
+    "summary": "Médico de campo o primer respondedor en incidentes violentos.",
+    "skill_proficiencies": [
+      "Medicine",
+      "Perception"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "chemist's tools or poisoner's kit"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [
+      "Spare the Dying"
+    ],
+    "optional_spells": [
+      "Cure Wounds"
+    ],
+    "gear_packs": [
+      "medical gear",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Emergency Service",
+      "summary": "Sabes dónde conseguir curación mágica o resurrección, y puedes negociar mejor sus costos."
+    }
+  },
+  {
+    "name": "Punk",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 92,
+    "summary": "Creciste en las calles entre pandillas, tiroteos y vida de alto riesgo.",
+    "skill_proficiencies": [
+      "Streetwise",
+      "Intimidation"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "Thieves' tools",
+      "one vehicle type"
+    ],
+    "languages": [],
+    "optional_cantrips": [],
+    "optional_spells": [],
+    "gear_packs": [
+      "thieves' tools",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Street Kid",
+      "summary": "Conoces pandillas, jerga callejera y puedes conseguir favores en la calle, normalmente a cambio de algo."
+    }
+  },
+  {
+    "name": "Runner",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 92,
+    "summary": "Agente especializado en explorar Soulspace y el Plano Etéreo para recuperar información.",
+    "skill_proficiencies": [
+      "Acrobatics",
+      "Stealth"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [],
+    "languages": [
+      "two of your choice"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [
+      "Jump",
+      "Ethereal Jaunt*"
+    ],
+    "gear_packs": [
+      "pathfinding gear",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Ethereal Scout",
+      "summary": "Conoces cómo moverte por Soulspace y dónde conseguir el servicio de ethereal jaunt."
+    }
+  },
+  {
+    "name": "Sentinel",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 92,
+    "summary": "Defensor contra living nightmares o, como variante, cazador de demonios del desierto.",
+    "skill_proficiencies": [
+      "Perception",
+      "Religion"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [],
+    "languages": [
+      "two of your choice"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [
+      "Detect Evil and Good",
+      "Protection from Evil and Good"
+    ],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Void Hunter",
+      "summary": "Sabes rastrear criaturas de pesadilla, seguir pistas relacionadas y entender su comportamiento general."
+    },
+    "variants": [
+      {
+        "name": "Demon Hunter",
+        "summary": "Variante centrada en capturar demonios en el desierto.",
+        "replace": "Choose Infernal for one of the two granted languages."
+      }
+    ]
+  },
+  {
+    "name": "Shaman",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 92,
+    "summary": "Protector de marginados, guía espiritual o curandero de slums y lugares necesitados.",
+    "skill_proficiencies": [],
+    "skill_choices": [
+      {
+        "count": 2,
+        "options": [
+          "Religion",
+          "Medicine",
+          "Nature",
+          "Navigation"
+        ]
+      }
+    ],
+    "tool_proficiencies": [
+      "alchemist's supplies or chemist's tools"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [
+      "Spare the Dying"
+    ],
+    "optional_spells": [
+      "Protection from Evil and Good",
+      "Augury",
+      "Lesser Restoration"
+    ],
+    "gear_packs": [
+      "alchemist's supplies or chemist's tools",
+      "one other pack of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Returning the Favor",
+      "summary": "Personas a quienes ayudaste pueden devolverte favores modestos cuando lo necesites."
+    }
+  },
+  {
+    "name": "Vagrant",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 93,
+    "summary": "Habitante pobre o casi sin hogar de los slums de Prismatic Falls.",
+    "skill_proficiencies": [
+      "Streetwise",
+      "Navigation"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "any one of your choice"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [],
+    "optional_spells": [],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Slum Secrets",
+      "summary": "Conoces pasajes, escondites y personas útiles en las entrañas de la ciudad."
+    }
+  },
+  {
+    "name": "Vendor",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 93,
+    "summary": "Vendedor, dueño de tienda, bartender o comerciante con talento para negociar.",
+    "skill_proficiencies": [
+      "Persuasion",
+      "Insight"
+    ],
+    "skill_choices": [],
+    "tool_proficiencies": [
+      "any one of your choice"
+    ],
+    "languages": [
+      "one of your choice"
+    ],
+    "optional_cantrips": [
+      "Prestidigitation"
+    ],
+    "optional_spells": [],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Haggling",
+      "summary": "Puedes obtener mejores precios al comprar y vender gracias a tu experiencia negociando."
+    }
+  },
+  {
+    "name": "Spellworker",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 93,
+    "summary": "Trabajador mágico especializado en usar conjuros como labor cotidiana.",
+    "requirement": "Spellcasting feature, Pact Magic feature, or Mana Technician feat.",
+    "skill_proficiencies": [],
+    "skill_choices": [
+      {
+        "count": 1,
+        "options": [
+          "one Intelligence, Wisdom, or Charisma skill appropriate to specialty"
+        ]
+      }
+    ],
+    "tool_proficiencies": [
+      "one type of artisan's tools"
+    ],
+    "languages": [],
+    "optional_cantrips": [
+      "one from specialty"
+    ],
+    "optional_spells": [
+      "one from specialty, or two if replacing tool proficiency",
+      "Find Familiar",
+      "Phantom Steed"
+    ],
+    "gear_packs": [
+      "two of your choice",
+      "Casual Gear"
+    ],
+    "feature": {
+      "name": "Employee",
+      "summary": "Tu empleador, a menudo un culto, puede darte servicios, recursos o comodidades por tu valor laboral."
+    },
+    "specialties": [
+      {
+        "name": "Arcanocaster",
+        "cantrip": "Thaumaturgy",
+        "spells": [
+          "Minor Illusion",
+          "Channel Senses*"
+        ]
+      },
+      {
+        "name": "Advertiser",
+        "cantrip": "Inscribe*",
+        "spells": [
+          "Holographic Image*",
+          "Magic Mouth"
+        ]
+      },
+      {
+        "name": "Chef",
+        "cantrip": "Prestidigitation",
+        "spells": [
+          "Create Food and Water"
+        ]
+      },
+      {
+        "name": "Cleaner",
+        "cantrip": "Prestidigitation",
+        "spells": [
+          "Minor Telekinesis*"
+        ]
+      },
+      {
+        "name": "Communicator",
+        "cantrip": "Message",
+        "spells": [
+          "Comprehend Languages",
+          "Distant Meeting"
+        ]
+      },
+      {
+        "name": "Construction",
+        "cantrip": "Mending",
+        "spells": [
+          "Break/Repair*",
+          "Levitate",
+          "Stasis*",
+          "Pocket Dimension*",
+          "Warm/Chill*"
+        ]
+      },
+      {
+        "name": "Diviner",
+        "cantrip": "Guidance",
+        "spells": [
+          "Augury",
+          "Speak with Dead"
+        ]
+      },
+      {
+        "name": "Entertainer",
+        "cantrip": "Minor Illusion",
+        "spells": [
+          "Visions of Old*",
+          "Major Image"
+        ]
+      },
+      {
+        "name": "Farmer",
+        "cantrip": "Druidcraft",
+        "spells": [
+          "Plant Growth"
+        ]
+      },
+      {
+        "name": "Lighter",
+        "cantrip": "Light",
+        "spells": [
+          "Continual Flame"
+        ]
+      },
+      {
+        "name": "Locksmith",
+        "cantrip": "Inscribe",
+        "spells": [
+          "Arcane Lock",
+          "Knock"
+        ]
+      },
+      {
+        "name": "Courier",
+        "cantrip": "Inscribe",
+        "spells": [
+          "Find Familiar",
+          "Imbue Knowledge*",
+          "Animal Messenger"
+        ]
+      },
+      {
+        "name": "Doctor",
+        "cantrip": "Spare the Dying",
+        "spells": [
+          "Lesser Restoration",
+          "Remove Curse"
+        ]
+      },
+      {
+        "name": "Miner",
+        "cantrip": "Mending",
+        "spells": [
+          "Minor Telekinesis*",
+          "Break/Repair*"
+        ]
+      },
+      {
+        "name": "Psychopomp",
+        "cantrip": "Spare the Dying",
+        "spells": [
+          "Capture Soul*"
+        ]
+      },
+      {
+        "name": "Security",
+        "cantrip": "Snapshot*",
+        "spells": [
+          "Visions of Old*"
+        ]
+      }
+    ]
+  }
+]

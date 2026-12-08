@@ -1,0 +1,872 @@
+[
+  {
+    "name": "Knife",
+    "category": "simple melee",
+    "damage": "1d4",
+    "damage_type": "piercing",
+    "requirement": null,
+    "properties": [
+      "finesse",
+      "light",
+      "thrown (20/60)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "sutil",
+      "ligera",
+      "arrojadiza (20/60)"
+    ]
+  },
+  {
+    "name": "Chain",
+    "category": "simple melee",
+    "damage": "1d4",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "reach"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "alcance"
+    ]
+  },
+  {
+    "name": "Machete",
+    "category": "simple melee",
+    "damage": "1d6",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "finesse"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "sutil"
+    ]
+  },
+  {
+    "name": "Baton",
+    "category": "simple melee",
+    "damage": "1d6",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "light"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "ligera"
+    ]
+  },
+  {
+    "name": "Axe",
+    "category": "simple melee",
+    "damage": "1d6",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "thrown (20/60)",
+      "versatile (1d8)"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "arrojadiza (20/60)",
+      "versátil (1d8)"
+    ]
+  },
+  {
+    "name": "Scythe",
+    "category": "simple melee",
+    "damage": "1d8",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "defender",
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "defensora",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Big Pipe",
+    "category": "simple melee",
+    "damage": "1d8",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "reach",
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "alcance",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Sport Bat",
+    "category": "simple melee",
+    "damage": "1d10",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "5-25",
+    "category_es": "arma simple cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Scrap Pistol",
+    "category": "simple ranged",
+    "damage": "1d4",
+    "damage_type": "piercing",
+    "requirement": null,
+    "properties": [
+      "arcanic (20/60)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "25-50",
+    "category_es": "arma simple a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (20/60)"
+    ]
+  },
+  {
+    "name": "Scrap Rifle",
+    "category": "simple ranged",
+    "damage": "1d6",
+    "damage_type": "piercing",
+    "requirement": null,
+    "properties": [
+      "arcanic (30/120)",
+      "two-handed"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "25-50",
+    "category_es": "arma simple a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (30/120)",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Scraptech Sniper",
+    "category": "simple ranged",
+    "damage": "1d8",
+    "damage_type": "piercing",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "arcanic (60/240)",
+      "two-handed"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "25-50",
+    "category_es": "arma simple a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (60/240)",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Arcatech Chains",
+    "category": "martial melee",
+    "damage": "1d4",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "defender",
+      "light",
+      "reach"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "defensora",
+      "ligera",
+      "alcance"
+    ]
+  },
+  {
+    "name": "Battle Glove",
+    "category": "martial melee",
+    "damage": "1d6",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "defender",
+      "light"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "defensora",
+      "ligera"
+    ]
+  },
+  {
+    "name": "Sabre",
+    "category": "martial melee",
+    "damage": "1d6",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "finesse",
+      "light"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "sutil",
+      "ligera"
+    ]
+  },
+  {
+    "name": "Throwing Knife",
+    "category": "martial melee",
+    "damage": "1d6",
+    "damage_type": "piercing",
+    "requirement": null,
+    "properties": [
+      "finesse",
+      "thrown (30/120)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "sutil",
+      "arrojadiza (30/120)"
+    ]
+  },
+  {
+    "name": "Katana",
+    "category": "martial melee",
+    "damage": "1d6",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "finesse",
+      "versatile (2d4)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "sutil",
+      "versátil (2d4)"
+    ]
+  },
+  {
+    "name": "Pulse Gauntlet",
+    "category": "martial melee",
+    "damage": "1d6",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "light",
+      "reach"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "ligera",
+      "alcance"
+    ]
+  },
+  {
+    "name": "Combat Axe",
+    "category": "martial melee",
+    "damage": "1d6",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "light",
+      "thrown (30/120)",
+      "versatile (1d8)"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "ligera",
+      "arrojadiza (30/120)",
+      "versátil (1d8)"
+    ]
+  },
+  {
+    "name": "Pulse Blade",
+    "category": "martial melee",
+    "damage": "1d8",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "defender",
+      "reach",
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "defensora",
+      "alcance",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Tactical Sword",
+    "category": "martial melee",
+    "damage": "1d8",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "defender",
+      "versatile (1d10)"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "defensora",
+      "versátil (1d10)"
+    ]
+  },
+  {
+    "name": "Dueling Blade",
+    "category": "martial melee",
+    "damage": "1d8",
+    "damage_type": "piercing",
+    "requirement": null,
+    "properties": [
+      "finesse"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "sutil"
+    ]
+  },
+  {
+    "name": "Sledgehammer",
+    "category": "martial melee",
+    "damage": "1d10",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "defender",
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "defensora",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Arcatech Scythe",
+    "category": "martial melee",
+    "damage": "1d10",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "reach",
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "alcance",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Sawblade Axe",
+    "category": "martial melee",
+    "damage": "1d12",
+    "damage_type": "slashing",
+    "requirement": null,
+    "properties": [
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Arcatech Hammer",
+    "category": "martial melee",
+    "damage": "2d6",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Arcatech Wire",
+    "category": "martial melee",
+    "damage": "1d4",
+    "damage_type": "slashing",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "finesse",
+      "light",
+      "reach",
+      "versatile (1d6)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "sutil",
+      "ligera",
+      "alcance",
+      "versátil (1d6)"
+    ]
+  },
+  {
+    "name": "Sorcerfice Sabre",
+    "category": "martial melee",
+    "damage": "1d8",
+    "damage_type": "slashing",
+    "requirement": {
+      "wis": 11
+    },
+    "properties": [
+      "finesse",
+      "cleave (1d6)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "sutil",
+      "barrido (1d6)"
+    ]
+  },
+  {
+    "name": "Enchanted Edge",
+    "category": "martial melee",
+    "damage": "2d4",
+    "damage_type": "slashing",
+    "requirement": {
+      "str": 11
+    },
+    "properties": [
+      "defender",
+      "finesse",
+      "two-handed"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "defensora",
+      "sutil",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Arcatech Shield",
+    "category": "martial melee",
+    "damage": "1d10",
+    "damage_type": "bludgeoning",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "defender",
+      "two-handed",
+      "erupt (1d8)"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "defensora",
+      "dos manos",
+      "erupción (1d8)"
+    ]
+  },
+  {
+    "name": "Runetech Cannon",
+    "category": "martial melee",
+    "damage": "1d10",
+    "damage_type": "bludgeoning",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "reach",
+      "two-handed",
+      "pierce (1d8)"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "alcance",
+      "dos manos",
+      "perforar (1d8)"
+    ]
+  },
+  {
+    "name": "Propulsion Spear",
+    "category": "martial melee",
+    "damage": "1d10",
+    "damage_type": "piercing",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "two-handed",
+      "thrown (30/120)"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "dos manos",
+      "arrojadiza (30/120)"
+    ]
+  },
+  {
+    "name": "Arcatech Lance",
+    "category": "martial melee",
+    "damage": "1d12",
+    "damage_type": "piercing",
+    "requirement": {
+      "dex": 11
+    },
+    "properties": [
+      "reach",
+      "two-handed",
+      "special"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "special": "Disadvantage against targets within 5 ft. While mounted, only requires one hand and gains pierce (1d10).",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "alcance",
+      "dos manos",
+      "especial"
+    ]
+  },
+  {
+    "name": "Runetech Chainsaw",
+    "category": "martial melee",
+    "damage": "2d6",
+    "damage_type": "slashing",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "two-handed",
+      "cleave (1d10)"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "dos manos",
+      "barrido (1d10)"
+    ]
+  },
+  {
+    "name": "Arcatech Blade",
+    "category": "martial melee",
+    "damage": "3d4",
+    "damage_type": "slashing",
+    "requirement": {
+      "str": 13,
+      "dex": 13
+    },
+    "properties": [
+      "two-handed"
+    ],
+    "suggested_ability": "str",
+    "price_range_gp": "50-100",
+    "category_es": "arma marcial cuerpo a cuerpo",
+    "damage_type_es": "cortante",
+    "properties_es": [
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Runetech Pistol",
+    "category": "martial ranged",
+    "damage": "1d4",
+    "damage_type": "piercing",
+    "requirement": null,
+    "properties": [
+      "arcanic (30/120)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (30/120)"
+    ]
+  },
+  {
+    "name": "Scattershot",
+    "category": "martial ranged",
+    "damage": "1d8",
+    "damage_type": "bludgeoning",
+    "requirement": null,
+    "properties": [
+      "arcanic (20/60)",
+      "close-quarters",
+      "two-handed"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "arcánica (20/60)",
+      "combate cerrado",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Precision Rifle",
+    "category": "martial ranged",
+    "damage": "1d8",
+    "damage_type": "piercing",
+    "requirement": null,
+    "properties": [
+      "arcanic (80/320)",
+      "two-handed"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (80/320)",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Street Sidearm",
+    "category": "martial ranged",
+    "damage": "1d6",
+    "damage_type": "piercing",
+    "requirement": {
+      "cha": 11
+    },
+    "properties": [
+      "arcanic (30/120)",
+      "burst (1d4)",
+      "special"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "special": "Cannot attack while wielding a shield. If your other hand is free, it gains defender.",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (30/120)",
+      "ráfaga (1d4)",
+      "especial"
+    ]
+  },
+  {
+    "name": "Shielded Rifle",
+    "category": "martial ranged",
+    "damage": "1d6",
+    "damage_type": "piercing",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "arcanic (80/320)",
+      "defender",
+      "two-handed",
+      "burst (1d4)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (80/320)",
+      "defensora",
+      "dos manos",
+      "ráfaga (1d4)"
+    ]
+  },
+  {
+    "name": "Runetech Rifle",
+    "category": "martial ranged",
+    "damage": "1d8",
+    "damage_type": "piercing",
+    "requirement": {
+      "int": 11
+    },
+    "properties": [
+      "arcanic (120/480)",
+      "two-handed",
+      "pierce (1d6)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (120/480)",
+      "dos manos",
+      "perforar (1d6)"
+    ]
+  },
+  {
+    "name": "Runetech Shotgun",
+    "category": "martial ranged",
+    "damage": "1d8",
+    "damage_type": "bludgeoning",
+    "requirement": {
+      "str": 11
+    },
+    "properties": [
+      "arcanic (20/60)",
+      "close-quarters",
+      "two-handed",
+      "erupt (1d6)"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "arcánica (20/60)",
+      "combate cerrado",
+      "dos manos",
+      "erupción (1d6)"
+    ]
+  },
+  {
+    "name": "Arcatech Railgun",
+    "category": "martial ranged",
+    "damage": "1d10",
+    "damage_type": "piercing",
+    "requirement": {
+      "dex": 13,
+      "int": 13
+    },
+    "properties": [
+      "arcanic (150/600)",
+      "two-handed"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "perforante",
+    "properties_es": [
+      "arcánica (150/600)",
+      "dos manos"
+    ]
+  },
+  {
+    "name": "Superheavy Shotgun",
+    "category": "martial ranged",
+    "damage": "1d10",
+    "damage_type": "bludgeoning",
+    "requirement": {
+      "str": 13,
+      "dex": 13
+    },
+    "properties": [
+      "arcanic (30/120)",
+      "close-quarters",
+      "two-handed"
+    ],
+    "suggested_ability": "dex",
+    "price_range_gp": "100-200",
+    "category_es": "arma marcial a distancia",
+    "damage_type_es": "contundente",
+    "properties_es": [
+      "arcánica (30/120)",
+      "combate cerrado",
+      "dos manos"
+    ]
+  }
+]

@@ -1,0 +1,329 @@
+[
+  {
+    "name": "Casual Gear",
+    "category": "regular pack",
+    "cost_gp": 50,
+    "counts_against_pack_limit": false,
+    "summary": "Objetos cotidianos: reloj arcano, linterna de cristal, ropa y paraguas.",
+    "category_es": "paquete regular",
+    "summary_en": "Everyday items: arcane watch, crystal flashlight, clothes, umbrella."
+  },
+  {
+    "name": "Demolition Gear",
+    "category": "regular pack",
+    "cost_gp": 100,
+    "summary": "Equipo para explosivos, demolición, cargas improvisadas y trabajos destructivos.",
+    "category_es": "paquete regular",
+    "summary_en": "Demolition items: crowbar, sledgehammer, tiny magical explosives, pliers."
+  },
+  {
+    "name": "Enforcement Gear",
+    "category": "regular pack",
+    "cost_gp": 50,
+    "summary": "Equipo de patrulla, control, esposas, identificación y seguridad.",
+    "category_es": "paquete regular",
+    "summary_en": "Enforcer items: handcuffs, gas mask, helmet, battering ram."
+  },
+  {
+    "name": "Gambling Gear",
+    "category": "regular pack",
+    "cost_gp": 10,
+    "summary": "Objetos para apuestas, dados, cartas, fichas y trampas menores.",
+    "category_es": "paquete regular",
+    "summary_en": "Gambling items: dice, playing cards, game tokens."
+  },
+  {
+    "name": "Investigation Gear",
+    "category": "regular pack",
+    "cost_gp": 25,
+    "summary": "Herramientas para revisar escenas, encontrar pistas, tomar notas y seguir rastros.",
+    "category_es": "paquete regular",
+    "summary_en": "Investigation items: gloves, magnifying glass, measuring equipment."
+  },
+  {
+    "name": "Medical Gear",
+    "category": "regular pack",
+    "cost_gp": 50,
+    "summary": "Material de primeros auxilios, tratamiento de heridas y estabilización básica.",
+    "category_es": "paquete regular",
+    "summary_en": "Medical supplies; advantage on Wisdom (Medicine) checks to stabilize a creature at 0 HP."
+  },
+  {
+    "name": "Mining Gear",
+    "category": "regular pack",
+    "cost_gp": 25,
+    "summary": "Herramientas para minería, excavación, túneles y trabajo en roca.",
+    "category_es": "paquete regular",
+    "summary_en": "Mining items: arcane pickaxe, shovel, hammer, duster."
+  },
+  {
+    "name": "Pathfinding Gear",
+    "category": "regular pack",
+    "cost_gp": 50,
+    "summary": "Equipo para orientarse, viajar, rastrear rutas y sobrevivir fuera de zonas seguras.",
+    "category_es": "paquete regular",
+    "summary_en": "Scout items: rope, grappling hook, binoculars, climbing tools."
+  },
+  {
+    "name": "Prayer Gear",
+    "category": "regular pack",
+    "cost_gp": 10,
+    "summary": "Objetos religiosos, símbolos, velas, textos y elementos de rito.",
+    "category_es": "paquete regular",
+    "summary_en": "Prayer and ritual items: amulet, reliquary, candles, prayer book."
+  },
+  {
+    "name": "Survival Gear",
+    "category": "regular pack",
+    "cost_gp": 50,
+    "summary": "Equipo para acampar, cocinar, refugiarse y sobrevivir en zonas peligrosas.",
+    "category_es": "paquete regular",
+    "summary_en": "Wilderness survival items: rations, water bottle, bedroll, hunting traps, mess kit."
+  },
+  {
+    "name": "Alchemist’s Supplies",
+    "category": "tool pack",
+    "tool_type": "artisan's tools",
+    "cost_gp": 100,
+    "summary": "Herramientas para preparar mezclas alquímicas, sustancias reactivas y compuestos útiles.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Beakers, stirring rods and alchemical ingredients."
+  },
+  {
+    "name": "Armorer’s Supplies",
+    "category": "tool pack",
+    "tool_type": "artisan's tools",
+    "cost_gp": 25,
+    "summary": "Herramientas para reparar, ajustar y trabajar armaduras o piezas defensivas.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Equipment for crafting and repairing armor."
+  },
+  {
+    "name": "Artist’s Tools",
+    "category": "tool pack",
+    "tool_type": "artisan's tools",
+    "cost_gp": 50,
+    "summary": "Herramientas para dibujo, pintura, diseño, grabado u otras artes visuales.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Sketchbook, brushes, writing equipment, spray paint."
+  },
+  {
+    "name": "Chemist's Tools",
+    "category": "tool pack",
+    "tool_type": "artisan's tools",
+    "cost_gp": 100,
+    "summary": "Equipo para análisis químico, reactivos, drogas, venenos o sustancias industriales.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Tools for creating narcotics: glass flasks, solvents, containers."
+  },
+  {
+    "name": "Runetech Tools",
+    "category": "tool pack",
+    "tool_type": "artisan's tools",
+    "cost_gp": 50,
+    "summary": "Herramientas para manipular, reparar o diseñar tecnología rúnica.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Magitech engineering tools: carving tools, crystals, bottles of mana."
+  },
+  {
+    "name": "Tinker’s Tools",
+    "category": "tool pack",
+    "tool_type": "artisan's tools",
+    "cost_gp": 25,
+    "summary": "Herramientas para mecanismos pequeños, reparaciones finas y dispositivos improvisados.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Repair tools: hand tools, screws, metal parts, whetstone."
+  },
+  {
+    "name": "Cosmetics Kit",
+    "category": "tool pack",
+    "cost_gp": 100,
+    "summary": "Kit para maquillaje, apariencia, estética, retoques y cambios sociales menores.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Makeup, hand mirror, perfume."
+  },
+  {
+    "name": "Disguise Kit",
+    "category": "tool pack",
+    "cost_gp": 25,
+    "summary": "Kit para disfraces, identidades falsas y alteración de apariencia.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Wig, glasses, mask and clothing for disguises."
+  },
+  {
+    "name": "Performer’s Kit",
+    "category": "tool pack",
+    "cost_gp": 200,
+    "summary": "Equipo para actuación, música, escenario, trucos y presentaciones.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Musical instrument, arcanic amplifier, trendy clothes. Musical instrument proficiency grants proficiency with this kit."
+  },
+  {
+    "name": "Poisoner’s Kit",
+    "category": "tool pack",
+    "cost_gp": 50,
+    "summary": "Herramientas para preparar, aplicar o identificar venenos y toxinas.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Glass vials, dangerous chemicals, foul ingredients and stirring rods."
+  },
+  {
+    "name": "Thieves’ Tools",
+    "category": "tool pack",
+    "cost_gp": 25,
+    "summary": "Herramientas para abrir cerraduras, desactivar mecanismos y manipular seguridad.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Gloves, lock picks, pliers and scissors."
+  },
+  {
+    "name": "Vehicle Proficiency: Land",
+    "category": "tool pack",
+    "cost_gp": null,
+    "summary": "Competencia para manejar vehículos terrestres.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Vehicle gear pack/proficiency for land vehicles."
+  },
+  {
+    "name": "Vehicle Proficiency: Water",
+    "category": "tool pack",
+    "cost_gp": null,
+    "summary": "Competencia para manejar vehículos acuáticos.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Vehicle gear pack/proficiency for water vehicles."
+  },
+  {
+    "name": "Vehicle Proficiency: Air",
+    "category": "tool pack",
+    "cost_gp": null,
+    "summary": "Competencia para manejar vehículos aéreos.",
+    "category_es": "paquete de herramientas",
+    "summary_en": "Vehicle gear pack/proficiency for air vehicles."
+  },
+  {
+    "name": "Component Pouch",
+    "category": "spellcasting focus",
+    "cost_gp": 25,
+    "summary": "Bolsa con componentes materiales comunes para lanzar conjuros.",
+    "category_es": "foco de lanzamiento",
+    "summary_en": "General component pouch."
+  },
+  {
+    "name": "Arcane Crystal",
+    "category": "arcane focus",
+    "cost_gp": 25,
+    "summary": "Cristal usado como foco arcano.",
+    "category_es": "foco arcano",
+    "summary_en": "Arcane spellcasting focus."
+  },
+  {
+    "name": "Arcane Rod",
+    "category": "arcane focus",
+    "cost_gp": 10,
+    "summary": "Vara usada como foco arcano.",
+    "category_es": "foco arcano",
+    "summary_en": "Arcane spellcasting focus."
+  },
+  {
+    "name": "Channeling Pistol",
+    "category": "arcane focus",
+    "cost_gp": 50,
+    "summary": "Pistola usada como foco de lanzamiento.",
+    "category_es": "foco arcano",
+    "summary_en": "Firearm-style spellcasting focus for sorcerers, warlocks and wizards."
+  },
+  {
+    "name": "Channeling Rifle",
+    "category": "arcane focus",
+    "cost_gp": 50,
+    "summary": "Rifle usado como foco de lanzamiento.",
+    "category_es": "foco arcano",
+    "summary_en": "Two-handed firearm-style spellcasting focus for sorcerers, warlocks and wizards."
+  },
+  {
+    "name": "Revolving Bracelet",
+    "category": "arcane focus",
+    "cost_gp": 25,
+    "summary": "Brazalete usado para canalizar magia.",
+    "category_es": "foco arcano",
+    "summary_en": "Arcane spellcasting focus."
+  },
+  {
+    "name": "Spellbook",
+    "category": "arcane focus",
+    "cost_gp": 50,
+    "summary": "Libro usado para registrar y preparar conjuros.",
+    "category_es": "foco arcano",
+    "summary_en": "Wizard spellbook."
+  },
+  {
+    "name": "Amulet",
+    "category": "holy symbol",
+    "cost_gp": 5,
+    "summary": "Amuleto usado como foco religioso o espiritual.",
+    "category_es": "símbolo sagrado",
+    "summary_en": "Holy symbol."
+  },
+  {
+    "name": "Scepter",
+    "category": "holy symbol",
+    "cost_gp": 10,
+    "summary": "Cetro usado como foco ritual o sagrado.",
+    "category_es": "símbolo sagrado",
+    "summary_en": "Holy symbol."
+  },
+  {
+    "name": "Runic Symbol",
+    "category": "holy symbol",
+    "cost_gp": 5,
+    "summary": "Símbolo rúnico usado como foco sagrado.",
+    "category_es": "símbolo sagrado",
+    "summary_en": "Holy symbol on clothes or shield."
+  },
+  {
+    "name": "Wooden Gauntlet",
+    "category": "druidic focus",
+    "cost_gp": 5,
+    "summary": "Guantelete de madera usado como foco druídico.",
+    "category_es": "foco druídico",
+    "summary_en": "Druidic focus."
+  },
+  {
+    "name": "Wooden Staff",
+    "category": "druidic focus",
+    "cost_gp": 5,
+    "summary": "Bastón de madera usado como foco druídico.",
+    "category_es": "foco druídico",
+    "summary_en": "Druidic focus."
+  },
+  {
+    "name": "Runetech Guitar",
+    "category": "musical instrument",
+    "cost_gp": 100,
+    "summary": "Guitarra runetech usada como instrumento y foco.",
+    "category_es": "instrumento musical",
+    "summary_en": "Musical instrument; included in Performer’s Kit if chosen."
+  },
+  {
+    "name": "Portable Synthesizer",
+    "category": "musical instrument",
+    "cost_gp": 100,
+    "summary": "Sintetizador portátil usado como instrumento moderno.",
+    "category_es": "instrumento musical",
+    "summary_en": "Musical instrument; included in Performer’s Kit if chosen."
+  },
+  {
+    "name": "Vocal Amplifier",
+    "category": "musical instrument",
+    "cost_gp": 100,
+    "summary": "Amplificador de voz usado para interpretación o magia musical.",
+    "category_es": "instrumento musical",
+    "summary_en": "Musical instrument; included in Performer’s Kit if chosen."
+  },
+  {
+    "name": "Voltaic Bass",
+    "category": "musical instrument",
+    "cost_gp": 100,
+    "summary": "Bajo eléctrico/voltaico usado como instrumento de interpretación.",
+    "category_es": "instrumento musical",
+    "summary_en": "Musical instrument; included in Performer’s Kit if chosen."
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "source": "Crystalpunk Campaign Guide",
+  "source_pages": [
+    106,
+    107,
+    108,
+    109,
+    110,
+    111,
+    112,
+    113,
+    114,
+    115
+  ],
+  "new_spells_count": 24,
+  "spell_alterations": [
+    {
+      "name": "Continual Flame",
+      "summary": "La llama creada puede brillar con cualquier color elegido al lanzar el hechizo.",
+      "summary_en": "The created flame can glow any color chosen when cast."
+    },
+    {
+      "name": "Goodberry",
+      "summary": "Las bayas ya no proporcionan alimento en Crystalpunk.",
+      "summary_en": "The berries no longer provide nourishment in Crystalpunk."
+    },
+    {
+      "name": "Magic Mouth",
+      "summary": "Ya no tiene la etiqueta ritual, y el lanzador puede elegir si crea o no una boca física.",
+      "summary_en": "No longer has the ritual tag, and the caster can choose whether it creates a physical mouth."
+    }
+  ],
+  "traditional_fantasy_adjustments": [
+    {
+      "name": "Search",
+      "adjustment": "Pasa a ser un hechizo ritual de nivel 1.",
+      "adjustment_en": "Becomes a 1st-level ritual spell."
+    },
+    {
+      "name": "Snapshot",
+      "adjustment": "Pasa a ser un hechizo ritual de nivel 1.",
+      "adjustment_en": "Becomes a 1st-level ritual spell."
+    },
+    {
+      "name": "Binding Contract",
+      "adjustment": "Pasa a ser un hechizo de nivel 5.",
+      "adjustment_en": "Becomes a 5th-level spell."
+    },
+    {
+      "name": "Ethereal Jaunt",
+      "adjustment": "Pasa a ser un hechizo de nivel 5.",
+      "adjustment_en": "Becomes a 5th-level spell."
+    }
+  ]
+}

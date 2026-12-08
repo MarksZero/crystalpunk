@@ -1,0 +1,611 @@
+{
+  "source": "Crystalpunk Campaign Guide",
+  "source_pages": [
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87
+  ],
+  "table": [
+    {
+      "level": 1,
+      "cantrips_known": 2,
+      "spells_known": 3,
+      "slots": {
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 0
+    },
+    {
+      "level": 2,
+      "cantrips_known": 2,
+      "spells_known": 3,
+      "slots": {
+        "1": 2,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 0
+    },
+    {
+      "level": 3,
+      "cantrips_known": 2,
+      "spells_known": 4,
+      "slots": {
+        "1": 3,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 4,
+      "cantrips_known": 3,
+      "spells_known": 4,
+      "slots": {
+        "1": 3,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 5,
+      "cantrips_known": 3,
+      "spells_known": 5,
+      "slots": {
+        "1": 4,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 6,
+      "cantrips_known": 3,
+      "spells_known": 5,
+      "slots": {
+        "1": 4,
+        "2": 2,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 7,
+      "cantrips_known": 3,
+      "spells_known": 6,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 8,
+      "cantrips_known": 3,
+      "spells_known": 6,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 9,
+      "cantrips_known": 3,
+      "spells_known": 7,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 10,
+      "cantrips_known": 4,
+      "spells_known": 7,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 2,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 1
+    },
+    {
+      "level": 11,
+      "cantrips_known": 4,
+      "spells_known": 8,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 12,
+      "cantrips_known": 4,
+      "spells_known": 8,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 0,
+        "5": 0
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 13,
+      "cantrips_known": 4,
+      "spells_known": 9,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 2,
+        "5": 0
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 14,
+      "cantrips_known": 4,
+      "spells_known": 9,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 2,
+        "5": 0
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 15,
+      "cantrips_known": 4,
+      "spells_known": 10,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 0
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 16,
+      "cantrips_known": 4,
+      "spells_known": 10,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 0
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 17,
+      "cantrips_known": 4,
+      "spells_known": 11,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 1
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 18,
+      "cantrips_known": 4,
+      "spells_known": 11,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 1
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 19,
+      "cantrips_known": 4,
+      "spells_known": 12,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 2
+      },
+      "soul_surge_uses": 2
+    },
+    {
+      "level": 20,
+      "cantrips_known": 4,
+      "spells_known": 12,
+      "slots": {
+        "1": 4,
+        "2": 3,
+        "3": 3,
+        "4": 3,
+        "5": 2
+      },
+      "soul_surge_uses": 3
+    }
+  ],
+  "aspects": [
+    {
+      "name": "Acceptance / Serenity",
+      "short": "Reduce daño en 30 pies por PB y obtiene velocidad de vuelo 30 pies durante Soul Surge.",
+      "effect": "Durante Soul Surge, puedes reducir el daño recibido por criaturas a 30 pies por tu bono de competencia; además obtienes velocidad de vuelo 30 pies.",
+      "short_en": "Reduce damage within 30 ft by PB and gain 30 ft fly speed during Soul Surge.",
+      "effect_en": "During Soul Surge, you can reduce damage taken by creatures within 30 feet by your proficiency bonus; you also gain flying speed 30 ft."
+    },
+    {
+      "name": "Fear / Preservation",
+      "short": "Obtiene PV temporales y evita ataques de oportunidad durante Soul Surge.",
+      "effect": "Al usar Soul Surge, obtienes PV temporales iguales a 2d10 + nivel de soulshaper; tú y criaturas elegidas a 30 pies no provocan ataques de oportunidad durante el efecto.",
+      "short_en": "Gain temp HP and prevent opportunity attacks during Soul Surge.",
+      "effect_en": "When you Soul Surge, gain temp HP equal to 2d10 + soulshaper level; you and chosen creatures within 30 ft do not provoke opportunity attacks during it."
+    },
+    {
+      "name": "Grief / Love",
+      "short": "Distribuye curación al iniciar Soul Surge.",
+      "effect": "Al usar Soul Surge, distribuyes curación igual a 3d10 + nivel de soulshaper entre criaturas a 30 pies.",
+      "short_en": "Distribute healing when Soul Surge begins.",
+      "effect_en": "When you Soul Surge, distribute healing equal to 3d10 + soulshaper level among creatures within 30 ft."
+    },
+    {
+      "name": "Hate / Retribution",
+      "short": "Reacción de represalia hasta dos veces durante Soul Surge.",
+      "effect": "Hasta dos veces durante Soul Surge, cuando tú o una criatura a 30 pies reciben daño de ataque, puedes usar reacción para forzar salvación de Sabiduría; si falla, el atacante recibe daño igual de fuerza/radiante/necrótico y queda frightened de la criatura dañada hasta el final de su siguiente turno.",
+      "short_en": "Reaction retaliation up to twice during Soul Surge.",
+      "effect_en": "Up to twice during Soul Surge, when you or a creature within 30 ft takes attack damage, reaction forces WIS save; on failure, attacker takes equal force/radiant/necrotic damage and is frightened of damaged creature until end of next turn."
+    },
+    {
+      "name": "Regret / Ambition",
+      "short": "Ventaja en ataques para ti y un aliado cercano elegido.",
+      "effect": "Durante Soul Surge tienes ventaja en tiradas de ataque. Al entrar en Soul Surge, eliges una criatura a 30 pies; también tiene ventaja mientras permanezca a 30 pies.",
+      "short_en": "Advantage on attacks for you and one chosen ally nearby.",
+      "effect_en": "During Soul Surge, you have advantage on attack rolls. When you enter Soul Surge, choose one creature within 30 ft; they also have advantage while they remain within 30 ft."
+    }
+  ],
+  "spectral_sight_options": [
+    {
+      "name": "Emotions",
+      "summary": "Conoces el estado emocional actual y ganas ventaja en la próxima prueba de Insight contra el objetivo.",
+      "summary_en": "Learn current emotional state and gain advantage on next Insight check against the target."
+    },
+    {
+      "name": "Capabilities",
+      "summary": "Conoces resistencias, inmunidades, vulnerabilidades, inmunidades a condiciones y si sus PV están sobre o bajo la mitad.",
+      "summary_en": "Learn damage resistances, immunities, vulnerabilities, condition immunities and whether HP is above/below half."
+    },
+    {
+      "name": "Secrets",
+      "summary": "El objetivo hace salvación de Carisma; si falla, conoces un hecho o secreto determinado por el GM.",
+      "summary_en": "Target makes CHA save; on failure, learn one GM-determined fact or secret."
+    }
+  ],
+  "disciplines": [
+    {
+      "name": "Discipline of Soothsaying",
+      "spells": {
+        "2": [
+          "detect evil and good"
+        ],
+        "5": [
+          "locate object"
+        ],
+        "9": [
+          "clairvoyance"
+        ],
+        "13": [
+          "locate creature"
+        ],
+        "17": [
+          "scrying"
+        ]
+      },
+      "features": [
+        {
+          "level": 2,
+          "name": "Spiritual Visions",
+          "summary": "Tras una sesión de 10 minutos, obtienes 3 visiones hasta descanso corto/largo; gastas reacciones para dar ventaja o imponer desventaja.",
+          "summary_en": "After 10-minute seance, gain 3 visions until short/long rest; spend reactions to grant advantage or impose disadvantage."
+        },
+        {
+          "level": 2,
+          "name": "Soothsayer’s Rituals",
+          "summary": "Puedes lanzar como rituales los conjuros rituales conocidos de soulshaper y mantener un conjunto extra de conjuros rituales.",
+          "summary_en": "Cast known soulshaper ritual spells as rituals and maintain extra ritual spell set."
+        },
+        {
+          "level": 5,
+          "name": "Spirit’s Blessing",
+          "summary": "Al lanzar un conjuro de soulshaper, das a una criatura a 30 pies un bono de 1d8 a una tirada de ataque/daño o curación.",
+          "summary_en": "When casting a soulshaper spell, give a creature within 30 ft a 1d8 bonus to one attack/damage roll or healing."
+        },
+        {
+          "level": 10,
+          "name": "Guidance of the Spirits",
+          "summary": "Cuando gastas una visión para dar ventaja, puedes terminar frightened/charmed y curar 1d6 + modificador de WIS.",
+          "summary_en": "When spending a vision to grant advantage, can end frightened/charmed and heal 1d6 + WIS mod."
+        },
+        {
+          "level": 15,
+          "name": "Summon Spirit",
+          "summary": "Como acción adicional invocas un espíritu intangible por 1 minuto; usa Spectral Shield o Decaying Touch.",
+          "summary_en": "Bonus action summon intangible spirit for 1 minute; uses Spectral Shield or Decaying Touch."
+        }
+      ],
+      "resources": [
+        {
+          "level": 2,
+          "name": "Spiritual Visions",
+          "max": 3,
+          "reset": "Short Rest",
+          "notes": "La sesión entrega 3 visiones.",
+          "notes_en": "Seance grants 3 visions."
+        },
+        {
+          "level": 15,
+          "name": "Summon Spirit",
+          "max": 1,
+          "reset": "Short Rest",
+          "notes": "Espíritu de 1 minuto con opciones de escudo/toque.",
+          "notes_en": "1-minute spirit with shield/touch options."
+        }
+      ]
+    },
+    {
+      "name": "Discipline of Witchcraft",
+      "spells": {
+        "2": [
+          "hideous laughter"
+        ],
+        "5": [
+          "ray of enfeeblement"
+        ],
+        "9": [
+          "animate dead"
+        ],
+        "13": [
+          "blight"
+        ],
+        "17": [
+          "dominate person"
+        ]
+      },
+      "features": [
+        {
+          "level": 2,
+          "name": "Bound Familiar",
+          "summary": "Vinculas una bestia Tiny no hostil como familiar; animal messenger puede liberarla.",
+          "summary_en": "Bind a Tiny non-hostile beast as familiar; animal messenger can free it."
+        },
+        {
+          "level": 2,
+          "name": "Spectral Brand",
+          "summary": "Como acción adicional marcas a un objetivo a 60 pies; el objetivo marcado resta d4 a ataques/salvaciones; puedes absorber 1d4 + WIS PV.",
+          "summary_en": "Bonus action brand within 60 ft; branded target subtracts d4 from attacks/saves; can siphon 1d4 + WIS HP."
+        },
+        {
+          "level": 5,
+          "name": "Ruinous Witchery",
+          "summary": "Añades WIS a una tirada de daño de cantrip de soulshaper; tras lanzar un conjuro con nivel, añades WIS de daño fuerza/radiante/necrótico a un objetivo.",
+          "summary_en": "Add WIS mod to one soulshaper cantrip damage roll; after leveled soulshaper spell, add WIS mod force/radiant/necrotic damage to one target."
+        },
+        {
+          "level": 10,
+          "name": "Soul Shackle",
+          "summary": "Spectral Brand puede enlazar dos objetivos a 15 pies; comparten restricciones, condiciones y disparadores de daño.",
+          "summary_en": "Spectral Brand can link two targets within 15 ft; shares restrictions/conditions/damage trigger."
+        },
+        {
+          "level": 15,
+          "name": "Eldritch Control",
+          "summary": "Reacción para redirigir un ataque si falla salvación de CHA; 2 usos por descanso corto/largo.",
+          "summary_en": "Reaction to redirect an attack on failed CHA save; 2 uses per short/long rest."
+        }
+      ],
+      "resources": [
+        {
+          "level": 2,
+          "name": "Spectral Brand",
+          "max": 1,
+          "reset": "Short Rest",
+          "notes": "Controla marca activa/absorción.",
+          "notes_en": "Track active brand/siphon."
+        },
+        {
+          "level": 15,
+          "name": "Eldritch Control",
+          "max": 2,
+          "reset": "Short Rest",
+          "notes": "Redirige ataque si falla salvación de CHA.",
+          "notes_en": "Redirect attack on failed CHA save."
+        }
+      ]
+    },
+    {
+      "name": "Discipline of Manifestation",
+      "spells": {
+        "2": [
+          "false life"
+        ],
+        "5": [
+          "warding bond"
+        ],
+        "9": [
+          "spirit guardians"
+        ],
+        "13": [
+          "arcane eye"
+        ],
+        "17": [
+          "arcane hand"
+        ]
+      },
+      "features": [
+        {
+          "level": 2,
+          "name": "Manifest Soul",
+          "summary": "Invocas una manifestación intangible; beneficios Soul Strike, Deflect y Brawn.",
+          "summary_en": "Summon intangible manifestation; Soul Strike, Deflect and Brawn benefits."
+        },
+        {
+          "level": 2,
+          "name": "Soul Scout",
+          "summary": "Acción para volver invisible la manifestación y explorar hasta 60 pies por 10 minutos.",
+          "summary_en": "Action to make manifestation invisible and scout up to 60 ft for 10 minutes."
+        },
+        {
+          "level": 5,
+          "name": "Spirit Brawl",
+          "summary": "Ordenas dos soul strikes; puedes agarrar o empujar en lugar de los golpes.",
+          "summary_en": "Command two soul strikes; can grapple or shove in place of strikes."
+        },
+        {
+          "level": 10,
+          "name": "Beatdown",
+          "summary": "Acción para tres soul strikes; un impacto puede aturdir si falla salvación de CON; recarga en descanso largo.",
+          "summary_en": "Action for three soul strikes; hit can stun on failed CON save; long rest recharge."
+        },
+        {
+          "level": 15,
+          "name": "Flash Strike",
+          "summary": "Reacción para tomar un turno extra sin movimiento antes de un ataque; recarga en descanso corto/largo.",
+          "summary_en": "Reaction to take extra no-movement turn before attack; short/long rest recharge."
+        }
+      ],
+      "resources": [
+        {
+          "level": 10,
+          "name": "Beatdown",
+          "max": 1,
+          "reset": "Long Rest",
+          "notes": "Tres soul strikes, posible aturdimiento.",
+          "notes_en": "Three soul strikes, possible stun."
+        },
+        {
+          "level": 15,
+          "name": "Flash Strike",
+          "max": 1,
+          "reset": "Short Rest",
+          "notes": "Turno extra sin movimiento antes de un ataque.",
+          "notes_en": "Extra no-movement turn before attack."
+        }
+      ]
+    },
+    {
+      "name": "Discipline of Soulblades",
+      "spells": {
+        "2": [
+          "shield"
+        ],
+        "5": [
+          "spiritual weapon"
+        ],
+        "9": [
+          "haste"
+        ],
+        "13": [
+          "freedom of movement"
+        ],
+        "17": [
+          "antilife shell"
+        ]
+      },
+      "features": [
+        {
+          "level": 2,
+          "name": "Conjure Soulblades",
+          "summary": "Conjuras hasta dos soulblades; usas WIS para ataque/daño; eliges fuerza, radiante o necrótico.",
+          "summary_en": "Conjure up to two soulblades; use WIS for attack/damage; choose force/radiant/necrotic."
+        },
+        {
+          "level": 2,
+          "name": "Fighting Style",
+          "summary": "Elige un Fighting Style de Fighter.",
+          "summary_en": "Choose one Fighter Fighting Style."
+        },
+        {
+          "level": 2,
+          "name": "Wanderer’s Poise",
+          "summary": "Obtienes Deception, Intimidation o Persuasion; usas WIS para una habilidad social elegida.",
+          "summary_en": "Gain Deception, Intimidation, or Persuasion; use WIS for one chosen social skill."
+        },
+        {
+          "level": 5,
+          "name": "Extra Attack",
+          "summary": "Atacas dos veces con soulblades; tres veces desde nivel 15.",
+          "summary_en": "Attack twice with soulblades; three times from level 15."
+        },
+        {
+          "level": 10,
+          "name": "Battle Trance",
+          "summary": "Mientras concentras, ganas ventaja en concentración, inmunidad a frightened/charmed, movimiento más seguro y conjurar soulblade gratis.",
+          "summary_en": "While concentrating, gain concentration advantage, immunity to frightened/charmed, safer movement and free soulblade conjure."
+        },
+        {
+          "level": 15,
+          "name": "Soulblade Overdrive",
+          "summary": "Por 1 minuto, las soulblades aumentadas duplican sus dados de daño; recarga en descanso largo.",
+          "summary_en": "For 1 minute, enlarged soulblades double damage dice; long rest recharge."
+        }
+      ],
+      "resources": [
+        {
+          "level": 15,
+          "name": "Soulblade Overdrive",
+          "max": 1,
+          "reset": "Long Rest",
+          "notes": "Duplica dados de daño de soulblade por 1 minuto.",
+          "notes_en": "Double soulblade damage dice for 1 minute."
+        }
+      ]
+    }
+  ]
+}

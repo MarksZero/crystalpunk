@@ -1,0 +1,624 @@
+[
+    {
+        "name": "Battleborn",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 24,
+        "summary": "Soldados humanoides creados por alquimia y magia. Muy f\u00edsicos, entrenados para el combate y con subrazas orientadas a roles militares.",
+        "asi": {
+            "str": 1,
+            "dex": 1,
+            "con": 1
+        },
+        "age": "Adultos a los 5 a\u00f1os; rara vez pasan de los 40.",
+        "size": "Medium",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "Imperial"
+        ],
+        "traits": [
+            "Alchemy Adept",
+            "Martial Prodigy",
+            "Armor Specialist",
+            "Wounded Fury"
+        ],
+        "trait_descriptions": {
+            "Alchemy Adept": "Competencia con alchemist's supplies.",
+            "Martial Prodigy": "Competencia con tres armas marciales a elecci\u00f3n.",
+            "Armor Specialist": "Competencia con armadura ligera y media.",
+            "Wounded Fury": "Tras recibir da\u00f1o, puedes usar reacci\u00f3n para recuperar 1d6 + PB PV. Adem\u00e1s activa un efecto seg\u00fan subraza. Se recupera en descanso corto o largo."
+        },
+        "subraces": [
+            {
+                "name": "Brute",
+                "summary": "Battleborn de primera l\u00ednea, grandes y fuertes.",
+                "traits": [
+                    "War Rush",
+                    "Brute's Strength",
+                    "Wounded Retribution"
+                ],
+                "trait_descriptions": {
+                    "War Rush": "Como acci\u00f3n adicional, te mueves hasta tu velocidad hacia una criatura hostil que puedas ver u o\u00edr, terminando m\u00e1s cerca de ella.",
+                    "Brute's Strength": "Cuentas como una talla mayor para carga, empujar, arrastrar o levantar.",
+                    "Wounded Retribution": "Al usar Wounded Fury, puedes da\u00f1ar a la criatura que te hiri\u00f3 si la ves y est\u00e1 a 10 pies. El da\u00f1o es del mismo tipo y equivale a tu nivel."
+                }
+            },
+            {
+                "name": "Scout",
+                "summary": "Battleborn m\u00e1s veloz y de visi\u00f3n mejorada.",
+                "speed_override": 35,
+                "traits": [
+                    "Scout's Swiftness",
+                    "Darkvision",
+                    "Wounded Escape"
+                ],
+                "trait_descriptions": {
+                    "Scout's Swiftness": "Velocidad base 35 pies.",
+                    "Darkvision": "Visi\u00f3n en penumbra/oscuridad hasta 60 pies.",
+                    "Wounded Escape": "Al usar Wounded Fury, puedes moverte hasta la mitad de tu velocidad sin provocar ataques de oportunidad."
+                }
+            },
+            {
+                "name": "Defender",
+                "summary": "Battleborn dise\u00f1ado para proteger y resistir.",
+                "traits": [
+                    "Defender's Toughness",
+                    "Resistant Body",
+                    "Wounded Fortification"
+                ],
+                "trait_descriptions": {
+                    "Defender's Toughness": "+1 PV m\u00e1ximo, y +1 adicional por nivel.",
+                    "Resistant Body": "Ventaja en salvaciones contra enfermedad.",
+                    "Wounded Fortification": "Al usar Wounded Fury, tambi\u00e9n ganas PV temporales iguales a los PV recuperados."
+                }
+            }
+        ]
+    },
+    {
+        "name": "Beastfolk",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 26,
+        "summary": "Humanoides con rasgos animales originados en el Overgrowth. Pueden ser peque\u00f1os o medianos y tienen una magia primal de apoyo.",
+        "asi": {
+            "wis": 1
+        },
+        "age": "Maduran cerca de los 15 a\u00f1os; suelen vivir 50 a 60 a\u00f1os.",
+        "size": "Medium or Small",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "Wild"
+        ],
+        "traits": [
+            "Bestial Talent",
+            "Primal Battlecry"
+        ],
+        "trait_descriptions": {
+            "Bestial Talent": "Elige darkvision 60 pies o un arma natural de 1d6 + Fuerza con da\u00f1o apropiado.",
+            "Primal Battlecry": "Como acci\u00f3n adicional, hasta cuatro aliados a 30 pies ganan +10 pies en su pr\u00f3ximo movimiento y da\u00f1o extra igual a tu nivel en su pr\u00f3ximo da\u00f1o de ataque o hechizo. Se recupera en descanso largo."
+        },
+        "subraces": [
+            {
+                "name": "Aquaborn",
+                "summary": "Bestias acu\u00e1ticas, peces, anfibios u otros animales de agua.",
+                "asi": {
+                    "con": 2
+                },
+                "speed_swim": 30,
+                "traits": [
+                    "Amphibious",
+                    "Swimmer",
+                    "Slippery"
+                ],
+                "trait_descriptions": {
+                    "Amphibious": "Respiras aire y agua.",
+                    "Swimmer": "Velocidad de nado 30 pies.",
+                    "Slippery": "Como acci\u00f3n adicional puedes Disengage, Dash, Dodge o escapar de un grapple sin tirada. Se recupera en descanso corto o largo."
+                }
+            },
+            {
+                "name": "Bugborn",
+                "summary": "Bestias insectoides o artr\u00f3podos terrestres.",
+                "asi": {
+                    "dex": 2
+                },
+                "speed_climb": 30,
+                "traits": [
+                    "Wall Climb",
+                    "Extra Limbs",
+                    "Insectoid's Talent"
+                ],
+                "trait_descriptions": {
+                    "Wall Climb": "Puedes trepar paredes y techos, dejando las manos libres. Velocidad de trepar 30 pies.",
+                    "Extra Limbs": "Hasta cuatro extremidades peque\u00f1as permiten interactuar con un objeto adicional por turno; no sirven para armas, escudos ni componentes de hechizos.",
+                    "Insectoid's Talent": "Puedes lanzar enhance ability sobre ti o web una vez por descanso largo. Destreza es tu atributo de lanzamiento."
+                }
+            },
+            {
+                "name": "Furborn",
+                "summary": "Bestias mam\u00edferas.",
+                "asi": {
+                    "con": 2
+                },
+                "speed_override": 40,
+                "speed_climb": 30,
+                "traits": [
+                    "Agile",
+                    "Climber",
+                    "Strong"
+                ],
+                "trait_descriptions": {
+                    "Agile": "Velocidad base 40 pies.",
+                    "Climber": "Velocidad de trepar 30 pies.",
+                    "Strong": "Cuentas como una talla mayor para carga, empujar, arrastrar o levantar."
+                }
+            },
+            {
+                "name": "Scaleborn",
+                "summary": "Bestias reptilianas, incluyendo posibles linajes de dinosaurios.",
+                "asi": {
+                    "str": 2
+                },
+                "traits": [
+                    "Natural Armor",
+                    "Durable"
+                ],
+                "trait_descriptions": {
+                    "Natural Armor": "Sin armadura, tu CA es 13 + modificador de Destreza. Puedes usar escudo.",
+                    "Durable": "+1 PV m\u00e1ximo, y +1 adicional por nivel."
+                }
+            },
+            {
+                "name": "Skyborn",
+                "summary": "Bestias de aves o insectos voladores.",
+                "asi": {
+                    "dex": 2
+                },
+                "speed_fly": 30,
+                "traits": [
+                    "Limited Flight",
+                    "Glide"
+                ],
+                "trait_descriptions": {
+                    "Limited Flight": "Velocidad de vuelo 30 pies sin armadura pesada; debes aterrizar al final del turno o caes.",
+                    "Glide": "Al caer, puedes reducir hasta 100 pies de ca\u00edda para calcular da\u00f1o y moverte 2 pies horizontalmente por cada 1 pie descendido."
+                }
+            }
+        ]
+    },
+    {
+        "name": "Curseborn",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 28,
+        "summary": "Humanoides marcados por una maldici\u00f3n ligada a energ\u00eda de pesadilla. Son resistentes, pero siempre cargan una desventaja elegida.",
+        "asi": {
+            "con": 2,
+            "choice": 1
+        },
+        "age": "Maduran como humanos; viven hasta unos 60 a\u00f1os.",
+        "size": "Medium",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "one of your choice"
+        ],
+        "traits": [
+            "Darkvision",
+            "Cursed",
+            "Blighted Form",
+            "Unflinching",
+            "Nightmarish Affinity",
+            "Unleashed Curse"
+        ],
+        "trait_descriptions": {
+            "Darkvision": "Visi\u00f3n en penumbra/oscuridad hasta 60 pies.",
+            "Cursed": "Elige una manifestaci\u00f3n: Sluggish, Skittish, Frail o Weak.",
+            "Blighted Form": "Resistencia a da\u00f1o necr\u00f3tico e inmunidad a enfermedad.",
+            "Unflinching": "Ventaja en salvaciones contra miedo.",
+            "Nightmarish Affinity": "En Investigaci\u00f3n o Percepci\u00f3n sobre living nightmares u otras aberraciones, tratas la habilidad como competente y duplicas PB.",
+            "Unleashed Curse": "Desde nivel 3, como acci\u00f3n te transformas 1 minuto. El \u00e1rea de 20 pies alrededor cuenta como terreno dif\u00edcil para criaturas designadas, y una vez por turno puedes a\u00f1adir da\u00f1o necr\u00f3tico igual a tu nivel al da\u00f1ar a un objetivo en el \u00e1rea. Se recupera en descanso largo."
+        },
+        "curse_options": [
+            {
+                "name": "Sluggish",
+                "effect": "Desventaja en iniciativa y velocidad base 25 pies."
+            },
+            {
+                "name": "Skittish",
+                "effect": "Tras tirar iniciativa, el primer ataque contra ti durante el pr\u00f3ximo minuto tiene ventaja."
+            },
+            {
+                "name": "Frail",
+                "effect": "Tu PV m\u00e1ximo baja en 1 y vuelve a bajar en 1 por cada nivel."
+            },
+            {
+                "name": "Weak",
+                "effect": "Una caracter\u00edstica a elecci\u00f3n baja en 4, m\u00ednimo 1."
+            }
+        ]
+    },
+    {
+        "name": "Dragonborn",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 29,
+        "summary": "En Aysta, los dragonborn provienen de huevos de drag\u00f3n incubados por humanoides. Usa las reglas raciales base de 5e que permita el DM.",
+        "rules_note": "Usar PHB u otra versi\u00f3n aprobada por el DM.",
+        "traits": [
+            "Base 5e Dragonborn traits"
+        ]
+    },
+    {
+        "name": "Kobold",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 29,
+        "summary": "Kobolds nacen de huevos de drag\u00f3n perdidos o descuidados. Usa reglas base aprobadas por el DM.",
+        "rules_note": "Usar la versi\u00f3n de kobold aprobada por el DM.",
+        "traits": [
+            "Base 5e Kobold traits"
+        ]
+    },
+    {
+        "name": "Dwarf",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 30,
+        "summary": "Dwarves de Aysta vienen de antiguos reinos subterr\u00e1neos, muy ligados al conflicto con el Shattered Empire y el Ebon Stone. Usa reglas base de 5e.",
+        "rules_note": "Usar PHB u otra versi\u00f3n aprobada por el DM.",
+        "traits": [
+            "Base 5e Dwarf traits"
+        ]
+    },
+    {
+        "name": "Elf",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 30,
+        "summary": "Elves de Aysta est\u00e1n ligados a la memoria hist\u00f3rica de los Precursors y a estados como Verdant Arrow o Azure Spark. Usa reglas base de 5e.",
+        "rules_note": "Usar la versi\u00f3n de elf aprobada por el DM.",
+        "traits": [
+            "Base 5e Elf traits"
+        ]
+    },
+    {
+        "name": "Half-Elf",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 30,
+        "summary": "Half-Elves encajan en Aysta como parte de culturas \u00e9lficas y urbanas. Usa reglas base de 5e.",
+        "rules_note": "Usar la versi\u00f3n de half-elf aprobada por el DM.",
+        "traits": [
+            "Base 5e Half-Elf traits"
+        ]
+    },
+    {
+        "name": "Eternal",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 32,
+        "summary": "Seres inmortales y no-muertos que trasladan su alma a nuevos cuerpos cuando el actual se deteriora.",
+        "asi": {
+            "con": 1,
+            "choice": 2
+        },
+        "age": "No envejecen; inmunes al envejecimiento m\u00e1gico. El cuerpo se vuelve inutilizable tras unos 40 a\u00f1os.",
+        "size": "Medium or Small, seg\u00fan el cuerpo actual",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "Eternal",
+            "one of your choice"
+        ],
+        "traits": [
+            "Brittle",
+            "Undead Form",
+            "Collapse",
+            "Necromantic Touch",
+            "Borrowed Power"
+        ],
+        "trait_descriptions": {
+            "Brittle": "Tu PV m\u00e1ximo baja en 1 y vuelve a bajar en 1 por cada nivel.",
+            "Undead Form": "Ventaja contra veneno, resistencia a da\u00f1o de veneno, no necesitas comer/beber/respirar/dormir e inmunidad a enfermedad.",
+            "Collapse": "Como acci\u00f3n puedes quedar inm\u00f3vil como cad\u00e1ver. Tras 6 horas obtienes el beneficio equivalente al descanso humano.",
+            "Necromantic Touch": "Una vez por descanso largo, puedes tocar un cad\u00e1ver humanoide para conversar con \u00e9l como speak with dead o transferir tu alma a ese cuerpo.",
+            "Borrowed Power": "Ganas rasgos raciales seg\u00fan el cuerpo habitado; el DM usa la tabla del manual para decidir. No puedes habitar soulfueled, nomad o unwoken."
+        }
+    },
+    {
+        "name": "Gnome",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 34,
+        "summary": "Gnomes en Aysta suelen ocupar roles t\u00e9cnicos, cient\u00edficos, bancarios o de planificaci\u00f3n. Usa reglas base de 5e.",
+        "rules_note": "Usar la versi\u00f3n de gnome aprobada por el DM.",
+        "traits": [
+            "Base 5e Gnome traits"
+        ]
+    },
+    {
+        "name": "Goblinoid",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 34,
+        "summary": "Incluye goblins, hobgoblins y bugbears dentro del contexto de Aysta. Usa la versi\u00f3n racial aprobada por el DM.",
+        "rules_note": "Separar en Goblin, Hobgoblin y Bugbear m\u00e1s adelante si quieres selectores individuales.",
+        "traits": [
+            "Base 5e Goblinoid traits"
+        ]
+    },
+    {
+        "name": "Halfling",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 34,
+        "summary": "Halflings tienen presencia en aldeas, tabernas, granjas y zonas m\u00e1s tranquilas de Aysta. Usa reglas base de 5e.",
+        "rules_note": "Usar la versi\u00f3n de halfling aprobada por el DM.",
+        "traits": [
+            "Base 5e Halfling traits"
+        ]
+    },
+    {
+        "name": "Human",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 34,
+        "summary": "Humans son comunes en toda Aysta y encajan especialmente bien en Prismatic Falls, el Empire y otros centros de poder. Usa reglas base de 5e.",
+        "rules_note": "Usar Human o Variant Human seg\u00fan permita el DM.",
+        "traits": [
+            "Base 5e Human traits"
+        ]
+    },
+    {
+        "name": "Nephilim",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 35,
+        "summary": "Descendientes de celestiales y mortales, con herencia divina visible y poderes ligados a la luz y la protecci\u00f3n.",
+        "asi": {
+            "wis": 2,
+            "choice": 1
+        },
+        "age": "Maduran como humanos; viven algunas d\u00e9cadas m\u00e1s.",
+        "size": "Medium",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "Celestial",
+            "one of your choice"
+        ],
+        "traits": [
+            "Darkvision",
+            "Angelic Resistance",
+            "Divine Legacy",
+            "Blessing of the Gods"
+        ],
+        "trait_descriptions": {
+            "Darkvision": "Visi\u00f3n en penumbra/oscuridad hasta 60 pies.",
+            "Angelic Resistance": "Resistencia a da\u00f1o radiante.",
+            "Divine Legacy": "Conoces thaumaturgy y light. A nivel 3 puedes lanzar cure wounds una vez por descanso largo. A nivel 5 puedes lanzar invisibility sobre ti una vez por descanso largo. Sabidur\u00eda es tu atributo de lanzamiento.",
+            "Blessing of the Gods": "Pendiente de revisi\u00f3n exacta antes de automatizar."
+        },
+        "needs_review": [
+            "Blessing of the Gods"
+        ]
+    },
+    {
+        "name": "Nomad",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 36,
+        "summary": "Seres cristalinos de origen extraplanar, flotantes y viajeros. Son buenos exploradores, comerciantes y estudiosos.",
+        "asi": {
+            "dex": 1,
+            "choice_wis_or_cha": 2
+        },
+        "age": "Adultos cerca de los 6 a\u00f1os; viven hasta unos 400 a\u00f1os.",
+        "size": "Medium",
+        "speed": 30,
+        "languages": [
+            "Nomadic",
+            "Common",
+            "two of your choice"
+        ],
+        "traits": [
+            "Crystal Form",
+            "Hover",
+            "Detach Hand",
+            "Split & Reform",
+            "Planar Knowledge",
+            "Musical Adept"
+        ],
+        "trait_descriptions": {
+            "Crystal Form": "No necesitas comer, beber ni respirar. Sin armadura, CA 11 + DEX; puedes usar escudo.",
+            "Hover": "Flotas 1-2 pies usando tu velocidad. Ignoras terreno dif\u00edcil no m\u00e1gico; sobre l\u00edquidos cuenta como terreno dif\u00edcil.",
+            "Detach Hand": "Conoces mage hand, visible como cristales. Destreza es tu atributo de lanzamiento.",
+            "Split & Reform": "Puedes usar Disengage como acci\u00f3n adicional en cada turno.",
+            "Planar Knowledge": "En pruebas de Inteligencia sobre planos distintos al Material, tratas la habilidad como competente y duplicas PB.",
+            "Musical Adept": "En pruebas para identificar o replicar m\u00fasica, tratas la habilidad/instrumento como competente y duplicas PB."
+        }
+    },
+    {
+        "name": "Orc",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 37,
+        "summary": "Orcs de Aysta est\u00e1n ligados a los conflictos del Shattered Empire y sus estados. Usa reglas base aprobadas por el DM.",
+        "rules_note": "Usar la versi\u00f3n de orc aprobada por el DM.",
+        "traits": [
+            "Base 5e Orc traits"
+        ]
+    },
+    {
+        "name": "Half-Orc",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 37,
+        "summary": "Half-Orcs encajan en las culturas del Empire, Prismatic Falls y zonas de frontera. Usa reglas base de 5e.",
+        "rules_note": "Usar la versi\u00f3n de half-orc aprobada por el DM.",
+        "traits": [
+            "Base 5e Half-Orc traits"
+        ]
+    },
+    {
+        "name": "Soulfueled",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 38,
+        "summary": "Constructos alimentados por almas, fabricados para tareas sociales, laborales, defensivas o t\u00e9cnicas.",
+        "asi": {
+            "con": 1
+        },
+        "age": "No tienen m\u00e1ximo de vida claro; cada alma suele durar d\u00e9cadas. Inmunes a envejecimiento m\u00e1gico.",
+        "size": "Medium",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "one of your choice"
+        ],
+        "traits": [
+            "Constructed Form",
+            "The Nightmare",
+            "Borrowed Memories"
+        ],
+        "trait_descriptions": {
+            "Constructed Form": "Ventaja contra veneno, resistencia a da\u00f1o de veneno, no necesitas comer/beber/respirar e inmunidad a enfermedad.",
+            "The Nightmare": "No duermes; entras en estado inactivo 6 horas. Durante ese tiempo recibes memorias borrosas del alma que te alimenta.",
+            "Borrowed Memories": "Tras descanso corto o largo, obtienes aleatoriamente una competencia de habilidad que no tengas hasta tu pr\u00f3ximo descanso corto o largo."
+        },
+        "subraces": [
+            {
+                "name": "Assistant",
+                "summary": "Dise\u00f1ado para recepci\u00f3n, negociaci\u00f3n y comunicaci\u00f3n.",
+                "asi": {
+                    "cha": 2
+                },
+                "traits": [
+                    "Eloquent",
+                    "Translator"
+                ],
+                "trait_descriptions": {
+                    "Eloquent": "Competencia en Persuasion.",
+                    "Translator": "Puedes lanzar comprehend languages una vez por descanso corto o largo; mientras dura, puedes hablar uno de los idiomas que oyes o lees. Constituci\u00f3n es tu atributo de lanzamiento."
+                }
+            },
+            {
+                "name": "Laborer",
+                "summary": "Dise\u00f1ado para fuerza f\u00edsica, construcci\u00f3n y carga.",
+                "asi": {
+                    "str": 2
+                },
+                "traits": [
+                    "Powerful Build",
+                    "Tireless"
+                ],
+                "trait_descriptions": {
+                    "Powerful Build": "Cuentas como una talla mayor para carga, empujar, arrastrar o levantar.",
+                    "Tireless": "Como acci\u00f3n adicional recuperas 1d6 + tu nivel PV. Se recupera en descanso largo."
+                }
+            },
+            {
+                "name": "Guardian",
+                "summary": "Dise\u00f1ado como protector.",
+                "asi": {
+                    "dex": 2
+                },
+                "traits": [
+                    "Battle Ready",
+                    "Monster Hunter"
+                ],
+                "trait_descriptions": {
+                    "Battle Ready": "Competencia con armadura ligera y dos armas marciales a distancia a elecci\u00f3n.",
+                    "Monster Hunter": "Puedes lanzar detect evil and good una vez por descanso largo. Constituci\u00f3n es tu atributo de lanzamiento."
+                }
+            },
+            {
+                "name": "Mechanic",
+                "summary": "Dise\u00f1ado para reparaci\u00f3n, herramientas e investigaci\u00f3n.",
+                "asi": {
+                    "int": 2
+                },
+                "traits": [
+                    "Tinkerer",
+                    "Minor Magic"
+                ],
+                "trait_descriptions": {
+                    "Tinkerer": "Competencia con tinker\u2019s tools y una herramienta adicional a elecci\u00f3n.",
+                    "Minor Magic": "Conoces un cantrip de la lista de wizard. Constituci\u00f3n es tu atributo de lanzamiento."
+                }
+            }
+        ]
+    },
+    {
+        "name": "Split Soul",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 40,
+        "summary": "Dos personajes comparten una sola alma. Requiere que otro jugador tambi\u00e9n elija Split Soul.",
+        "asi": {
+            "choice": 2,
+            "another_choice": 1
+        },
+        "special_requirement": "Dos personajes del grupo deben elegir esta raza. No pueden elegir los mismos atributos para el ASI.",
+        "origin_race": "Elige una raza de origen para apariencia, tama\u00f1o y edad; no obtienes sus dem\u00e1s rasgos.",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "one of your choice"
+        ],
+        "traits": [
+            "Origin Race",
+            "Origin Trait",
+            "Bonded Telepathy",
+            "Bonded Bravery",
+            "Bonded Powers"
+        ],
+        "trait_descriptions": {
+            "Origin Race": "Determina apariencia, tama\u00f1o y edad, pero no concede sus dem\u00e1s rasgos.",
+            "Origin Trait": "Elige darkvision 60 pies o competencia en una habilidad.",
+            "Bonded Telepathy": "Puedes comunicarte telep\u00e1ticamente con tu bonded sin importar distancia si est\u00e1n en el mismo plano.",
+            "Bonded Bravery": "A 30 pies de tu bonded, tienes ventaja contra miedo.",
+            "Bonded Powers": "Ambos comparten 2 cargas que se recuperan cuando ambos terminan descanso corto o largo."
+        },
+        "bonded_powers": [
+            {
+                "name": "Swap",
+                "effect": "Gasta 1 carga como acci\u00f3n adicional para que ambos teleporten e intercambien lugares."
+            },
+            {
+                "name": "Guard",
+                "effect": "Gasta 1 carga como reacci\u00f3n cuando uno recibe da\u00f1o para que el otro reciba ese da\u00f1o."
+            },
+            {
+                "name": "Aid",
+                "effect": "Gasta 1 carga como reacci\u00f3n cuando tu bonded hace una prueba, salvaci\u00f3n o ataque con arma en el que t\u00fa tienes competencia para darle ventaja."
+            }
+        ]
+    },
+    {
+        "name": "Tiefling",
+        "source": "Crystalpunk Campaign Guide + base 5e",
+        "source_page": 41,
+        "summary": "Tieflings son frecuentes en la cultura urbana de Crystalpunk y conectan bien con Prismatic Falls y temas infernales. Usa reglas base de 5e.",
+        "rules_note": "Usar la versi\u00f3n de tiefling aprobada por el DM.",
+        "traits": [
+            "Base 5e Tiefling traits"
+        ]
+    },
+    {
+        "name": "Unwoken",
+        "source": "Crystalpunk Campaign Guide",
+        "source_page": 42,
+        "summary": "Proyecciones psi\u00f3nicas de otro plano, con cuerpo de energ\u00eda, flotaci\u00f3n y talento para alterar la realidad.",
+        "asi": {
+            "int": 2,
+            "dex": 1,
+            "wis": 1
+        },
+        "age": "Maduran como humanos; viven unos 150 a\u00f1os.",
+        "size": "Medium",
+        "speed": 30,
+        "languages": [
+            "Common",
+            "one of your choice"
+        ],
+        "traits": [
+            "Psionic Being",
+            "Hover",
+            "Otherworldly Knowledge",
+            "Bend Reality",
+            "Psionic Casting"
+        ],
+        "trait_descriptions": {
+            "Psionic Being": "Resistencia a da\u00f1o ps\u00edquico.",
+            "Hover": "Flotas 1-2 pies usando tu velocidad. Ignoras terreno dif\u00edcil no m\u00e1gico; sobre l\u00edquidos cuenta como terreno dif\u00edcil.",
+            "Otherworldly Knowledge": "En pruebas de Inteligencia sobre pueblos, artefactos o criaturas antiguas, tratas la habilidad como competente y duplicas PB.",
+            "Bend Reality": "Conoces thaumaturgy y mage hand invisible. A nivel 3 puedes lanzar alter self una vez por descanso largo. Inteligencia es tu atributo de lanzamiento.",
+            "Psionic Casting": "Si no tienes una clase lanzadora con Inteligencia, puedes cambiar a Inteligencia el atributo de una clase con Spellcasting o Pact Magic."
+        }
+    }
+]

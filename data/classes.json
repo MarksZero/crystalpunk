@@ -1,0 +1,1331 @@
+[
+  {
+    "name": "Barbarian",
+    "kind": "base_5e_with_crystalpunk_option",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 44,
+    "hit_die": "d12",
+    "crystalpunk_roles": [
+      "Brute",
+      "Bodyguard",
+      "Street warrior"
+    ],
+    "summary": "Guerrero brutal de calle, impulsado por furia y presencia física. Crystalpunk añade Path of the Curse y una opción para jugar bárbaros con armas a distancia de corto alcance.",
+    "recommended_abilities": [
+      "Strength",
+      "Constitution"
+    ],
+    "subclasses": [
+      "Path of the Curse"
+    ],
+    "optional_features": [
+      {
+        "name": "Shotgun Slayer",
+        "level": 1,
+        "summary": "Permite usar Fuerza con armas a distancia dentro de 20 pies y hacerlas interactuar con Rage/Reckless Attack/Brutal Critical bajo condiciones. Reduce el dado de golpe del bárbaro a d10."
+      },
+      {
+        "name": "Armored Defense",
+        "level": null,
+        "summary": "Permite describir Unarmored Defense como una armadura mecánica personal sin contar como armadura."
+      }
+    ],
+    "subclass_details": {
+      "Path of the Curse": {
+        "source_page": 46,
+        "summary": "Primal Path para bárbaros que llevan una presencia maliciosa dentro del cuerpo y la liberan durante la furia.",
+        "features": [
+          {
+            "level": 3,
+            "name": "Colossal Might",
+            "summary": "Mejora golpes sin armas e improvised weapons usando Fuerza."
+          },
+          {
+            "level": 3,
+            "name": "Unleashed Fury",
+            "summary": "Durante Rage puedes entrar en berserk y añadir efectos según el tipo de arma."
+          },
+          {
+            "level": 6,
+            "name": "Ungodly Physique",
+            "summary": "Mejoras físicas: saltos, daño a objetos y capacidad de carga/agarre."
+          },
+          {
+            "level": 6,
+            "name": "Brutal Strikes",
+            "summary": "Golpes sin armas e improvised weapons cuentan como mágicos."
+          },
+          {
+            "level": 10,
+            "name": "Strength Over All",
+            "summary": "Puedes sumar Fuerza a varias pruebas o salvaciones no mentales."
+          },
+          {
+            "level": 14,
+            "name": "Bloodlust",
+            "summary": "Reacción ofensiva contra criaturas debilitadas."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Bard",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 44,
+    "hit_die": "d8",
+    "crystalpunk_roles": [
+      "Rockstar",
+      "Musician",
+      "Creative"
+    ],
+    "summary": "Artista carismático, figura pública y generador de actitud. En Crystalpunk encaja como músico, performer, influencer mágico o estrella callejera.",
+    "recommended_abilities": [
+      "Charisma",
+      "Dexterity"
+    ],
+    "spellcasting_ability": "Charisma",
+    "subclasses": [
+      "College of Momentum"
+    ],
+    "subclass_details": {
+      "College of Momentum": {
+        "source_page": 47,
+        "summary": "Bard College basado en ritmo, velocidad, movilidad y acumulación musical antes de un gran estallido.",
+        "features": [
+          {
+            "level": 3,
+            "name": "Momentum",
+            "summary": "Aumenta movilidad y mejora la respuesta al inicio del combate."
+          },
+          {
+            "level": 3,
+            "name": "Perfect Timing",
+            "summary": "Usa Bardic Inspiration al tirar iniciativa para mejorar la iniciativa propia o de un aliado."
+          },
+          {
+            "level": 6,
+            "name": "Upbeat Tempo",
+            "summary": "Tu música mantiene al grupo ágil y modifica Countercharm."
+          },
+          {
+            "level": 6,
+            "name": "Build Up",
+            "summary": "Acumula dados musicales y los descarga como daño/impacto."
+          },
+          {
+            "level": 14,
+            "name": "Musical Momentum",
+            "summary": "Movilidad avanzada compartida con quienes se benefician de tu Countercharm e inspiración."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Cleric",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 44,
+    "hit_die": "d8",
+    "crystalpunk_roles": [
+      "Cultist",
+      "Corporate priest",
+      "Executive preacher"
+    ],
+    "summary": "Servidor de culto, sacerdote corporativo o agente religioso de Prismatic Falls.",
+    "recommended_abilities": [
+      "Wisdom",
+      "Constitution"
+    ],
+    "spellcasting_ability": "Wisdom",
+    "subclasses": [
+      "Missionary Domain"
+    ],
+    "subclass_details": {
+      "Missionary Domain": {
+        "source_page": 48,
+        "summary": "Dominio clerical centrado en predicación, influencia social y manipulación emocional mediante fe.",
+        "spells_by_level": {
+          "1": [
+            "bless",
+            "charm person"
+          ],
+          "3": [
+            "enthrall",
+            "suggestion"
+          ],
+          "5": [
+            "beacon of hope",
+            "tongues"
+          ],
+          "7": [
+            "compulsion",
+            "guardian of faith"
+          ],
+          "9": [
+            "dominate person",
+            "modify memory"
+          ]
+        },
+        "features": [
+          {
+            "level": 1,
+            "name": "Bonus Proficiencies",
+            "summary": "Obtienes competencias sociales adecuadas al predicador."
+          },
+          {
+            "level": 1,
+            "name": "Profess Faith",
+            "summary": "Reacción para mejorar tiradas de aliados que proclaman tu fe."
+          },
+          {
+            "level": 2,
+            "name": "Channel Divinity: Sacred Words",
+            "summary": "Alteras emociones de criaturas cercanas."
+          },
+          {
+            "level": 6,
+            "name": "Divine Missionary",
+            "summary": "Influyes mágicamente en humanoides tras hablar de tu deidad."
+          },
+          {
+            "level": 8,
+            "name": "Potent Spellcasting",
+            "summary": "Añade Sabiduría al daño de cantrips de clérigo."
+          },
+          {
+            "level": 17,
+            "name": "Holy Emissary",
+            "summary": "Mejora Sacred Words y permite daño psíquico o PV temporales cada turno."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Druid",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 44,
+    "hit_die": "d8",
+    "crystalpunk_roles": [
+      "Shaman",
+      "Outsider",
+      "Old ways practitioner"
+    ],
+    "summary": "Practicante de caminos antiguos, más ligado a naturaleza, cristales y periferia que a la vida corporativa urbana.",
+    "recommended_abilities": [
+      "Wisdom",
+      "Constitution"
+    ],
+    "spellcasting_ability": "Wisdom",
+    "subclasses": [
+      "Circle of Crystals"
+    ],
+    "subclass_details": {
+      "Circle of Crystals": {
+        "source_page": 49,
+        "summary": "Druid Circle centrado en cristales arcanos, defensa, energía y control mágico.",
+        "features": [
+          {
+            "level": 2,
+            "name": "Crystal Shape",
+            "summary": "Usa Wild Shape para generar una forma/cristalización defensiva o mágica."
+          },
+          {
+            "level": 2,
+            "name": "Crystal Techniques",
+            "summary": "Obtiene técnicas o usos cristalinos adicionales."
+          },
+          {
+            "level": 6,
+            "name": "Crystal Growth",
+            "summary": "Mejora el uso de cristales en combate y apoyo."
+          },
+          {
+            "level": 10,
+            "name": "Arcane Crystal",
+            "summary": "Mayor manipulación de energía cristalina."
+          },
+          {
+            "level": 14,
+            "name": "Prismatic Form",
+            "summary": "Forma superior de energía/cristalización."
+          }
+        ],
+        "needs_review": [
+          "Algunos nombres/resúmenes deben ajustarse antes de automatización fina."
+        ]
+      }
+    }
+  },
+  {
+    "name": "Fighter",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 44,
+    "hit_die": "d10",
+    "crystalpunk_roles": [
+      "Mercenary",
+      "Hired gun",
+      "Combat specialist"
+    ],
+    "summary": "Experto en combate, mercenario y operador armado. Crystalpunk añade el arquetipo Weaponforger.",
+    "recommended_abilities": [
+      "Strength or Dexterity",
+      "Constitution"
+    ],
+    "subclasses": [
+      "Weaponforger"
+    ],
+    "subclass_details": {
+      "Weaponforger": {
+        "source_page": 50,
+        "summary": "Martial Archetype que modifica armas con efectos arcanos, ideal para combatientes magitech.",
+        "features": [
+          {
+            "level": 3,
+            "name": "Weapon Mods",
+            "summary": "Aplica efectos arcanos a armas; varios modificadores cambian daño, alcance o control."
+          },
+          {
+            "level": 3,
+            "name": "Arcane Weaponry",
+            "summary": "Conecta el uso marcial con dispositivos/armas arcanas."
+          },
+          {
+            "level": 7,
+            "name": "Expanded Modding",
+            "summary": "Amplía el uso de modificaciones."
+          },
+          {
+            "level": 10,
+            "name": "Improved Weapon Mods",
+            "summary": "Mejora la eficacia de las modificaciones."
+          },
+          {
+            "level": 15,
+            "name": "Rapid Reconfiguration",
+            "summary": "Mayor flexibilidad para cambiar o aplicar mods."
+          },
+          {
+            "level": 18,
+            "name": "Master Weaponforger",
+            "summary": "Culminación del estilo de armas modificadas."
+          }
+        ],
+        "needs_review": [
+          "Automatizar weapon mods en módulo de armas."
+        ]
+      }
+    }
+  },
+  {
+    "name": "Monk",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 44,
+    "hit_die": "d8",
+    "crystalpunk_roles": [
+      "Martial artist",
+      "Samurai",
+      "Vigilante"
+    ],
+    "summary": "Artista marcial urbano, samurái moderno o vigilante callejero.",
+    "recommended_abilities": [
+      "Dexterity",
+      "Wisdom"
+    ],
+    "subclasses": [
+      "Way of the Streets"
+    ],
+    "optional_features": [
+      {
+        "name": "Armored Defense",
+        "level": null,
+        "summary": "Permite describir Unarmored Defense como traje o armadura mecánica personal sin contar como armadura."
+      }
+    ],
+    "subclass_details": {
+      "Way of the Streets": {
+        "source_page": 52,
+        "summary": "Monastic Tradition urbana basada en movilidad, combate callejero y presencia de vigilante.",
+        "features": [
+          {
+            "level": 3,
+            "name": "Street Fighting",
+            "summary": "Mejora el combate improvisado/callejero."
+          },
+          {
+            "level": 3,
+            "name": "Urban Movement",
+            "summary": "Aprovecha entornos urbanos para movilidad."
+          },
+          {
+            "level": 6,
+            "name": "Crowd Control",
+            "summary": "Opciones para mantener presión en peleas urbanas."
+          },
+          {
+            "level": 11,
+            "name": "Street Legend",
+            "summary": "Mayor presencia e intimidación urbana."
+          },
+          {
+            "level": 17,
+            "name": "Master of the Streets",
+            "summary": "Culminación del estilo callejero."
+          }
+        ],
+        "needs_review": [
+          "Nombres exactos pendientes de revisar antes de automatizar."
+        ]
+      }
+    }
+  },
+  {
+    "name": "Paladin",
+    "kind": "base_5e_with_crystalpunk_option",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 44,
+    "hit_die": "d10",
+    "crystalpunk_roles": [
+      "Vigilante",
+      "Holy gunman",
+      "Rebel knight"
+    ],
+    "summary": "Vigilante o guerrero juramentado. Crystalpunk permite un enfoque de armas a distancia mediante Smite modificado.",
+    "recommended_abilities": [
+      "Strength or Dexterity",
+      "Charisma",
+      "Constitution"
+    ],
+    "spellcasting_ability": "Charisma",
+    "subclasses": [
+      "Oath of Rebellion"
+    ],
+    "optional_features": [
+      {
+        "name": "Gun Smiter",
+        "level": 2,
+        "summary": "Al elegir Fighting Style, permite orientar Divine Smite a ataques con armas a distancia y ajusta sus dados a d6."
+      }
+    ],
+    "subclass_details": {
+      "Oath of Rebellion": {
+        "source_page": 53,
+        "summary": "Sacred Oath para paladines rebeldes, anti-opresión y fuertemente ligados al estilo punk del setting.",
+        "features": [
+          {
+            "level": 3,
+            "name": "Oath Spells",
+            "summary": "Lista de conjuros del juramento."
+          },
+          {
+            "level": 3,
+            "name": "Channel Divinity options",
+            "summary": "Opciones de canalización enfocadas en resistencia y rebelión."
+          },
+          {
+            "level": 7,
+            "name": "Aura feature",
+            "summary": "Aura de apoyo/rebeldía."
+          },
+          {
+            "level": 15,
+            "name": "Rebellious protection",
+            "summary": "Defensa o reacción contra control/opresión."
+          },
+          {
+            "level": 20,
+            "name": "Rebellion avatar",
+            "summary": "Forma final del juramento."
+          }
+        ],
+        "needs_review": [
+          "Nombres exactos pendientes de revisar antes de automatizar."
+        ]
+      }
+    }
+  },
+  {
+    "name": "Ranger",
+    "kind": "base_5e_with_crystalpunk_option",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 45,
+    "hit_die": "d10",
+    "crystalpunk_roles": [
+      "Operative",
+      "Wanderer",
+      "Tracker"
+    ],
+    "summary": "Operativo entrenado o explorador de entornos peligrosos. Crystalpunk añade terrenos urbanos y enfoque místico de divinación.",
+    "recommended_abilities": [
+      "Dexterity",
+      "Wisdom"
+    ],
+    "spellcasting_ability": "Wisdom",
+    "subclasses": [
+      "Infernal Rider"
+    ],
+    "optional_features": [
+      {
+        "name": "Urban Explorer",
+        "level": 1,
+        "summary": "Añade High-Rises, Streets y Slums como terrenos favorecidos."
+      },
+      {
+        "name": "Mystic Sight",
+        "level": 3,
+        "summary": "Reemplaza Primeval Awareness por conjuros de adivinación extra que pueden lanzarse gratis una vez por descanso largo."
+      }
+    ],
+    "subclass_details": {
+      "Infernal Rider": {
+        "source_page": 55,
+        "summary": "Ranger Archetype centrado en vehículos, motores infernales y combate montado/vehicular.",
+        "features": [
+          {
+            "level": 3,
+            "name": "Infernal vehicle feature",
+            "summary": "Vínculo con vehículo/montura infernal."
+          },
+          {
+            "level": 3,
+            "name": "Rider magic",
+            "summary": "Conjuros temáticos de movilidad, rastreo o combate."
+          },
+          {
+            "level": 7,
+            "name": "Improved rider",
+            "summary": "Mejoras defensivas o de control en vehículo."
+          },
+          {
+            "level": 11,
+            "name": "Infernal assault",
+            "summary": "Mejora ofensiva de combate montado/vehicular."
+          },
+          {
+            "level": 15,
+            "name": "Master rider",
+            "summary": "Culminación defensiva u ofensiva del arquetipo."
+          }
+        ],
+        "needs_review": [
+          "Nombres exactos pendientes de revisar antes de automatizar."
+        ]
+      }
+    }
+  },
+  {
+    "name": "Rogue",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 45,
+    "hit_die": "d8",
+    "crystalpunk_roles": [
+      "Infiltrator",
+      "Thief",
+      "Agent",
+      "Quickdraw duelist"
+    ],
+    "summary": "Agente táctico, ladrón o infiltrador. Crystalpunk añade Quickdraw, ideal para duelo, reacción inicial y pistolería.",
+    "recommended_abilities": [
+      "Dexterity",
+      "Charisma or Intelligence"
+    ],
+    "subclasses": [
+      "Quickdraw"
+    ],
+    "subclass_details": {
+      "Quickdraw": {
+        "source_page": 57,
+        "summary": "Roguish Archetype de disparo rápido, iniciativa agresiva, duelos y vigilancia.",
+        "features": [
+          {
+            "level": 3,
+            "name": "Opening Shot",
+            "summary": "Reacción tras iniciativa para atacar o reposicionarte al inicio del combate."
+          },
+          {
+            "level": 3,
+            "name": "Quickdraw tricks",
+            "summary": "Opciones adicionales al disparo inicial."
+          },
+          {
+            "level": 9,
+            "name": "Sacred Duel",
+            "summary": "Inicia un duelo social/marcial con beneficios para Sneak Attack."
+          },
+          {
+            "level": 13,
+            "name": "Heightened Awareness",
+            "summary": "No puedes ser sorprendido mientras estás consciente y mejoras lectura social."
+          },
+          {
+            "level": 17,
+            "name": "Vigilant Shot",
+            "summary": "Opening Shot mejorado."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Sorcerer",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 45,
+    "hit_die": "d6",
+    "crystalpunk_roles": [
+      "Mage",
+      "Protector",
+      "Nightmare-touched caster"
+    ],
+    "summary": "Lanzador innato de magia. Crystalpunk añade Nightmare Origin, una fuente ligada al miedo y el vacío.",
+    "recommended_abilities": [
+      "Charisma",
+      "Constitution"
+    ],
+    "spellcasting_ability": "Charisma",
+    "subclasses": [
+      "Nightmare Origin"
+    ],
+    "subclass_details": {
+      "Nightmare Origin": {
+        "source_page": 58,
+        "summary": "Sorcerous Origin que manifiesta miedos e invoca poder de pesadillas.",
+        "features": [
+          {
+            "level": 1,
+            "name": "Incarnation of Fear",
+            "summary": "Ganas una encarnación de miedo con conjuros y efectos asociados."
+          },
+          {
+            "level": 6,
+            "name": "Void Rift",
+            "summary": "Invoca un Void Lurker para combatir junto a ti."
+          },
+          {
+            "level": 14,
+            "name": "Anomalous Form",
+            "summary": "Obtienes dos encarnaciones y mejoras fisiológicas/telepáticas."
+          },
+          {
+            "level": 18,
+            "name": "Dreadful Collapse",
+            "summary": "Explosión de energía sombría que teleporta y asusta enemigos."
+          }
+        ],
+        "incarnations": [
+          "Arachnid",
+          "Disease",
+          "Gloom",
+          "Serpent",
+          "Judgment",
+          "Thunder"
+        ]
+      }
+    }
+  },
+  {
+    "name": "Warlock",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 45,
+    "hit_die": "d8",
+    "crystalpunk_roles": [
+      "Occultist",
+      "Agent",
+      "Soul-bargainer"
+    ],
+    "summary": "Ocultista o agente con pacto sobrenatural. Crystalpunk añade The Lost Soul, un patrono del plano etéreo y las almas perdidas.",
+    "recommended_abilities": [
+      "Charisma",
+      "Constitution"
+    ],
+    "spellcasting_ability": "Charisma",
+    "subclasses": [
+      "The Lost Soul"
+    ],
+    "subclass_details": {
+      "The Lost Soul": {
+        "source_page": 60,
+        "summary": "Otherworldly Patron centrado en el plano etéreo, almas, conocimiento y posesión.",
+        "expanded_spells": {
+          "1": [
+            "heroism",
+            "soul rend"
+          ],
+          "2": [
+            "see invisibility",
+            "spectral barrage"
+          ],
+          "3": [
+            "soul bind",
+            "spirit guardians"
+          ],
+          "4": [
+            "greater invisibility",
+            "phantasmal killer"
+          ],
+          "5": [
+            "mislead",
+            "telekinesis"
+          ]
+        },
+        "features": [
+          {
+            "level": 1,
+            "name": "Eerie Resolve",
+            "summary": "Ventaja contra miedo."
+          },
+          {
+            "level": 1,
+            "name": "Otherworldly Knowledge",
+            "summary": "Tras descanso largo, obtienes competencias temporales en habilidades."
+          },
+          {
+            "level": 6,
+            "name": "Ethereal Scout",
+            "summary": "Aprendes/puedes usar ethereal jaunt y obtienes beneficios en cuerpo etéreo."
+          },
+          {
+            "level": 10,
+            "name": "Spectral Haunting",
+            "summary": "Puedes afectar almas desde el cuerpo etéreo con conjuros no dañinos."
+          },
+          {
+            "level": 14,
+            "name": "Possession",
+            "summary": "Dominate person especial desde cuerpo etéreo."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Wizard",
+    "kind": "base_5e_with_crystalpunk_subclass",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 45,
+    "hit_die": "d6",
+    "crystalpunk_roles": [
+      "Mage",
+      "Academic",
+      "Arcane infiltrator"
+    ],
+    "summary": "Académico arcano, investigador o especialista táctico. Crystalpunk añade Infiltration Magic.",
+    "recommended_abilities": [
+      "Intelligence",
+      "Constitution"
+    ],
+    "spellcasting_ability": "Intelligence",
+    "subclasses": [
+      "Infiltration Magic"
+    ],
+    "subclass_details": {
+      "Infiltration Magic": {
+        "source_page": 61,
+        "summary": "Arcane Tradition para infiltración, sabotaje mágico y manipulación de dispositivos arcanos.",
+        "features": [
+          {
+            "level": 2,
+            "name": "Infiltrator",
+            "summary": "Competencia en Stealth y thieves’ tools."
+          },
+          {
+            "level": 2,
+            "name": "Disrupt Magic",
+            "summary": "Anula temporalmente propiedades mágicas de objetos o criaturas cercanas."
+          },
+          {
+            "level": 6,
+            "name": "Devious Arsenal",
+            "summary": "Añade conjuros de infiltración y mejora preparación/recuperación de slots."
+          },
+          {
+            "level": 10,
+            "name": "Arcane Translocation",
+            "summary": "Crea sigilos invisibles y te teleportas a ellos."
+          },
+          {
+            "level": 14,
+            "name": "Tactical Camouflage",
+            "summary": "Puedes volverte invisible brevemente tras lanzar conjuros."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "name": "Evolutionist",
+    "kind": "crystalpunk_class",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 62,
+    "hit_die": "d10",
+    "crystalpunk_roles": [
+      "Augmented warrior",
+      "Body modifier",
+      "Magitech mutant"
+    ],
+    "summary": "Clase marcial de Crystalpunk centrada en modificar, aumentar o reconstruir el cuerpo mediante augmentations, upgrades e ignition.",
+    "recommended_abilities": [
+      "Constitution",
+      "Strength or Dexterity"
+    ],
+    "saving_throws": [
+      "Constitution",
+      "Charisma"
+    ],
+    "armor": [
+      "Light armor",
+      "Medium armor",
+      "Shields"
+    ],
+    "weapons": [
+      "Simple weapons"
+    ],
+    "tools": [],
+    "skills_choose": {
+      "count": 2,
+      "options": [
+        "Acrobatics",
+        "Athletics",
+        "Intimidation",
+        "Investigation",
+        "Medicine",
+        "Stealth",
+        "Survival / Navigation"
+      ]
+    },
+    "multiclass_minimum": {
+      "str": 13,
+      "con": 13
+    },
+    "subclasses": [
+      "Method of Innovation",
+      "Method of Mutation",
+      "Method of Infusion"
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Evolutionary Method",
+        "summary": "Eliges Innovation, Mutation o Infusion."
+      },
+      {
+        "level": 1,
+        "name": "Augmentations",
+        "summary": "Eliges dos augmentations corporales iniciales; otra a nivel 6."
+      },
+      {
+        "level": 2,
+        "name": "Upgrades",
+        "summary": "Desarrollas upgrades y activas una cantidad limitada tras descansar."
+      },
+      {
+        "level": 2,
+        "name": "Reconstruction",
+        "summary": "Tu cuerpo se repara mejor durante descansos cortos y recupera partes perdidas."
+      },
+      {
+        "level": 3,
+        "name": "Metabolic Ignition",
+        "summary": "Quemas vitalidad para potenciar augmentations temporalmente."
+      },
+      {
+        "level": 3,
+        "name": "Undying",
+        "summary": "Resistes caer a 0 PV con una salvación que aumenta de dificultad."
+      },
+      {
+        "level": 5,
+        "name": "Extra Attack",
+        "summary": "Atacas dos veces con Attack action."
+      },
+      {
+        "level": 6,
+        "name": "Relentless Ignition",
+        "summary": "Puedes encender dos augmentations aumentando el coste de PV."
+      },
+      {
+        "level": 9,
+        "name": "Hardened Mind",
+        "summary": "Obtienes competencia en una salvación adicional."
+      },
+      {
+        "level": 11,
+        "name": "Unyielding Strikes",
+        "summary": "Ataque adicional mientras estás ignited o bajo la mitad de PV."
+      },
+      {
+        "level": 14,
+        "name": "Immortality",
+        "summary": "Envejeces muy lentamente e ignoras necesidades físicas."
+      },
+      {
+        "level": 15,
+        "name": "Wounded Ambition",
+        "summary": "Mientras estás ignited o herido, no puedes ser asustado y criticas con 19-20."
+      },
+      {
+        "level": 20,
+        "name": "Final Form",
+        "summary": "Forma final y mejora de inmortalidad."
+      }
+    ],
+    "augmentations": [
+      {
+        "name": "Arm",
+        "summary": "Competencia con armas marciales y manos como evolutionary weapons."
+      },
+      {
+        "name": "Core",
+        "summary": "Aumenta PV máximo por nivel."
+      },
+      {
+        "name": "Exterior",
+        "summary": "CA natural basada en Constitución si no usas armadura."
+      },
+      {
+        "name": "Growth",
+        "summary": "Nuevas partes corporales que pueden servir como evolutionary weapons."
+      },
+      {
+        "name": "Head",
+        "summary": "Competencia en Perception y otra habilidad."
+      },
+      {
+        "name": "Leg",
+        "summary": "Aumenta velocidad."
+      }
+    ],
+    "subclass_details": {
+      "Method of Innovation": {
+        "source_page": 69,
+        "summary": "Enhancements construidos, tecnológicos, arcanos o artificiales.",
+        "features": [
+          {
+            "level": 1,
+            "name": "Inventor/Tinkering feature",
+            "summary": "Orientación a creación y mejoras fabricadas."
+          },
+          {
+            "level": 7,
+            "name": "Innovation feature",
+            "summary": "Mejora de método."
+          },
+          {
+            "level": 13,
+            "name": "Innovation feature",
+            "summary": "Mejora avanzada."
+          },
+          {
+            "level": 17,
+            "name": "Innovation capstone",
+            "summary": "Ráfaga o descarga extrema de innovación."
+          }
+        ],
+        "needs_review": [
+          "Nombres exactos de features pendientes de revisión fina."
+        ]
+      },
+      "Method of Mutation": {
+        "source_page": 69,
+        "summary": "Mutación física por alquimia, maldición, parásito o biología extrema.",
+        "features": [
+          {
+            "level": 1,
+            "name": "Alchemist",
+            "summary": "Competencia con alchemist's supplies y poisoner's kit."
+          },
+          {
+            "level": 1,
+            "name": "Mutant Reflexes",
+            "summary": "Reacción/ofensiva adicional cuando fallas ataques, con usos limitados."
+          },
+          {
+            "level": 7,
+            "name": "Berserk Mutation",
+            "summary": "Ignition aleatoria y forma berserk con tamaño aumentado y ataques reactivos."
+          },
+          {
+            "level": 13,
+            "name": "Chaotic Mutation",
+            "summary": "Ganas augmentations/upgrades aleatorios temporales."
+          },
+          {
+            "level": 17,
+            "name": "Wrathful Surge",
+            "summary": "Turno adicional agresivo mientras mantienes ignition."
+          }
+        ]
+      },
+      "Method of Infusion": {
+        "source_page": 70,
+        "summary": "Forma corporal infundida con magia; mezcla evolución corporal y lanzamiento limitado de conjuros.",
+        "spellcasting_ability": "Charisma",
+        "features": [
+          {
+            "level": 1,
+            "name": "Spellcasting",
+            "summary": "Lanzamiento parcial usando la lista de sorcerer y Carisma."
+          },
+          {
+            "level": 1,
+            "name": "Arcane Connection",
+            "summary": "Conexión con magia y conjuros como detect magic."
+          },
+          {
+            "level": 7,
+            "name": "Spell Form",
+            "summary": "Al encender ignition, tu cuerpo se vuelve magia pura por un tiempo breve."
+          },
+          {
+            "level": 13,
+            "name": "Arcane Absorption",
+            "summary": "Mitiga efectos dañinos de tus propios conjuros y recupera PV."
+          },
+          {
+            "level": 17,
+            "name": "Spell Strike",
+            "summary": "Reemplaza un ataque con un conjuro de acción."
+          }
+        ]
+      }
+    },
+    "upgrades_categories": [
+      "Basic",
+      "Arm",
+      "Core",
+      "Exterior",
+      "Growth",
+      "Head",
+      "Leg"
+    ],
+    "needs_app_modules": [
+      "Augmentation selector",
+      "Active upgrades tracker",
+      "Metabolic Ignition resource"
+    ]
+  },
+  {
+    "name": "Soulshaper",
+    "kind": "crystalpunk_class",
+    "source": "Crystalpunk Campaign Guide",
+    "source_page": 76,
+    "hit_die": "d8",
+    "crystalpunk_roles": [
+      "Spiritualist",
+      "Psychopomp",
+      "Soul mage"
+    ],
+    "summary": "Clase mágica de Crystalpunk que manipula almas, emociones, energía espiritual y vínculos entre plano material y etéreo.",
+    "recommended_abilities": [
+      "Wisdom",
+      "Constitution"
+    ],
+    "spellcasting_ability": "Wisdom",
+    "saving_throws": [
+      "Wisdom",
+      "Charisma"
+    ],
+    "armor": [],
+    "weapons": [
+      "Simple weapons"
+    ],
+    "tools": [],
+    "skills_choose": {
+      "count": 2,
+      "options": [
+        "Deception",
+        "Insight",
+        "Intimidation",
+        "Medicine",
+        "Perception",
+        "Persuasion",
+        "Religion",
+        "Sleight of Hand"
+      ]
+    },
+    "multiclass_minimum": {
+      "wis": 13
+    },
+    "subclasses": [
+      "Discipline of Soothsaying",
+      "Discipline of Witchcraft",
+      "Discipline of Manifestation",
+      "Discipline of Soulblades"
+    ],
+    "features": [
+      {
+        "level": 1,
+        "name": "Mystical Defense",
+        "summary": "Sin armadura, CA = 10 + Destreza + Sabiduría."
+      },
+      {
+        "level": 1,
+        "name": "Spellcasting",
+        "summary": "Lanzamiento de conjuros de Soulshaper usando Sabiduría."
+      },
+      {
+        "level": 2,
+        "name": "Spiritual Discipline",
+        "summary": "Eliges una disciplina espiritual."
+      },
+      {
+        "level": 2,
+        "name": "Spectral Sight",
+        "summary": "Analizas emociones, capacidades o secretos del alma de una criatura."
+      },
+      {
+        "level": 3,
+        "name": "Soul Surge",
+        "summary": "Explosión espiritual con daño y efecto emocional elegido."
+      },
+      {
+        "level": 3,
+        "name": "Emotional Aspect",
+        "summary": "Eliges emoción/aspecto que modifica Soul Surge."
+      },
+      {
+        "level": 5,
+        "name": "Ethereal Sense",
+        "summary": "Usas Spectral Sight para detectar presencias etéreas."
+      },
+      {
+        "level": 6,
+        "name": "Spiritual Meditation",
+        "summary": "Repartes curación durante meditación/descanso."
+      },
+      {
+        "level": 7,
+        "name": "Phantasmal Eye",
+        "summary": "Visión espiritual mejorada y marcas de alma."
+      },
+      {
+        "level": 11,
+        "name": "Reaper / Guardian",
+        "summary": "Eliges camino ofensivo de absorción o protector de almas."
+      },
+      {
+        "level": 14,
+        "name": "Elevated Vision",
+        "summary": "Spectral Sight sin límite de usos."
+      },
+      {
+        "level": 18,
+        "name": "Everlasting Soul",
+        "summary": "Conexión superior con el alma."
+      },
+      {
+        "level": 18,
+        "name": "Spirit Shift",
+        "summary": "Lanzas efectos de desplazamiento espiritual."
+      },
+      {
+        "level": 20,
+        "name": "Ascendant Aspect",
+        "summary": "Ganas un segundo aspecto emocional y más usos de Soul Surge."
+      }
+    ],
+    "soul_surge_aspects": [
+      "Acceptance / Serenity",
+      "Fear / Preservation",
+      "Grief / Love",
+      "Hate / Retribution",
+      "Regret / Ambition"
+    ],
+    "subclass_details": {
+      "Discipline of Soothsaying": {
+        "source_page": 83,
+        "summary": "Disciplina de visiones, rituales, presagios y apoyo espiritual.",
+        "features": [
+          {
+            "level": 2,
+            "name": "Spiritual Visions",
+            "summary": "Interviene tiradas propias o de aliados mediante visiones."
+          },
+          {
+            "level": 2,
+            "name": "Soothsayer’s Rituals",
+            "summary": "Amplía el acceso a rituales."
+          },
+          {
+            "level": 5,
+            "name": "Spirit’s Blessing",
+            "summary": "Mejora apoyo al usar acciones espirituales."
+          },
+          {
+            "level": 10,
+            "name": "Guidance of the Spirits",
+            "summary": "Mejora el gasto de visiones."
+          },
+          {
+            "level": 15,
+            "name": "Summon Spirit",
+            "summary": "Invoca un espíritu con opciones como escudo o toque decadente."
+          }
+        ]
+      },
+      "Discipline of Witchcraft": {
+        "source_page": 84,
+        "summary": "Disciplina de maldiciones, marcas de alma, control y manipulación hostil.",
+        "features": [
+          {
+            "level": 2,
+            "name": "Bound Familiar",
+            "summary": "Vinculas una bestia pequeña como familiar."
+          },
+          {
+            "level": 2,
+            "name": "Spectral Brand",
+            "summary": "Marca el alma de un objetivo para penalizar tiradas o drenar energía."
+          },
+          {
+            "level": 5,
+            "name": "Ruinous Witchery",
+            "summary": "Añade Sabiduría al daño de cantrips y hechizos."
+          },
+          {
+            "level": 10,
+            "name": "Soul Shackle",
+            "summary": "Marca dos criaturas y vincula su movimiento/condiciones/daño."
+          },
+          {
+            "level": 15,
+            "name": "Eldritch Control",
+            "summary": "Redirige ataques enemigos manipulando el alma."
+          }
+        ],
+        "discipline_spells": {
+          "2": [
+            "hideous laughter"
+          ],
+          "5": [
+            "ray of enfeeblement"
+          ],
+          "9": [
+            "animate dead"
+          ],
+          "13": [
+            "blight"
+          ],
+          "17": [
+            "dominate person"
+          ]
+        }
+      },
+      "Discipline of Manifestation": {
+        "source_page": 85,
+        "summary": "Disciplina que manifiesta el alma como guardián etéreo para combatir y explorar.",
+        "features": [
+          {
+            "level": 2,
+            "name": "Manifest Soul",
+            "summary": "Manifiestas un guardián intangible que ataca, defiende y usa Sabiduría para fuerza."
+          },
+          {
+            "level": 2,
+            "name": "Soul Scout",
+            "summary": "Envías la manifestación a explorar de forma invisible."
+          },
+          {
+            "level": 5,
+            "name": "Spirit Brawl",
+            "summary": "La manifestación puede hacer dos soul strikes y usar grapple/shove."
+          },
+          {
+            "level": 10,
+            "name": "Beatdown",
+            "summary": "Ráfaga de tres soul strikes que puede aturdir."
+          },
+          {
+            "level": 15,
+            "name": "Flash Strike",
+            "summary": "Turno extra reactivo antes de un ataque enemigo."
+          }
+        ],
+        "discipline_spells": {
+          "2": [
+            "false life"
+          ],
+          "5": [
+            "warding bond"
+          ],
+          "9": [
+            "spirit guardians"
+          ],
+          "13": [
+            "arcane eye"
+          ],
+          "17": [
+            "arcane hand"
+          ]
+        }
+      },
+      "Discipline of Soulblades": {
+        "source_page": 86,
+        "summary": "Disciplina marcial que transforma el alma en armas espectrales.",
+        "features": [
+          {
+            "level": 2,
+            "name": "Conjure Soulblades",
+            "summary": "Conjuras hasta dos armas espirituales y usas Sabiduría para ataque/daño."
+          },
+          {
+            "level": 2,
+            "name": "Fighting Style",
+            "summary": "Obtienes un Fighting Style de Fighter."
+          },
+          {
+            "level": 2,
+            "name": "Wanderer’s Poise",
+            "summary": "Competencia social y opción de usar Sabiduría en una habilidad social."
+          },
+          {
+            "level": 5,
+            "name": "Extra Attack",
+            "summary": "Atacas dos veces con soulblades; tres veces desde nivel 15."
+          },
+          {
+            "level": 10,
+            "name": "Battle Trance",
+            "summary": "Mientras concentras, mejoras defensa mental y movilidad."
+          },
+          {
+            "level": 15,
+            "name": "Soulblade Overdrive",
+            "summary": "Agrandas soulblades y duplicas dados de daño durante 1 minuto."
+          }
+        ],
+        "discipline_spells": {
+          "2": [
+            "shield"
+          ],
+          "5": [
+            "spiritual weapon"
+          ],
+          "9": [
+            "haste"
+          ],
+          "13": [
+            "freedom of movement"
+          ],
+          "17": [
+            "antilife shell"
+          ]
+        }
+      }
+    },
+    "needs_app_modules": [
+      "Soul Surge tracker",
+      "Emotional Aspect selector",
+      "Soulshaper spell list",
+      "Discipline spell auto-add"
+    ]
+  }
+]

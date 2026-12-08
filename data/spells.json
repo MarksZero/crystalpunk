@@ -1,0 +1,717 @@
+[
+  {
+    "name": "Binding Contract",
+    "level": 3,
+    "school": "Enchantment",
+    "classes": [
+      "Cleric",
+      "Paladin",
+      "Soulshaper",
+      "Warlock"
+    ],
+    "casting_time": "1 minute",
+    "range": "Touch",
+    "components": [
+      "S",
+      "M"
+    ],
+    "material": "Blood from caster and target",
+    "duration": "5 days",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 108,
+    "tags": [
+      "contract",
+      "social",
+      "control",
+      "utility"
+    ],
+    "summary": "Crea un acuerdo reforzado mágicamente, con objetivos y castigos definidos. El objetivo puede aceptar o rechazar el contrato; si lo acepta, el contrato se vuelve difícil de disipar.",
+    "summary_en": "Creates a magically enforced agreement with objectives and punishments. The target can accept or decline; accepted contracts are difficult to dispel."
+  },
+  {
+    "name": "Break/Repair",
+    "level": 1,
+    "school": "Transmutation",
+    "classes": [
+      "Bard",
+      "Sorcerer",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "30 feet",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Handheld construction tool",
+    "duration": "1 hour",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 108,
+    "tags": [
+      "utility",
+      "construction",
+      "repair"
+    ],
+    "summary": "Usa magia como una herramienta de construcción invisible para romper, construir o reparar objetos mundanos desatendidos a mayor velocidad.",
+    "summary_en": "Uses magic like an invisible construction tool to break, construct or repair mundane unattended objects at increased speed."
+  },
+  {
+    "name": "Capture Soul",
+    "level": 3,
+    "school": "Necromancy",
+    "classes": [
+      "Cleric",
+      "Soulshaper",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "Touch",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Magically sensitive object worth at least 100 gp",
+    "duration": "Instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 108,
+    "tags": [
+      "soul",
+      "resurrection",
+      "mana",
+      "utility"
+    ],
+    "summary": "Captura el alma de una criatura recién muerta dentro de un objeto, pausando los límites de tiempo para resurrección. También puede consumir el alma para recuperar vida y mejorar la economía de maná.",
+    "summary_en": "Captures the soul of a recently dead creature in an object, pausing resurrection time limits. Can instead consume the soul for healing and mana economy."
+  },
+  {
+    "name": "Channel Senses",
+    "level": 1,
+    "school": "Divination",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Druid",
+      "Ranger",
+      "Soulshaper",
+      "Sorcerer",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "1 mile",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Bat fur and fresh water",
+    "duration": "1 hour",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 109,
+    "tags": [
+      "broadcast",
+      "surveillance",
+      "senses",
+      "utility"
+    ],
+    "summary": "Permite compartir sentidos elegidos desde una criatura voluntaria o un objeto marcado. En Prismatic Falls, la infraestructura puede extender el hechizo a escala de ciudad.",
+    "summary_en": "Shares selected senses from a willing creature or marked object. In Prismatic Falls, infrastructure can extend the spell citywide."
+  },
+  {
+    "name": "Ethereal Jaunt",
+    "level": 3,
+    "school": "Necromancy",
+    "classes": [
+      "Cleric",
+      "Soulshaper",
+      "Sorcerer",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "Touch",
+    "components": [
+      "V",
+      "M"
+    ],
+    "material": "Crystals or similar objects worth at least 50 gp covering the target's eyes",
+    "duration": "Up to 4 hours",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 109,
+    "tags": [
+      "ethereal",
+      "soulspace",
+      "travel",
+      "utility"
+    ],
+    "summary": "Proyecta la conciencia de una criatura voluntaria en un cuerpo etéreo, dejando su cuerpo material paralizado. En Prismatic Falls, esto conecta con el Soulspace.",
+    "summary_en": "Projects a willing creature's consciousness into an ethereal body, leaving the material body paralyzed. In Prismatic Falls this connects to Soulspace."
+  },
+  {
+    "name": "Holographic Image",
+    "level": 1,
+    "school": "Illusion",
+    "classes": [
+      "Sorcerer",
+      "Wizard"
+    ],
+    "casting_time": "1 minute",
+    "range": "10 feet",
+    "components": [
+      "V",
+      "M"
+    ],
+    "material": "Arcane dust worth at least 10 gp, consumed",
+    "duration": "Until dispelled",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 109,
+    "tags": [
+      "illusion",
+      "advertising",
+      "visual",
+      "utility"
+    ],
+    "summary": "Crea una imagen visual plana y translúcida sobre una superficie o saliendo desde ella, con opción de animarla entre varias imágenes.",
+    "summary_en": "Creates a flat translucent visual image on or from a surface, optionally animating between several images."
+  },
+  {
+    "name": "Imbue Knowledge",
+    "level": 1,
+    "school": "Enchantment",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Soulshaper",
+      "Sorcerer",
+      "Wizard"
+    ],
+    "casting_time": "10 minutes",
+    "range": "Touch",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Small orb or magically sensitive object worth at least 10 gp",
+    "duration": "Until dispelled",
+    "concentration": false,
+    "ritual": true,
+    "source_page": 110,
+    "tags": [
+      "memory",
+      "information",
+      "utility"
+    ],
+    "summary": "Guarda un recuerdo, idea, mensaje o imagen de tu mente dentro de un objeto, con opción de protegerlo mediante una contraseña.",
+    "summary_en": "Stores a memory, idea, message or image from your mind into an object, optionally locked by a password."
+  },
+  {
+    "name": "Infuse Weapon",
+    "level": 1,
+    "school": "Transmutation",
+    "classes": [
+      "Cleric",
+      "Druid",
+      "Paladin",
+      "Ranger",
+      "Sorcerer",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 bonus action",
+    "range": "Touch",
+    "components": [
+      "V",
+      "S"
+    ],
+    "material": null,
+    "duration": "Concentration, 1 minute",
+    "concentration": true,
+    "ritual": false,
+    "source_page": 110,
+    "tags": [
+      "weapon",
+      "spell storage",
+      "combat"
+    ],
+    "summary": "Almacena otro hechizo de nivel 1 a 3 dentro de un arma. El hechizo guardado se libera cuando el arma golpea.",
+    "summary_en": "Stores another 1st- to 3rd-level spell in a weapon. The stored spell releases when the weapon hits."
+  },
+  {
+    "name": "Inscribe",
+    "level": 0,
+    "school": "Illusion",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Sorcerer",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "Touch",
+    "components": [
+      "V",
+      "S"
+    ],
+    "material": null,
+    "duration": "Until dispelled",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 110,
+    "tags": [
+      "message",
+      "rune",
+      "utility"
+    ],
+    "summary": "Inscribe un mensaje rúnico brillante de hasta 25 palabras sobre una superficie. Puede quedar oculto o visible en un plano elegido.",
+    "summary_en": "Inscribes a glowing runic message of up to 25 words on a surface. It can be hidden or visible on a chosen plane."
+  },
+  {
+    "name": "Lightning Blade",
+    "level": 0,
+    "school": "Evocation",
+    "classes": [
+      "Sorcerer",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "Self (5-foot radius)",
+    "components": [
+      "S",
+      "M"
+    ],
+    "material": "Melee weapon worth at least 1 cp",
+    "duration": "1 round",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 110,
+    "tags": [
+      "melee",
+      "lightning",
+      "combat"
+    ],
+    "damage": "scales by level",
+    "summary": "Realiza un ataque cuerpo a cuerpo con un arma electrificada. La energía estática castiga el uso de reacciones o se activa inmediatamente después de una carga.",
+    "summary_en": "Makes a melee attack with an electrified weapon. Static energy punishes reaction use or triggers immediately after a charge."
+  },
+  {
+    "name": "Minor Telekinesis",
+    "level": 1,
+    "school": "Transmutation",
+    "classes": [
+      "Bard",
+      "Sorcerer",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "30 feet",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Metal spoon or similar metal object",
+    "duration": "Concentration, 1 hour",
+    "concentration": true,
+    "ritual": false,
+    "source_page": 110,
+    "tags": [
+      "telekinesis",
+      "object",
+      "utility"
+    ],
+    "summary": "Mueve y manipula objetos desatendidos de hasta 500 libras usando fuerza mental y control preciso.",
+    "summary_en": "Moves and manipulates unattended objects up to 500 pounds with mental force and fine control."
+  },
+  {
+    "name": "Mute",
+    "level": 2,
+    "school": "Transmutation",
+    "classes": [
+      "Bard",
+      "Ranger",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "Touch",
+    "components": [
+      "S",
+      "M"
+    ],
+    "material": "Small bit of wool",
+    "duration": "1 hour",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 111,
+    "tags": [
+      "silence",
+      "stealth",
+      "anti-caster",
+      "utility"
+    ],
+    "summary": "Silencia a una criatura u objeto. Una criatura puede quedar impedida de lanzar conjuros verbales, o puede volverse capaz de lanzar conjuros en silencio.",
+    "summary_en": "Mutes a creature or object. A creature can be blocked from verbal spellcasting or made able to cast silently."
+  },
+  {
+    "name": "Overload Firearm",
+    "level": 1,
+    "school": "Evocation",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Ranger",
+      "Sorcerer",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 bonus action",
+    "range": "Self",
+    "components": [
+      "V"
+    ],
+    "material": null,
+    "duration": "1 round",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 111,
+    "tags": [
+      "firearm",
+      "arcanic",
+      "combat"
+    ],
+    "damage": "+1d12 force, scales with slot",
+    "summary": "Sobrecarga el siguiente ataque a distancia realizado con un arma arcánica, permitiendo usar el atributo de lanzamiento para ataque y daño, además de añadir daño de fuerza.",
+    "summary_en": "Overloads the next ranged attack made with an arcanic weapon, allowing spellcasting ability for attack/damage and adding force damage."
+  },
+  {
+    "name": "Pocket Dimension",
+    "level": 2,
+    "school": "Transmutation",
+    "classes": [
+      "Sorcerer",
+      "Wizard"
+    ],
+    "casting_time": "1 minute",
+    "range": "Touch",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Crystal worth at least 50 gp, consumed",
+    "duration": "Until dispelled",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 112,
+    "tags": [
+      "storage",
+      "space",
+      "utility"
+    ],
+    "summary": "Crea un agujero extradimensional de 10 pies de diámetro en una superficie. Su contenido persiste entre lanzamientos y puede ser vaciado hacia otro plano.",
+    "summary_en": "Creates a 10-foot diameter extradimensional hole in a surface. Contents persist between castings and can be dumped into another plane."
+  },
+  {
+    "name": "Power Chord",
+    "level": 0,
+    "school": "Transmutation",
+    "classes": [
+      "Bard"
+    ],
+    "casting_time": "1 action",
+    "range": "30 feet",
+    "components": [
+      "V",
+      "M"
+    ],
+    "material": "Arcane instrument",
+    "duration": "1 round",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 112,
+    "tags": [
+      "bard",
+      "thunder",
+      "support",
+      "combat"
+    ],
+    "damage": "1d4 thunder, scales by level",
+    "summary": "Dispara un proyectil sónico. Al impactar, inflige daño de trueno y da ventaja al siguiente ataque contra el objetivo antes de tu próximo turno.",
+    "summary_en": "Fires a sonic projectile. On hit it deals thunder damage and gives advantage to the next attack against the target before your next turn."
+  },
+  {
+    "name": "Reveal Secrets",
+    "level": 2,
+    "school": "Divination",
+    "classes": [
+      "Paladin",
+      "Ranger"
+    ],
+    "casting_time": "1 action",
+    "range": "Self",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Shard of glass",
+    "duration": "Concentration, 10 minutes",
+    "concentration": true,
+    "ritual": false,
+    "source_page": 112,
+    "tags": [
+      "investigation",
+      "secrets",
+      "utility"
+    ],
+    "summary": "Escanea el espacio cercano en busca de puertas ocultas, objetos movidos recientemente, escritura, arte, símbolos o insignias, y mejora las pruebas para encontrar pistas.",
+    "summary_en": "Scans nearby space for hidden doors, recently moved objects, writing, art, symbols or insignias, and improves clue-finding checks."
+  },
+  {
+    "name": "Search",
+    "level": 0,
+    "school": "Divination",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Druid",
+      "Soulshaper",
+      "Sorcerer",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "Self",
+    "components": [
+      "V"
+    ],
+    "material": null,
+    "duration": "Instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 112,
+    "tags": [
+      "information",
+      "common knowledge",
+      "utility"
+    ],
+    "summary": "Formula una pregunta y recibe una respuesta basada en conocimiento común dentro de la región cercana.",
+    "summary_en": "Asks one question and receives an answer drawn from common knowledge within the surrounding region."
+  },
+  {
+    "name": "Snapshot",
+    "level": 0,
+    "school": "Divination",
+    "classes": [
+      "Bard",
+      "Warlock",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "Self",
+    "components": [
+      "S"
+    ],
+    "material": null,
+    "duration": "Instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 113,
+    "tags": [
+      "memory",
+      "illusion support",
+      "utility"
+    ],
+    "summary": "Guarda una imagen mental perfecta de lo que ves, que luego puede mejorar detalles de ilusiones o compartirse mediante contacto.",
+    "summary_en": "Stores a perfect mental image of what you see, which can later improve illusion detail or be shared by touch."
+  },
+  {
+    "name": "Soul Bind",
+    "level": 3,
+    "school": "Necromancy",
+    "classes": [
+      "Soulshaper"
+    ],
+    "casting_time": "1 bonus action",
+    "range": "Self",
+    "components": [
+      "V",
+      "S"
+    ],
+    "material": null,
+    "duration": "1 minute",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 113,
+    "tags": [
+      "soulshaper",
+      "soul",
+      "combat",
+      "debuff"
+    ],
+    "damage": "extra damage on first force/radiant/necrotic damage",
+    "summary": "Potencia el próximo daño de fuerza, radiante o necrótico que inflijas, añadiendo daño adicional e imponiendo una opción de condición más fuerte.",
+    "summary_en": "Empowers the next force, radiant or necrotic damage you deal, adding damage and imposing a stronger condition option."
+  },
+  {
+    "name": "Soul Rend",
+    "level": 1,
+    "school": "Necromancy",
+    "classes": [
+      "Soulshaper"
+    ],
+    "casting_time": "1 bonus action",
+    "range": "Self",
+    "components": [
+      "V",
+      "S"
+    ],
+    "material": null,
+    "duration": "1 minute",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 113,
+    "tags": [
+      "soulshaper",
+      "soul",
+      "combat",
+      "debuff"
+    ],
+    "damage": "+1d6 or more",
+    "summary": "Potencia el próximo daño de fuerza, radiante o necrótico que inflijas, añadiendo daño y una opción de miedo, movimiento forzado o daño adicional.",
+    "summary_en": "Empowers the next force, radiant or necrotic damage you deal, adding damage and a fear, forced movement or damage option."
+  },
+  {
+    "name": "Spectral Barrage",
+    "level": 2,
+    "school": "Evocation",
+    "classes": [
+      "Soulshaper"
+    ],
+    "casting_time": "1 action",
+    "range": "Self (60-foot line)",
+    "components": [
+      "V",
+      "S"
+    ],
+    "material": null,
+    "duration": "Instantaneous",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 113,
+    "tags": [
+      "soulshaper",
+      "line",
+      "combat"
+    ],
+    "damage": "2d12 force/radiant/necrotic, scales with slot",
+    "summary": "Crea una línea de energía espiritual de 60 pies. Los objetivos hacen una salvación de Destreza o reciben daño y son empujados.",
+    "summary_en": "Creates a 60-foot line of spiritual energy. Targets make a Dexterity save or take damage and are pushed."
+  },
+  {
+    "name": "Stasis",
+    "level": 2,
+    "school": "Transmutation",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Soulshaper",
+      "Sorcerer",
+      "Wizard"
+    ],
+    "casting_time": "1 action / 1 hour",
+    "range": "30 feet",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Iron worth at least 50 gp, consumed if cast over 1 hour",
+    "duration": "Varies",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 114,
+    "tags": [
+      "control",
+      "object",
+      "utility",
+      "combat"
+    ],
+    "summary": "Fija brevemente a una criatura u objeto en su lugar, o deja un objeto inmóvil durante un año si se lanza durante 1 hora.",
+    "summary_en": "Locks a creature or object in place briefly, or fixes an object in place for a year when cast over 1 hour."
+  },
+  {
+    "name": "Visions of Old",
+    "level": 3,
+    "school": "Divination",
+    "classes": [
+      "Bard",
+      "Cleric",
+      "Druid",
+      "Paladin",
+      "Ranger",
+      "Wizard"
+    ],
+    "casting_time": "1 action",
+    "range": "30 feet",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Sticks, bones or similar tokens worth at least 25 gp",
+    "duration": "Concentration, 10 minutes",
+    "concentration": true,
+    "ritual": false,
+    "source_page": 114,
+    "tags": [
+      "investigation",
+      "past",
+      "illusion",
+      "utility"
+    ],
+    "summary": "Reproduce fragmentos de un evento pasado que se cree ocurrió cerca. Los sigilos preparados pueden hacer que la visión sea más clara.",
+    "summary_en": "Replays fragments of a past event believed to have happened nearby. Prepared sigils can make the replay clearer."
+  },
+  {
+    "name": "Warm/Chill",
+    "level": 2,
+    "school": "Transmutation",
+    "classes": [
+      "Druid",
+      "Ranger",
+      "Wizard"
+    ],
+    "casting_time": "1 action / 1 hour",
+    "range": "5 feet",
+    "components": [
+      "V",
+      "S",
+      "M"
+    ],
+    "material": "Coal or wool and a crystal worth at least 50 gp, consumed if cast over 1 hour",
+    "duration": "Varies",
+    "concentration": false,
+    "ritual": false,
+    "source_page": 115,
+    "tags": [
+      "temperature",
+      "environment",
+      "resistance",
+      "utility"
+    ],
+    "summary": "Crea una llama cálida o fría que protege contra temperaturas extremas o regula un área cuando se lanza en formato prolongado.",
+    "summary_en": "Creates a warm or chill flame that protects against extreme temperatures or regulates an area when cast long-form."
+  }
+]

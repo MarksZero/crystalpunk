@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Leather Jacket",
+    "type": "light",
+    "cost_gp": 50,
+    "base_ac_1_4": 12,
+    "base_ac_5_plus": 12,
+    "modifier": "dex",
+    "max_modifier": null,
+    "stealth": "normal",
+    "type_es": "ligera",
+    "modifier_es": "Destreza",
+    "stealth_es": "normal"
+  },
+  {
+    "name": "Thick Coat",
+    "type": "light",
+    "cost_gp": 50,
+    "base_ac_1_4": 13,
+    "base_ac_5_plus": 13,
+    "modifier": "dex",
+    "max_modifier": null,
+    "stealth": "disadvantage",
+    "type_es": "ligera",
+    "modifier_es": "Destreza",
+    "stealth_es": "desventaja"
+  },
+  {
+    "name": "Tactical Vest",
+    "type": "medium",
+    "cost_gp": 100,
+    "base_ac_1_4": 13,
+    "base_ac_5_plus": 14,
+    "modifier": "dex",
+    "max_modifier": 2,
+    "stealth": "normal",
+    "type_es": "media",
+    "modifier_es": "Destreza",
+    "stealth_es": "normal"
+  },
+  {
+    "name": "Plated Vest",
+    "type": "medium",
+    "cost_gp": 100,
+    "base_ac_1_4": 14,
+    "base_ac_5_plus": 15,
+    "modifier": "dex",
+    "max_modifier": 2,
+    "stealth": "disadvantage",
+    "type_es": "media",
+    "modifier_es": "Destreza",
+    "stealth_es": "desventaja"
+  },
+  {
+    "name": "Carbon Plate",
+    "type": "heavy",
+    "cost_gp": 300,
+    "base_ac_1_4": 12,
+    "base_ac_5_plus": 14,
+    "modifier": "str",
+    "max_modifier": 3,
+    "stealth": "normal",
+    "type_es": "pesada",
+    "modifier_es": "str",
+    "stealth_es": "normal"
+  },
+  {
+    "name": "Assault Suit",
+    "type": "heavy",
+    "cost_gp": 300,
+    "base_ac_1_4": 13,
+    "base_ac_5_plus": 15,
+    "modifier": "str",
+    "max_modifier": 3,
+    "stealth": "disadvantage",
+    "type_es": "pesada",
+    "modifier_es": "str",
+    "stealth_es": "desventaja"
+  },
+  {
+    "name": "Tactical Shield",
+    "type": "shield",
+    "cost_gp": 50,
+    "ac_bonus": 2,
+    "stealth": "normal",
+    "type_es": "escudo",
+    "modifier_es": "—",
+    "stealth_es": "normal"
+  }
+]

@@ -1,0 +1,292 @@
+{
+  "source": "Crystalpunk Campaign Guide",
+  "source_pages": [
+    204,
+    205,
+    206,
+    207,
+    208
+  ],
+  "recommended_for_crystalpunk": [
+    "skills",
+    "resting",
+    "magic_item_slots"
+  ],
+  "optional_rules": [
+    "resurrection",
+    "edge_die"
+  ],
+  "skills": {
+    "recommended": true,
+    "summary": "Crystalpunk ajusta las habilidades para entornos urbanos, sociales y de tecnología mágica.",
+    "replacements": [
+      {
+        "old": "Wisdom (Survival)",
+        "new": "Wisdom (Navigation)",
+        "summary": "Se usa para rastrear criaturas o personas y encontrar la mejor ruta por calles, zonas baldías o áreas peligrosas.",
+        "old_es": "Sabiduría (Supervivencia)",
+        "new_es": "Sabiduría (Navegación)",
+        "summary_en": "Used to track creatures or people and find the best path through streets, wastelands or dangerous areas."
+      },
+      {
+        "old": "Wisdom (Animal Handling)",
+        "new": "Wisdom (Streetwise)",
+        "summary": "Se usa para experiencia urbana, reglas no escritas, pandillas, reputación, rivalidades, crimen, identidades falsas y acceso a lugares exclusivos.",
+        "old_es": "Sabiduría (Trato con Animales)",
+        "new_es": "Sabiduría (Callejeo)",
+        "summary_en": "Used for urban experience, unwritten rules, gangs, reputation, rivalries, crime, false identities and access to exclusive places."
+      }
+    ],
+    "animal_handling_fallback": "Cuando normalmente se usaría Trato con Animales con animales, usa Sabiduría (Naturaleza).",
+    "adjustments": [
+      {
+        "skill": "Arcana",
+        "summary": "Incluye tecnología mágica y cómo funciona.",
+        "skill_es": "Arcana",
+        "summary_en": "Includes magical technology and how it functions."
+      },
+      {
+        "skill": "History",
+        "summary": "Incluye conocimiento general, militar, logístico, económico y político.",
+        "skill_es": "Historia",
+        "summary_en": "Includes general knowledge, military, logistics, economics and politics."
+      },
+      {
+        "skill": "Nature",
+        "summary": "Incluye geografía, biología, comida, venenos y narcóticos.",
+        "skill_es": "Naturaleza",
+        "summary_en": "Includes geography, biology, food, poisons and narcotics."
+      },
+      {
+        "skill": "Religion",
+        "summary": "Incluye los cultos de Prismatic Falls y sus actividades.",
+        "skill_es": "Religión",
+        "summary_en": "Includes the cults of Prismatic Falls and their activities."
+      },
+      {
+        "skill": "Intimidation",
+        "summary": "Puede usarse para mantener la calma bajo amenaza, incluyendo duelos de intimidación enfrentados.",
+        "skill_es": "Intimidación",
+        "summary_en": "Can be used to keep your cool when threatened, including contested intimidation standoffs."
+      }
+    ],
+    "summary_en": "Crystalpunk adjusts skills for urban, magitech and social environments.",
+    "animal_handling_fallback_en": "When Animal Handling would normally be used for animals, use Wisdom (Nature) instead."
+  },
+  "resting": {
+    "recommended": true,
+    "summary": "Los descansos se alargan para que las misiones puedan durar varios días y sigan exigiendo recursos.",
+    "short_rest": {
+      "duration": "10 minutos a 8 horas",
+      "can_include_sleep": true,
+      "benefit_choice": "Durante un tiempo muerto válido, el personaje elige si obtiene beneficios de descanso corto.",
+      "uses_before_long_rest": 2,
+      "refresh": "Los usos se reinician después de un descanso largo.",
+      "duration_en": "10 minutes to 8 hours",
+      "benefit_choice_en": "During qualifying downtime, the character chooses whether to gain short rest benefits.",
+      "refresh_en": "Uses reset after a long rest."
+    },
+    "long_rest": {
+      "duration": "Al menos 5 días",
+      "location": "Zona civilizada y segura, como un pueblo o ciudad",
+      "not_allowed": "Zonas no civilizadas o inseguras",
+      "hit_dice_recovered": "Todos los dados de golpe gastados",
+      "exhaustion": "Se reduce a 0",
+      "duration_en": "At least 5 days",
+      "location_en": "Civilized and safe area such as a town or city",
+      "not_allowed_en": "Uncivilized or unsafe areas",
+      "hit_dice_recovered_en": "All spent hit dice",
+      "exhaustion_en": "Reduced to 0"
+    },
+    "additional_alterations": [
+      {
+        "name": "Arcane Recovery",
+        "summary": "Después de usar Arcane Recovery, un wizard no puede volver a usarlo hasta completar un descanso largo.",
+        "summary_en": "After using Arcane Recovery, a wizard cannot use it again until completing a long rest."
+      },
+      {
+        "name": "Magic item charges",
+        "summary": "Los objetos que recuperan cargas a diario ahora recargan cuando el usuario completa un descanso largo y realiza un ritual especial. Recuperan hasta el máximo en lugar de tirar dados.",
+        "summary_en": "Items that regain charges daily now recharge after the user completes a long rest and performs a special ritual. Charged items regain up to maximum charges instead of rolling."
+      },
+      {
+        "name": "Time Extension",
+        "summary": "Los conjuros, rasgos y efectos de magic items de larga duración se extienden según la tabla de duración. No cambia tiempos de lanzamiento, tareas ni rituales.",
+        "summary_en": "Long-duration spells, features and magic item effects are extended according to the duration table. Does not change casting times, tasks or rituals."
+      }
+    ],
+    "time_extension": [
+      {
+        "original": "8 hours",
+        "new": "5 days"
+      },
+      {
+        "original": "24 hours",
+        "new": "7 days"
+      }
+    ],
+    "druid_note": "A nivel 11, Wild Shape dura hasta 5 días al usar esta regla.",
+    "item_recharge_ritual_examples": [
+      "Colocado sobre brasas o cerca del fuego.",
+      "Clavado en piedra hasta recargarse.",
+      "Bañado en una pequeña cantidad de sangre.",
+      "Enterrado en tierra o material similar.",
+      "Colocado bajo un árbol grande, arbusto o planta similar.",
+      "Sumergido en agua.",
+      "Llevado encima mientras haces cincuenta flexiones al día.",
+      "Dejado al cielo abierto, a la vista del sol y la luna."
+    ],
+    "summary_en": "Resting is stretched so missions can span multiple days while remaining resource-intensive.",
+    "druid_note_en": "At 11th level, Wild Shape lasts up to 5 days when using this rule."
+  },
+  "magic_item_slots": {
+    "recommended": true,
+    "summary": "Los magic items se tratan como mejoras tecnológicas. Los personajes despiertan objetos usando capacidad de slots en lugar del límite tradicional de attunement.",
+    "total_slots_formula": "2 + nivel del personaje",
+    "slot_requirements": [
+      {
+        "rarity": "Common",
+        "prerequisite": null,
+        "slots_required": 1
+      },
+      {
+        "rarity": "Uncommon",
+        "prerequisite": null,
+        "slots_required": 2
+      },
+      {
+        "rarity": "Rare",
+        "prerequisite": "5th level",
+        "slots_required": 4
+      },
+      {
+        "rarity": "Very Rare",
+        "prerequisite": "11th level",
+        "slots_required": 6
+      },
+      {
+        "rarity": "Legendary",
+        "prerequisite": "17th level",
+        "slots_required": 8
+      }
+    ],
+    "attunement": {
+      "extra_slot_cost": 1,
+      "summary": "Los objetos que requieren attunement cuestan 1 slot adicional. Despertar el objeto reemplaza el attunement tradicional si el personaje podría sintonizarlo normalmente.",
+      "unlimited_attuned_items": true,
+      "class_feature_attunement_slots": "Convierte slots extra de attunement en slots extra de magic items.",
+      "summary_en": "Items that require attunement cost 1 extra slot. Awakening replaces traditional attunement, provided the character could attune normally.",
+      "class_feature_attunement_slots_en": "Convert extra attunement slots into extra magic item slots."
+    },
+    "utility_slot": {
+      "summary": "Cada personaje tiene un utility slot especial para tres objetos iniciales que no consumen slots normales.",
+      "items": [
+        "meeting stone",
+        "bag of holding",
+        "un common magic item no consumible"
+      ],
+      "summary_en": "Each character has a special utility slot for three starter items that do not consume normal slots."
+    },
+    "balancing": [
+      "Solo puede aplicarse un bono estático de CA proveniente de magic items despertados.",
+      "Las CD fijas de magic items usan la CD de conjuros del usuario; si no tiene, usa 8 + modificador de Inteligencia + bono de competencia.",
+      "Los objetos que fijan un valor de atributo solo pueden despertarse si el atributo relevante está como máximo 3 puntos por debajo del valor objetivo, o si ya es 20.",
+      "Las armas mágicas ligeras emparejadas o armas usables con combate a dos armas pueden despertarse como par por el costo de un solo objeto.",
+      "Los magic items compuestos por varias piezas despiertan todas sus partes como un solo objeto; usa promedios en lugar de tirar cantidad.",
+      "Los magic items creados por rasgos de clase siempre están despertados sin gastar slots."
+    ],
+    "challenge_adjustment": [
+      {
+        "character_level": "1-4",
+        "considered_level_increase": "+0.5 para la mitad del grupo, redondeado hacia abajo",
+        "considered_level_increase_en": "+0.5 for half the party, rounded down"
+      },
+      {
+        "character_level": "5-8",
+        "considered_level_increase": "+1"
+      },
+      {
+        "character_level": "9-12",
+        "considered_level_increase": "+2"
+      },
+      {
+        "character_level": "13-16",
+        "considered_level_increase": "+3"
+      },
+      {
+        "character_level": "17-20",
+        "considered_level_increase": "+4"
+      }
+    ],
+    "pre_awakened_items": "Herramientas arcanas como armas de fuego arcanas, arcane watch y crystal flashlight normalmente no necesitan despertar y no se consideran magic items.",
+    "summary_en": "Magic items are treated as technological upgrades. Characters awaken items using slot capacity instead of traditional attunement limits.",
+    "total_slots_formula_en": "2 + character level",
+    "pre_awakened_items_en": "Arcane tools such as arcane firearms, arcane watch and crystal flashlight normally do not need awakening and are not considered magic items."
+  },
+  "resurrection": {
+    "recommended": false,
+    "optional": true,
+    "summary": "Reglas opcionales de muerte pensadas para hacer que morir y revivir tenga más peso.",
+    "severed_soul": {
+      "trigger": "1 minuto después de que un personaje jugador o PNJ importante muera en combate.",
+      "roll": "d20",
+      "dc_formula": "10 + 5 por cada resurrección previa, excluyendo revivify",
+      "failure": "El alma se pierde para siempre y no puede revivir salvo por wish.",
+      "ally_help": "Un aliado voluntario a 5 pies puede dar ventaja; después, la futura CD de Severed Soul de ese aliado aumenta en 5.",
+      "trigger_en": "1 minute after a player character or important NPC dies in combat.",
+      "dc_formula_en": "10 + 5 per previous revival, excluding revivify",
+      "failure_en": "Soul is lost forever and cannot be revived except by wish.",
+      "ally_help_en": "A willing ally within 5 feet can grant advantage; afterward that ally's future Severed Soul DC increases by 5."
+    },
+    "soul_exchange": {
+      "summary": "Todos los conjuros de resurrección excepto revivify requieren consumir un alma adicional de una criatura viva del mismo tipo que el objetivo.",
+      "sacrifice": "El sacrificio debe estar presente y consciente durante todo el tiempo de lanzamiento; puede ser involuntario si no puede alejarse.",
+      "consequence": "El sacrificio muere y su alma se pierde para siempre, salvo por wish.",
+      "refusal": "Si el objetivo rechaza la resurrección, el conjuro falla antes de perder componentes.",
+      "summary_en": "All resurrection spells except revivify require an additional consumed soul from a living creature of the same creature type as the target.",
+      "sacrifice_en": "The sacrifice must be present and conscious for the full casting time; unwilling is allowed if they cannot move away.",
+      "consequence_en": "The sacrifice dies and its soul is lost forever, except by wish.",
+      "refusal_en": "If the target refuses resurrection, the spell fails before components are lost."
+    },
+    "last_stands": {
+      "feature_level": 3,
+      "feature_name": "Blaze of Glory",
+      "summary": "Un personaje puede elegir un último turno impulsado por el alma en cualquier momento, incluso al morir. Recupera recursos y puede hacer acciones heroicas, luego muere con el alma perdida para siempre salvo por wish.",
+      "summary_en": "A character can choose a final soul-driven turn at any time, even at death. They recover resources and can perform heroic actions, then die with their soul lost forever except by wish."
+    },
+    "summary_en": "Optional death rules meant to make death and revival more meaningful."
+  },
+  "edge_die": {
+    "recommended": false,
+    "optional": true,
+    "summary": "Un d4 usado para simplificar ventajas situacionales menores. Al usarlo, ignora las reglas normales de cobertura media y tres cuartos.",
+    "die": "d4",
+    "positive": "Si una criatura tiene edge en una tirada contra otra criatura, suma d4.",
+    "negative": "Si el oponente tiene edge contra la tirada, resta d4.",
+    "cancellation": "Si ambos lados tienen edge, se cancela.",
+    "applies_to": [
+      "pruebas de característica",
+      "tiradas de ataque",
+      "tiradas de salvación"
+    ],
+    "examples": [
+      "Cobertura o terreno elevado contra un atacante a distancia.",
+      "Flanquear a un oponente cuerpo a cuerpo por la espalda.",
+      "Daño de relámpago contra un objetivo mojado o de pie en agua.",
+      "Usar el entorno creativamente, como saltar desde una silla antes de atacar."
+    ],
+    "summary_en": "A d4 used to simplify minor situational advantages. When used, ignore regular half-cover and three-quarters-cover rules.",
+    "positive_en": "If a creature has the edge on a roll against another creature, add d4.",
+    "negative_en": "If the opponent has the edge against the roll, subtract d4.",
+    "cancellation_en": "If both sides have edge, it cancels."
+  },
+  "recommended_for_crystalpunk_es": [
+    "habilidades",
+    "descansos",
+    "espacios de magic items"
+  ],
+  "optional_rules_es": [
+    "resurrección",
+    "edge die"
+  ]
+}

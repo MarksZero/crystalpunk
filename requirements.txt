@@ -1,0 +1,5 @@
+# Paquetes probados en entorno local Windows / PyCharm.
+# Flet incluye el frontend web, CLI y escritorio utilizado por la CLI.
+flet[all]==0.85.3
+# flet-web 0.85.x requiere openapi_prefix; FastAPI 0.145+ lo eliminó.
+fastapi==0.144.0

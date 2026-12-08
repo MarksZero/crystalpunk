@@ -1,0 +1,1 @@
+Aquí se guardarán las exportaciones de cada campaña.

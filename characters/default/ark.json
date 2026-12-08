@@ -1,0 +1,261 @@
+{
+  "name": "ark",
+  "handle": "perro",
+  "level": 3,
+  "race": "Beastfolk",
+  "subrace": "Furborn",
+  "char_class": "Barbarian",
+  "subclass": "Path of the Curse",
+  "background": "Mercenary",
+  "background_applied": "Mercenary",
+  "armor_class": 13,
+  "armor_equipped": "Thick Coat",
+  "shield_equipped": "",
+  "initiative_bonus": 0,
+  "speed": 40,
+  "max_hp": 29,
+  "current_hp": 29,
+  "temp_hp": 0,
+  "abilities": {
+    "str": 14,
+    "dex": 11,
+    "con": 12,
+    "int": 10,
+    "wis": 11,
+    "cha": 12
+  },
+  "proficient_saves": [
+    "str",
+    "con"
+  ],
+  "proficient_skills": [
+    "Atletismo",
+    "Intimidación"
+  ],
+  "languages": [
+    "Common",
+    "Wild"
+  ],
+  "tools": [],
+  "manual_asi_choices": [],
+  "manual_language_choices": [],
+  "manual_tool_choices": [],
+  "class_resources": {
+    "Rage": {
+      "name": "Rage",
+      "current": 3,
+      "max": 3,
+      "reset": "Long Rest",
+      "notes": "Usos de Rage según nivel."
+    }
+  },
+  "class_resource_profile": "Barbarian|Path of the Curse|3",
+  "evolutionist": {
+    "augmentations": [],
+    "developed_upgrades": [],
+    "active_upgrades": [],
+    "ignition_active": false,
+    "ignited_augmentation": "",
+    "hp_spent_ignition": 0,
+    "undying_dc": 10,
+    "applied_profile": ""
+  },
+  "soulshaper": {
+    "aspect": "",
+    "second_aspect": "",
+    "surge_current": 0,
+    "surge_active": false,
+    "surge_damage_type": "force",
+    "spectral_sight_current": 0,
+    "meditation_used": false,
+    "path": "Reaper",
+    "path_uses_current": 0,
+    "soul_fragments": 0,
+    "manifestation_active": false,
+    "soulblades_active": 0,
+    "overdrive_active": false,
+    "discipline_spells_applied": false,
+    "applied_profile": ""
+  },
+  "weapons": [],
+  "equipment": [
+    {
+      "name": "pathfinding gear or thieves' tools",
+      "qty": 1,
+      "notes": "Background: Mercenary"
+    },
+    {
+      "name": "Casual Gear",
+      "qty": 1,
+      "notes": "Background: Mercenary"
+    },
+    {
+      "name": "Tactical Vest",
+      "qty": 1,
+      "notes": "Equipado"
+    },
+    {
+      "name": "Leather Jacket",
+      "qty": 1,
+      "notes": "Equipado"
+    },
+    {
+      "name": "Thick Coat",
+      "qty": 1,
+      "notes": "Equipado"
+    }
+  ],
+  "spells": [],
+  "spell_slots": {},
+  "spell_slot_profile": "Barbarian|Path of the Curse|3|none",
+  "spellcasting_profile": {
+    "type": "none",
+    "ability": "cha",
+    "mode": "none",
+    "cantrips": 0,
+    "known": 0
+  },
+  "creation_step": 7,
+  "creation_checklist": {},
+  "last_validation_report": [
+    {
+      "level": "ok",
+      "category": "Identidad",
+      "title": "Nombre definido",
+      "detail": "ark",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Identidad",
+      "title": "Raza seleccionada",
+      "detail": "Beastfolk",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Identidad",
+      "title": "Clase seleccionada",
+      "detail": "Barbarian",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Identidad",
+      "title": "Background seleccionado",
+      "detail": "Mercenary",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Raza",
+      "title": "Raza aplicada o revisada",
+      "detail": "Beastfolk|Furborn|ASI",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Clase",
+      "title": "PV máximos calculados",
+      "detail": "29 PV",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Clase",
+      "title": "PV actuales en rango",
+      "detail": "29/29",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Clase",
+      "title": "Salvaciones competentes OK",
+      "detail": "Fuerza, Constitución",
+      "fix": null
+    },
+    {
+      "level": "warn",
+      "category": "Pendientes",
+      "title": "Quedan 2 pendientes",
+      "detail": "Resuélvelos en Builder → Pendientes accionables.",
+      "fix": null
+    },
+    {
+      "level": "info",
+      "category": "Pendientes",
+      "title": "Background idioma: faltan 1 elección(es).",
+      "detail": "Pendiente detectado.",
+      "fix": null
+    },
+    {
+      "level": "info",
+      "category": "Pendientes",
+      "title": "Herramienta: falta(n) 1 elección(es).",
+      "detail": "Pendiente detectado.",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Equipo",
+      "title": "CA calculada",
+      "detail": "CA 13",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Equipo",
+      "title": "Armadura competente",
+      "detail": "Thick Coat",
+      "fix": null
+    },
+    {
+      "level": "warn",
+      "category": "Armas",
+      "title": "Sin armas registradas",
+      "detail": "Añade armas en Armas o aplica equipo inicial.",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Equipo",
+      "title": "Gear packs dentro del límite",
+      "detail": "0/3",
+      "fix": null
+    },
+    {
+      "level": "ok",
+      "category": "Magic Items",
+      "title": "Magic item slots OK",
+      "detail": "0/5",
+      "fix": null
+    },
+    {
+      "level": "info",
+      "category": "Hechizos",
+      "title": "Clase sin spellcasting automático",
+      "detail": "No requiere slots.",
+      "fix": null
+    },
+    {
+      "level": "warn",
+      "category": "Archivo",
+      "title": "Personaje no guardado en esta sesión",
+      "detail": "Usa Guardar o Guardar como.",
+      "fix": null
+    }
+  ],
+  "magic_items": [],
+  "revivals": 0,
+  "severed_soul_penalty": 0,
+  "builder_choices_pending": [],
+  "notes": "",
+  "race_asi_applied": "Beastfolk|Furborn|ASI",
+  "_meta": {
+    "app": "Crystalpunk Character Sheet",
+    "schema": "save_load_v3_mysql_optional",
+    "campaign": "default",
+    "saved_at": "2026-10-24T23:27:42",
+    "storage": "local_files"
+  }
+}

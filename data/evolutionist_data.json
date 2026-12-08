@@ -1,0 +1,794 @@
+{
+  "source": "Crystalpunk Campaign Guide",
+  "source_pages": [
+    65,
+    66,
+    67,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75
+  ],
+  "table": [
+    {
+      "level": 1,
+      "upgrades_developed": 0,
+      "active_upgrades": 0
+    },
+    {
+      "level": 2,
+      "upgrades_developed": 2,
+      "active_upgrades": 1
+    },
+    {
+      "level": 3,
+      "upgrades_developed": 4,
+      "active_upgrades": 2
+    },
+    {
+      "level": 4,
+      "upgrades_developed": 4,
+      "active_upgrades": 2
+    },
+    {
+      "level": 5,
+      "upgrades_developed": 4,
+      "active_upgrades": 2
+    },
+    {
+      "level": 6,
+      "upgrades_developed": 6,
+      "active_upgrades": 3
+    },
+    {
+      "level": 7,
+      "upgrades_developed": 6,
+      "active_upgrades": 3
+    },
+    {
+      "level": 8,
+      "upgrades_developed": 6,
+      "active_upgrades": 3
+    },
+    {
+      "level": 9,
+      "upgrades_developed": 6,
+      "active_upgrades": 3
+    },
+    {
+      "level": 10,
+      "upgrades_developed": 8,
+      "active_upgrades": 4
+    },
+    {
+      "level": 11,
+      "upgrades_developed": 8,
+      "active_upgrades": 4
+    },
+    {
+      "level": 12,
+      "upgrades_developed": 8,
+      "active_upgrades": 4
+    },
+    {
+      "level": 13,
+      "upgrades_developed": 8,
+      "active_upgrades": 4
+    },
+    {
+      "level": 14,
+      "upgrades_developed": 10,
+      "active_upgrades": 5
+    },
+    {
+      "level": 15,
+      "upgrades_developed": 10,
+      "active_upgrades": 5
+    },
+    {
+      "level": 16,
+      "upgrades_developed": 10,
+      "active_upgrades": 5
+    },
+    {
+      "level": 17,
+      "upgrades_developed": 10,
+      "active_upgrades": 5
+    },
+    {
+      "level": 18,
+      "upgrades_developed": 12,
+      "active_upgrades": 6
+    },
+    {
+      "level": 19,
+      "upgrades_developed": 12,
+      "active_upgrades": 6
+    },
+    {
+      "level": 20,
+      "upgrades_developed": 12,
+      "active_upgrades": 6
+    }
+  ],
+  "augmentations": [
+    {
+      "name": "Arm",
+      "summary": "Obtienes competencia con todas las armas marciales. Las manos libres pueden usarse como armas evolutivas.",
+      "benefits": [
+        "martial weapons",
+        "evolutionary weapon"
+      ],
+      "ignition": "El primer impacto de cada turno con un arma marcial o arma evolutiva de brazo duplica los dados base de daño y el modificador de atributo.",
+      "summary_en": "Gain proficiency in all martial weapons. Free hands can be used as evolutionary weapons.",
+      "ignition_en": "First hit each turn with a martial weapon or arm evolutionary weapon doubles base damage dice and ability modifier."
+    },
+    {
+      "name": "Core",
+      "summary": "Tu máximo de puntos de golpe aumenta por tu nivel de evolutionist y vuelve a aumentar al subir de nivel.",
+      "benefits": [
+        "hp max + level"
+      ],
+      "ignition": "Ignoras todos los efectos de un conjuro o condición que te esté afectando; puedes encenderlo sin acción adicional si algo te impide actuar.",
+      "summary_en": "Hit point maximum increases by evolutionist level and again by 1 each evolutionist level.",
+      "ignition_en": "Ignore all effects of one spell or condition affecting you; can ignite without bonus action if prevented from acting."
+    },
+    {
+      "name": "Exterior",
+      "summary": "Mientras no uses armadura, tu CA es 13 + modificador de Constitución. Puedes usar escudo.",
+      "benefits": [
+        "natural armor"
+      ],
+      "ignition": "Mientras no uses armadura, obtienes resistencia a todo daño excepto psíquico.",
+      "summary_en": "While not wearing armor, AC equals 13 + CON modifier. Shield allowed.",
+      "ignition_en": "While unarmored, gain resistance to all damage except psychic."
+    },
+    {
+      "name": "Growth",
+      "summary": "Obtienes hasta cuatro rasgos corporales nuevos que pueden usarse como armas evolutivas.",
+      "benefits": [
+        "evolutionary weapon"
+      ],
+      "ignition": "Cuando realizas la acción de Ataque, haces un ataque adicional con un arma evolutiva.",
+      "summary_en": "Gain up to four new bodily features usable as evolutionary weapons.",
+      "ignition_en": "When taking the Attack action, make one additional attack with an evolutionary weapon."
+    },
+    {
+      "name": "Head",
+      "summary": "Obtienes competencia en Percepción y una habilidad adicional a elección.",
+      "benefits": [
+        "Perception proficiency",
+        "one skill choice"
+      ],
+      "ignition": "Obtienes ventaja en tiradas de ataque salvo que normalmente tendrías desventaja.",
+      "summary_en": "Gain Perception proficiency and one other skill of choice.",
+      "ignition_en": "Gain advantage on attack rolls unless disadvantage would normally apply."
+    },
+    {
+      "name": "Leg",
+      "summary": "Tu velocidad caminando aumenta en 10 pies.",
+      "benefits": [
+        "speed +10"
+      ],
+      "ignition": "Al encenderse por primera vez y al inicio de cada turno, obtienes el beneficio de Dash, Disengage o Dodge.",
+      "summary_en": "Walking speed increases by 10 feet.",
+      "ignition_en": "When first ignited and at the start of each turn, gain Dash, Disengage or Dodge benefit."
+    }
+  ],
+  "methods": [
+    {
+      "name": "Method of Innovation",
+      "features": [
+        {
+          "level": 1,
+          "name": "Tinkerer",
+          "summary": "Obtienes competencia con tinker's tools y thieves' tools.",
+          "summary_en": "Gain tinker's tools and thieves' tools."
+        },
+        {
+          "level": 1,
+          "name": "Self Repair",
+          "summary": "Como acción adicional puedes curarte 1d6 + nivel de evolutionist; usos iguales a tu modificador de Constitución, mínimo 1, por descanso largo.",
+          "summary_en": "Bonus action healing 1d6 + evolutionist level; uses equal CON modifier, minimum 1, per long rest."
+        },
+        {
+          "level": 7,
+          "name": "Ingenious Enhancements",
+          "summary": "Desarrollas dos upgrades adicionales que ignoran prerequisitos de augmentations y siempre están activos.",
+          "summary_en": "Develop two additional upgrades that ignore augmentation prerequisites and are always active."
+        },
+        {
+          "level": 13,
+          "name": "Stabilized Ignition",
+          "summary": "El costo base de PV de Metabolic Ignition pasa a ser igual al bono de competencia.",
+          "summary_en": "Metabolic Ignition base HP reduction becomes proficiency bonus."
+        },
+        {
+          "level": 17,
+          "name": "Omega Cannon",
+          "summary": "Mientras estás ignited, puedes usar una acción para un estallido de 100 × 15 pies que inflige 12d6 de relámpago, radiante o fuego; termina la ignition y se recupera en descanso largo.",
+          "summary_en": "While ignited, action for 100x15 ft blast, 12d6 lightning/radiant/fire; ends ignition, long rest recharge."
+        }
+      ]
+    },
+    {
+      "name": "Method of Mutation",
+      "features": [
+        {
+          "level": 1,
+          "name": "Alchemist",
+          "summary": "Obtienes competencia con alchemist's supplies y poisoner's kit.",
+          "summary_en": "Gain alchemist's supplies and poisoner's kit."
+        },
+        {
+          "level": 1,
+          "name": "Mutant Reflexes",
+          "summary": "Añades tu modificador de Constitución a la iniciativa; tras fallar un ataque puedes hacer un ataque de arma como acción adicional, con usos iguales a tu modificador de Constitución.",
+          "summary_en": "Add CON modifier to initiative; bonus-action weapon attack after missing, uses equal CON modifier."
+        },
+        {
+          "level": 7,
+          "name": "Berserk Mutation",
+          "summary": "Obtienes una ignition aleatoria, aumentas de tamaño, sumas 1d4 al daño de arma y puedes hacer ataques de reacción; se recupera en descanso largo.",
+          "summary_en": "Random ignition, size increase, extra 1d4 weapon damage and reaction attacks; long rest recharge."
+        },
+        {
+          "level": 13,
+          "name": "Chaotic Mutation",
+          "summary": "Obtienes temporalmente una augmentation que te falte y un upgrade aleatorio.",
+          "summary_en": "Gain random missing augmentation and random upgrade temporarily."
+        },
+        {
+          "level": 17,
+          "name": "Wrathful Surge",
+          "summary": "Rasgo agresivo estilo turno adicional; se controla manualmente.",
+          "summary_en": "Aggressive extra-turn style feature; track manually."
+        }
+      ]
+    },
+    {
+      "name": "Method of Infusion",
+      "features": [
+        {
+          "level": 1,
+          "name": "Spellcasting",
+          "summary": "Obtienes lanzamiento parcial de conjuros de sorcerer usando Carisma.",
+          "summary_en": "Partial sorcerer spellcasting using Charisma."
+        },
+        {
+          "level": 1,
+          "name": "Arcane Sense",
+          "summary": "Aprendes identify y detect magic; puedes lanzarlos sin slots una cantidad de veces igual a tu modificador de Constitución por descanso largo.",
+          "summary_en": "Learn identify and detect magic; cast without slots CON modifier times per long rest."
+        },
+        {
+          "level": 7,
+          "name": "Spell Form",
+          "summary": "Mientras estás ignited, puedes teletransportarte después de lanzar conjuros y lanzarlos como si fueran de un nivel superior; se recupera en descanso corto o largo.",
+          "summary_en": "While ignited, teleport after casting and cast spells one level higher; short/long rest recharge."
+        },
+        {
+          "level": 13,
+          "name": "Arcane Body",
+          "summary": "No te afectan los efectos dañinos de tus propios conjuros; en su lugar recuperas 2d6 PV de tus propios conjuros dañinos de sorcerer.",
+          "summary_en": "Unaffected by harmful effects of your own spells; regain 2d6 HP instead from your own damaging sorcerer spells."
+        },
+        {
+          "level": 17,
+          "name": "Spell Strike",
+          "summary": "Puedes reemplazar un ataque por un conjuro de una acción como parte de la acción de Ataque; se recupera en descanso corto o largo.",
+          "summary_en": "Replace an attack with a 1-action spell as part of Attack action; short/long rest recharge."
+        }
+      ]
+    }
+  ],
+  "upgrades": [
+    {
+      "name": "Amorphous",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Puedes entrar en espacios de criaturas hostiles y moverte por espacios de hasta 1 pulgada sin apretarte.",
+      "summary_en": "Enter hostile spaces and move through spaces as narrow as 1 inch without squeezing."
+    },
+    {
+      "name": "Aquatic",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Puedes respirar aire y agua; velocidad de nado 30 pies.",
+      "summary_en": "Breathe air and water; swimming speed 30 feet."
+    },
+    {
+      "name": "Bigger and Better",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Mejoras o ganas un arma evolutiva; si usas Fuerza, el dado de daño pasa a 2d6.",
+      "summary_en": "Enhance or gain an evolutionary weapon; if using STR, damage die becomes 2d6."
+    },
+    {
+      "name": "Breaking Strike",
+      "category": "Basic",
+      "min_level": 3,
+      "requires": [],
+      "summary": "Una vez por turno mientras estás ignited, al impactar das ventaja al siguiente ataque de otra criatura contra el objetivo.",
+      "summary_en": "Once each turn while ignited, on hit give advantage to the next attack made by another creature against the target."
+    },
+    {
+      "name": "Crafted Critter",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Creas un ayudante CR 0 mientras el upgrade está activo.",
+      "summary_en": "Create a CR 0 helper critter while active."
+    },
+    {
+      "name": "Crippling Blows",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Al impactar con un arma, reduces a la mitad la velocidad del objetivo hasta el final de tu siguiente turno.",
+      "summary_en": "On weapon hit, halve target speed until end of your next turn."
+    },
+    {
+      "name": "Elemental Cannon",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Un arma evolutiva puede hacer ataques a distancia 30/120 con daño frío, fuego o relámpago.",
+      "summary_en": "Evolutionary weapon can make ranged attacks 30/120 with cold, fire or lightning."
+    },
+    {
+      "name": "Energy Burst",
+      "category": "Basic",
+      "min_level": 6,
+      "requires": [],
+      "summary": "Usa acción y reducción de PV de ignition para emitir un cono de 30 pies que inflige 2d10 + nivel de frío, fuego o relámpago; descanso corto/largo.",
+      "summary_en": "Action and ignition HP reduction to emit 30-foot cone, 2d10 + level cold/fire/lightning, short/long rest."
+    },
+    {
+      "name": "Fiery Aura",
+      "category": "Basic",
+      "min_level": 3,
+      "requires": [],
+      "summary": "Mientras estás ignited, emites un aura de fuego de 10 pies que inflige daño de fuego igual a tu modificador de Constitución.",
+      "summary_en": "While ignited, emit 10-foot fire aura for CON modifier fire damage."
+    },
+    {
+      "name": "Flight",
+      "category": "Basic",
+      "min_level": 10,
+      "requires": [],
+      "summary": "Obtienes velocidad de vuelo 30 pies.",
+      "summary_en": "Flying speed 30 feet."
+    },
+    {
+      "name": "Freezing Aura",
+      "category": "Basic",
+      "min_level": 3,
+      "requires": [],
+      "summary": "Mientras estás ignited, creas un aura de terreno difícil de 10 pies; criaturas dentro no pueden Dash ni Disengage.",
+      "summary_en": "While ignited, 10-foot difficult terrain aura; creatures inside cannot Dash or Disengage."
+    },
+    {
+      "name": "Frightening Revival",
+      "category": "Basic",
+      "min_level": 3,
+      "requires": [],
+      "summary": "Cuando Undying te deja a 1 PV, puedes usar reacción para asustar al atacante si falla salvación de Sabiduría.",
+      "summary_en": "When Undying keeps you at 1 HP, reaction to frighten attacker on failed WIS save."
+    },
+    {
+      "name": "Micromagic Engine",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Mientras está activo, aprendes dos cantrips de wizard; Constitución es tu atributo de lanzamiento.",
+      "summary_en": "While active, learn two wizard cantrips; CON is spellcasting ability."
+    },
+    {
+      "name": "Noxious Aura",
+      "category": "Basic",
+      "min_level": 6,
+      "requires": [],
+      "summary": "Mientras estás ignited, un aura tóxica de 10 pies puede envenenar criaturas hasta el inicio de tu siguiente turno.",
+      "summary_en": "While ignited, 10-foot toxic aura can poison creatures until start of next turn."
+    },
+    {
+      "name": "Overwhelming Impact",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Al impactar cuerpo a cuerpo, empujas al objetivo hasta 5 pies en cualquier dirección salvo hacia arriba.",
+      "summary_en": "On melee hit, push target up to 5 feet in any direction except upward."
+    },
+    {
+      "name": "Pathfinder",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Velocidad de trepa 30 pies; tus ataques de arma hacen doble daño a objetos y estructuras.",
+      "summary_en": "Climb speed 30 feet; weapon attacks deal double damage to objects and structures."
+    },
+    {
+      "name": "Skill Versatility",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Mientras está activo, obtienes competencia en una habilidad que no tengas.",
+      "summary_en": "While active, gain proficiency in one skill you lack."
+    },
+    {
+      "name": "Tether Strike",
+      "category": "Basic",
+      "min_level": 2,
+      "requires": [],
+      "summary": "Obtienes un arma evolutiva tipo cadena/cable a distancia; rango 20 pies, d6, puede atraerte a ti o al objetivo.",
+      "summary_en": "Gain ranged evolutionary weapon chain/wire; range 20 ft, d6, can pull you or target."
+    },
+    {
+      "name": "Brawler",
+      "category": "Arm",
+      "min_level": 6,
+      "requires": [
+        "Arm"
+      ],
+      "summary": "Tras dos ataques con arma evolutiva de brazo contra el mismo objetivo, fuerzas salvación de Fuerza para agarrar o derribar.",
+      "summary_en": "After two arm evolutionary weapon attacks against same target, force STR save to grapple or knock prone."
+    },
+    {
+      "name": "Double Jointed",
+      "category": "Arm",
+      "min_level": 2,
+      "requires": [
+        "Arm"
+      ],
+      "summary": "Ventaja en pruebas de Sleight of Hand y thieves' tools.",
+      "summary_en": "Advantage on Sleight of Hand and thieves' tools checks."
+    },
+    {
+      "name": "Integrated Crusher",
+      "category": "Arm",
+      "min_level": 2,
+      "requires": [
+        "Arm"
+      ],
+      "summary": "Integras un arma cuerpo a cuerpo a dos manos; los críticos dejan aturdido al objetivo hasta el final de tu siguiente turno.",
+      "summary_en": "Integrate a two-handed melee weapon; critical hits daze target until end of your next turn."
+    },
+    {
+      "name": "Integrated Defender",
+      "category": "Arm",
+      "min_level": 2,
+      "requires": [
+        "Arm"
+      ],
+      "summary": "Integras un escudo; reacción para reducir daño por nivel de evolutionist tras un impacto o efecto de salvación STR/DEX.",
+      "summary_en": "Integrate a shield; reaction reduces damage by evolutionist level after hit or STR/DEX save effect."
+    },
+    {
+      "name": "Integrated Duelist",
+      "category": "Arm",
+      "min_level": 2,
+      "requires": [
+        "Arm"
+      ],
+      "summary": "Integras un arma cuerpo a cuerpo válida y le añades light, reach o thrown 20/60.",
+      "summary_en": "Integrate one valid melee weapon and add light, reach or thrown 20/60."
+    },
+    {
+      "name": "Integrated Marksman",
+      "category": "Arm",
+      "min_level": 2,
+      "requires": [
+        "Arm"
+      ],
+      "summary": "Integras un arma a distancia; ignoras loading y requisitos; empujas 10 pies a una criatura impactada.",
+      "summary_en": "Integrate ranged weapon; ignore loading and requirements; push hit creature 10 feet."
+    },
+    {
+      "name": "Adrenal Control",
+      "category": "Core",
+      "min_level": 6,
+      "requires": [
+        "Core"
+      ],
+      "summary": "Al encender ignition, durante 1 minuto sumas 1d8 a una tirada de ataque por turno; descanso corto/largo.",
+      "summary_en": "When igniting, for 1 minute add 1d8 to one attack roll each turn; short/long rest recharge."
+    },
+    {
+      "name": "Auto-Injector",
+      "category": "Core",
+      "min_level": 2,
+      "requires": [
+        "Core"
+      ],
+      "summary": "Usas una poción/narcótico instalado como acción adicional; puedes crear una greater healing potion o narcótico uncommon aleatorio.",
+      "summary_en": "Use fitted potion/narcotic as bonus action; can create one greater healing potion or random uncommon narcotic."
+    },
+    {
+      "name": "Mimicry",
+      "category": "Core",
+      "min_level": 2,
+      "requires": [
+        "Core"
+      ],
+      "summary": "Imitas sonidos y voces; se opone a tu Upgrade save DC.",
+      "summary_en": "Mimic sounds and voices; opposed by Upgrade save DC."
+    },
+    {
+      "name": "Super Strength",
+      "category": "Core",
+      "min_level": 2,
+      "requires": [
+        "Core"
+      ],
+      "summary": "Ventaja en pruebas de Fuerza; puedes agarrar/empujar criaturas hasta dos tamaños más grandes.",
+      "summary_en": "Advantage on Strength checks; grapple/shove up to two sizes larger."
+    },
+    {
+      "name": "Transfer Vitality",
+      "category": "Core",
+      "min_level": 2,
+      "requires": [
+        "Core"
+      ],
+      "summary": "Acción para perder PV hasta tu nivel y curar a una criatura tocada esa cantidad + CON; descanso corto/largo.",
+      "summary_en": "Action to lose HP up to level and heal touched creature that amount + CON mod; short/long rest recharge."
+    },
+    {
+      "name": "True Survivor",
+      "category": "Core",
+      "min_level": 2,
+      "requires": [
+        "Core"
+      ],
+      "summary": "Inmune a enfermedades/poisoned, no necesitas respirar, inmune a calor/frío extremos y cuentas como una talla mayor para carga.",
+      "summary_en": "Immune disease/poisoned, no breathing, immune extreme cold/heat, count one size larger for carrying."
+    },
+    {
+      "name": "Barbed Skin",
+      "category": "Exterior",
+      "min_level": 2,
+      "requires": [
+        "Exterior"
+      ],
+      "summary": "Reacción para infligir daño perforante igual a tu modificador de CON a un atacante cercano o criatura que te agarre.",
+      "summary_en": "Reaction deals piercing damage equal CON modifier to close attacker/grappler."
+    },
+    {
+      "name": "Chameleonic",
+      "category": "Exterior",
+      "min_level": 2,
+      "requires": [
+        "Exterior"
+      ],
+      "summary": "Cambias la coloración de tu cuerpo a voluntad; ventaja en Sigilo para esconderte.",
+      "summary_en": "Change body coloration at will; advantage on Stealth checks to hide."
+    },
+    {
+      "name": "Pheromones",
+      "category": "Exterior",
+      "min_level": 2,
+      "requires": [
+        "Exterior"
+      ],
+      "summary": "Ventaja en Persuasión contra criaturas a 10 pies que puedan olerte.",
+      "summary_en": "Advantage on Persuasion against creatures within 10 feet that can smell."
+    },
+    {
+      "name": "Provoking Facade",
+      "category": "Exterior",
+      "min_level": 6,
+      "requires": [
+        "Exterior"
+      ],
+      "summary": "Criaturas a 5 pies que puedan verte tienen desventaja en ataques que no sean contra ti.",
+      "summary_en": "Creatures within 5 feet that can see you have disadvantage on attacks not against you."
+    },
+    {
+      "name": "Shifting Form",
+      "category": "Exterior",
+      "min_level": 2,
+      "requires": [
+        "Exterior"
+      ],
+      "summary": "Acción para cambiar apariencia; tamaño, forma básica y estadísticas no cambian.",
+      "summary_en": "Action to change appearance; size/basic shape and stats unchanged."
+    },
+    {
+      "name": "Terrifying Form",
+      "category": "Exterior",
+      "min_level": 2,
+      "requires": [
+        "Exterior"
+      ],
+      "summary": "Ventaja en Intimidación contra criaturas que puedan verte.",
+      "summary_en": "Advantage on Intimidation checks against creatures that can see you."
+    },
+    {
+      "name": "Extra Appendages",
+      "category": "Growth",
+      "min_level": 2,
+      "requires": [
+        "Growth"
+      ],
+      "summary": "Tus armas evolutivas pueden sostener/usar objetos y armas salvo dos manos o escudo; más interacciones y agarres.",
+      "summary_en": "Evolutionary weapons can hold/use items and weapons except two-handed or shield; extra interactions and grapples."
+    },
+    {
+      "name": "Fused Weapon",
+      "category": "Growth",
+      "min_level": 2,
+      "requires": [
+        "Growth"
+      ],
+      "summary": "Infundes un arma mágica cuerpo a cuerpo en un arma evolutiva, manteniendo el dado de daño evolutivo.",
+      "summary_en": "Infuse magical melee weapon into an evolutionary weapon, keeping evo weapon damage die."
+    },
+    {
+      "name": "Long Reach Weapons",
+      "category": "Growth",
+      "min_level": 2,
+      "requires": [
+        "Growth"
+      ],
+      "summary": "Tus armas evolutivas ganan alcance de 10 pies.",
+      "summary_en": "Evolutionary weapons gain 10-foot reach."
+    },
+    {
+      "name": "Maneuvering Appendages",
+      "category": "Growth",
+      "min_level": 2,
+      "requires": [
+        "Growth"
+      ],
+      "summary": "Velocidad +10; cuando haces Dash o Disengage, obtienes ambos efectos.",
+      "summary_en": "Walking speed +10; when you Dash or Disengage, gain both effects."
+    },
+    {
+      "name": "Retaliating Weapons",
+      "category": "Growth",
+      "min_level": 2,
+      "requires": [
+        "Growth"
+      ],
+      "summary": "Reacción para atacar con arma evolutiva tras recibir impacto; no hace daño, pero derriba si acierta.",
+      "summary_en": "Reaction attack with evolutionary weapon after being hit; no damage, knocks prone on hit."
+    },
+    {
+      "name": "Whirling Weapons",
+      "category": "Growth",
+      "min_level": 10,
+      "requires": [
+        "Growth"
+      ],
+      "summary": "Acción para atacar a cualquier número de criaturas dentro del alcance de tu arma evolutiva.",
+      "summary_en": "Action to attack any number of creatures within evolutionary weapon reach."
+    },
+    {
+      "name": "Dead-eye",
+      "category": "Head",
+      "min_level": 2,
+      "requires": [
+        "Head"
+      ],
+      "summary": "Los ataques a distancia ignoran media/tres cuartos cobertura, no tienen desventaja contra objetivos prone y duplican rangos.",
+      "summary_en": "Ranged attacks ignore half/three-quarters cover, no prone disadvantage, ranges doubled."
+    },
+    {
+      "name": "Enhanced Mind",
+      "category": "Head",
+      "min_level": 2,
+      "requires": [
+        "Head"
+      ],
+      "summary": "Resistencia psíquica; dos veces por descanso sumas CON a salvaciones no STR/CON o a una tirada de ataque de oportunidad.",
+      "summary_en": "Psychic resistance; twice per rest add CON mod to non-STR/CON saves or opportunity attack roll."
+    },
+    {
+      "name": "Enhanced Vision",
+      "category": "Head",
+      "min_level": 2,
+      "requires": [
+        "Head"
+      ],
+      "summary": "Ventaja en Percepción visual; darkvision 60 pies si no la tienes.",
+      "summary_en": "Advantage on sight Perception; darkvision 60 ft if lacking."
+    },
+    {
+      "name": "Otherworldly Vision",
+      "category": "Head",
+      "min_level": 6,
+      "requires": [
+        "Head"
+      ],
+      "summary": "Blindsight 10 pies y puedes ver el Plano Etéreo a 60 pies.",
+      "summary_en": "Blindsight 10 ft and see Ethereal Plane 60 ft."
+    },
+    {
+      "name": "Thermal Sight",
+      "category": "Head",
+      "min_level": 2,
+      "requires": [
+        "Head"
+      ],
+      "summary": "Ves criaturas u objetos en movimiento a través de hasta 1 pie de material si no son invisibles.",
+      "summary_en": "See creatures/moving objects through up to 1 foot of material if not invisible."
+    },
+    {
+      "name": "Tracker",
+      "category": "Head",
+      "min_level": 2,
+      "requires": [
+        "Head"
+      ],
+      "summary": "Ventaja en Percepción por oído/olfato y pruebas de rastreo.",
+      "summary_en": "Advantage on hearing/smell Perception and tracking checks."
+    },
+    {
+      "name": "Destructive Kicks",
+      "category": "Leg",
+      "min_level": 3,
+      "requires": [
+        "Leg"
+      ],
+      "summary": "Tus piernas se vuelven armas evolutivas; mientras Leg está ignited, puedes cambiar movimiento por bono al ataque.",
+      "summary_en": "Legs become evolutionary weapons; while Leg ignited, trade movement for attack bonus."
+    },
+    {
+      "name": "Force Propulsion",
+      "category": "Leg",
+      "min_level": 2,
+      "requires": [
+        "Leg"
+      ],
+      "summary": "Salto largo 30 pies, salto alto 15 pies; ignoras daño de caída menor a 5 × nivel de evolutionist.",
+      "summary_en": "Long jump 30 ft, high jump 15 ft; ignore fall damage below 5 x evolutionist level."
+    },
+    {
+      "name": "Kinetic Force",
+      "category": "Leg",
+      "min_level": 2,
+      "requires": [
+        "Leg"
+      ],
+      "summary": "Tras moverte 20 pies en línea recta antes de impactar con arma, el objetivo hace salvación de STR o cae prone.",
+      "summary_en": "After moving 20 ft straight before weapon hit, STR save or target knocked prone."
+    },
+    {
+      "name": "Grounding",
+      "category": "Leg",
+      "min_level": 6,
+      "requires": [
+        "Leg"
+      ],
+      "summary": "Te mueves por paredes, techos y líquidos mientras sigas moviéndote; caes o te hundes si te detienes.",
+      "summary_en": "Move on walls, ceilings and liquids while moving; fall/sink if you stop."
+    },
+    {
+      "name": "Speed Burst",
+      "category": "Leg",
+      "min_level": 3,
+      "requires": [
+        "Leg"
+      ],
+      "summary": "Tras superar una salvación de Undying, te mueves la mitad de tu velocidad sin provocar ataques de oportunidad.",
+      "summary_en": "After succeeding Undying save, move half speed without opportunity attacks."
+    },
+    {
+      "name": "Swift Step",
+      "category": "Leg",
+      "min_level": 2,
+      "requires": [
+        "Leg"
+      ],
+      "summary": "Velocidad +10, ignoras terreno difícil no mágico y tienes ventaja en Acrobacias.",
+      "summary_en": "Speed +10, ignore nonmagical difficult terrain, advantage on Acrobatics."
+    }
+  ]
+}
