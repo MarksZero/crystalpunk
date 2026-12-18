@@ -10,7 +10,7 @@ import json
 from pathlib import Path
 
 CATALOGS = {
-    "races": ("name", "subraces"),
+    "races": ("name",),
     "classes": ("name", "hit_die", "subclasses"),
     "backgrounds": ("name",),
     "spells": ("name", "level", "classes"),
