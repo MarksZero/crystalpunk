@@ -19,6 +19,7 @@ from skill_guidance import (choice_groups, fixed_background_skills, group_select
 from ability_consistency import (selected_bonuses, bonuses_for_applied_key,
                                  replace_fixed_bonuses, empty_bonuses)
 from character_files import normalize_character_filename, read_character_json, write_character_json
+from quality_tools import record_change, readonly_character_html, glossary_markdown
 from crystalpunk_rules import (
     CAMPAIGN_DEFAULTS, campaign_rules, update_campaign_rule, magic_summary,
     add_magic_item as rules_add_magic_item, awaken_magic_item,
@@ -4023,6 +4024,20 @@ ul.clean li{margin:0 0 8px; color:#dfe8f2}
         path.write_text(character_html(), encoding="utf-8")
         finish_export("HTML", "html", path)
 
+    def export_character_readonly(_=None):
+        """Exporta una ficha estática para consulta."""
+        update_state_from_controls()
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        path = campaign_export_dir() / f"{character_export_stem()}_{timestamp}_consulta.html"
+        try:
+            path.write_text(readonly_character_html(state), encoding="utf-8")
+        except (OSError, ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(f"No se pudo exportar: {exc}"))
+            page.snack_bar.open = True
+            page.update()
+            return
+        finish_export("Ficha solo lectura HTML", "html", path)
+
     def export_character_md(_=None):
         md = character_markdown()
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -4943,7 +4958,15 @@ td:nth-child(3) {{
         # Escritura atomica con retencion de hasta cinco versiones anteriores.
         ensure_campaign(CAMPAIGNS_DIR, campaign)
         state.update(migrate_character(state))
-        write_character_json(path, state, keep_backups=5)
+        try:
+            previous = read_character_json(path) if path.exists() else None
+            record_change(state, previous, source="guardado")
+            write_character_json(path, state, keep_backups=5)
+        except (OSError, ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(f"No se pudo guardar: {exc}"))
+            page.snack_bar.open = True
+            page.update()
+            return
 
         message = f"Backup local guardado: characters/{campaign}/{path.name}"
 
@@ -10213,6 +10236,7 @@ td:nth-child(3) {{
         page.update()
 
     def refresh_all(_=None):
+        refresh_change_history()
         refresh_progression()
         refresh_tabletop()
         refresh_identity()
@@ -10780,6 +10804,20 @@ td:nth-child(3) {{
     export_url_text = ft.Text("", color="#8EA3B0", selectable=True)
     pdf_open_btn = ft.Button(content="Intentar abrir último archivo", on_click=open_last_pdf, visible=False)
 
+    change_history_box = ft.Column(spacing=5, scroll=ft.ScrollMode.AUTO)
+    glossary_info = ft.Markdown(glossary_markdown(), selectable=True)
+
+    def refresh_change_history():
+        changes = state.get("change_history") or []
+        change_history_box.controls = [
+            ft.Text(
+                f"{entry.get('at', '—')} · {entry.get('source', 'guardado')} · "
+                f"{', '.join(entry.get('fields', []))}",
+                size=12, color="#8EA3B0",
+            )
+            for entry in changes[:15] if isinstance(entry, dict)
+        ] or [ft.Text("Sin cambios registrados.")]
+
     notes_tab = ft.Row(
         [
             panel("Notas", [notes_tf], expand=True),
@@ -10789,10 +10827,16 @@ td:nth-child(3) {{
                 ft.Button(content="Exportar TXT", on_click=export_character_txt),
                 ft.Button(content="Exportar HTML", on_click=export_character_html),
                 ft.Button(content="Exportar PDF", on_click=export_character_pdf),
+                ft.Button(content="Ficha solo lectura HTML", on_click=export_character_readonly),
                 pdf_open_btn,
                 export_link_md,
                 export_url_text,
                 pdf_download_status,
+                ft.Divider(),
+                ft.Text("Historial de cambios", size=15, color="#FF3B7F"),
+                change_history_box,
+                ft.Divider(),
+                glossary_info,
                 ft.Divider(),
                 ft.Text("Cada exportación se abre en una nueva pestaña y queda respaldada en exports/ y assets/downloads/.", color="#8EA3B0"),
             ], expand=True),
