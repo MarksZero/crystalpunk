@@ -19,6 +19,11 @@ from skill_guidance import (choice_groups, fixed_background_skills, group_select
 from ability_consistency import (selected_bonuses, bonuses_for_applied_key,
                                  replace_fixed_bonuses, empty_bonuses)
 from character_files import normalize_character_filename, read_character_json, write_character_json
+from crystalpunk_rules import (
+    CAMPAIGN_DEFAULTS, campaign_rules, update_campaign_rule, magic_summary,
+    add_magic_item as rules_add_magic_item, awaken_magic_item,
+    set_magic_item_charges, recharge_magic_items, special_weapon_properties,
+)
 from progression_engine import (
     preview_level_up, apply_level_up, initialize_hit_points,
     choose_progression_note, hit_die_sides,
@@ -5600,6 +5605,22 @@ td:nth-child(3) {{
     magic_item_rarity = ft.Dropdown(label="Rareza", options=[dd_option(x) for x in ["Common", "Uncommon", "Rare", "Very Rare", "Legendary"]], value="Common", width=180)
     magic_item_attunement = ft.Checkbox(label="Requiere attunement", value=False)
     magic_items_list = ft.Column(expand=True, spacing=4, scroll=ft.ScrollMode.AUTO)
+    magic_item_charges_input = ft.TextField(label="Cargas máximas (opcional)", width=200)
+    magic_item_awaken_input = ft.Checkbox(label="Despertar inmediatamente", value=True)
+    magic_item_ritual_confirmation = ft.Checkbox(
+        label="Confirmo descanso largo y ritual de recarga", value=False)
+    magic_item_warnings = ft.Text("", size=12, color="#FFD36E")
+    rule_toggle_controls = {
+        key: ft.Checkbox(label={
+            "crystalpunk_rests": "Descansos extendidos Crystalpunk",
+            "crystalpunk_magic_item_slots": "Espacios mágicos Crystalpunk",
+            "edge_die": "Edge Die (regla opcional)",
+            "resurrection_optional": "Resurrección y alma cercenada",
+            "blaze_of_glory": "Blaze of Glory (opcional)",
+        }[key], value=enabled)
+        for key, enabled in CAMPAIGN_DEFAULTS.items()
+    }
+    campaign_rules_status = ft.Text("", size=12, color="#8EA3B0")
 
     # Dark wrappers to avoid GTK/Flet light-gray surfaces in large empty areas
     weapon_cards_box = ft.Container(content=weapon_cards_list, bgcolor="#080D18", border_radius=10, padding=8, expand=True)
@@ -9438,62 +9459,116 @@ td:nth-child(3) {{
     def refresh_magic_items():
         update_state_from_controls()
         magic_items_list.controls.clear()
-        total = available_magic_item_slots()
-        used = 0
-        if not state.get("magic_items", []):
-            magic_items_list.controls.append(
-                ft.Container(
-                    content=ft.Text("No hay magic items añadidos.", color="#8EA3B0"),
-                    padding=10,
-                    border_radius=10,
-                    bgcolor="#101827",
-                )
+        level = safe_int(level_dd.value, 1)
+        items = state.get("magic_items") or []
+        try:
+            summary = magic_summary(items, level)
+            magic_slots_text.value = (
+                f"Espacios mágicos despertados: {summary['used']}/{summary['available']}"
             )
-        for i, item in enumerate(state.get("magic_items", [])):
-            used += safe_int(str(item.get("slots", 0)), 0)
-            magic_items_list.controls.append(
-                ft.Container(
-                    content=ft.Row(
-                        [
-                            ft.Text(str(item.get("slots", 0)), width=45, color="#FF3B7F"),
-                            ft.Text(item.get("name", ""), expand=True),
-                            ft.Text(item.get("rarity", ""), width=100, color="#8EA3B0"),
-                            ft.Text("Att." if item.get("attunement") else "", width=50, color="#8EA3B0"),
-                            ft.IconButton(icon=ft.Icons.DELETE, tooltip="Quitar", on_click=lambda e, idx=i: remove_magic_item(idx)),
-                        ]
-                    ),
-                    padding=8,
-                    border_radius=8,
-                    bgcolor="#101827",
-                )
-            )
-        magic_slots_text.value = f"Magic Item Slots: {used}/{total}"
-        if state.get("magic_items"):
-            lines = ["## Magic items"]
-            for item in state.get("magic_items", []):
-                att = " + attunement" if item.get("attunement") else ""
-                lines.append(f"- **{item.get('name','')}** — {item.get('rarity','')} — {item.get('slots', 0)} slots{att}")
-            magic_items_summary.value = "\n".join(lines)
-        else:
-            magic_items_summary.value = "No hay magic items añadidos."
+            magic_item_warnings.value = "; ".join(summary["warnings"])
+        except ValueError as exc:
+            magic_slots_text.value = "Espacios mágicos: error"
+            magic_item_warnings.value = str(exc)
+        if not items:
+            magic_items_list.controls.append(ft.Text("No hay objetos mágicos añadidos."))
+        for i, item in enumerate(items):
+            awakened = item.get("awakened", True)
+            rarity = item.get("rarity", "?")
+            charges = item.get("charges")
+            maximum = item.get("max_charges")
+            charge_label = (f"Cargas {charges}/{maximum}" if isinstance(maximum, int) and maximum > 0
+                            else "Sin cargas registradas")
+            status = "Despertado" if awakened else "Inactivo"
+            magic_items_list.controls.append(ft.Container(
+                content=ft.Column([
+                    ft.Row([
+                        ft.Text(str(item.get("name", "")), expand=True, color="#FFFFFF"),
+                        ft.Text(str(rarity), color="#8EA3B0"),
+                        ft.Text(status, color="#00E5FF" if awakened else "#FFD36E"),
+                        ft.IconButton(icon=ft.Icons.DELETE, tooltip="Quitar",
+                                      on_click=lambda e, idx=i: remove_magic_item(idx)),
+                    ]),
+                    ft.Row([
+                        ft.Text(f"{charge_label} · {item.get('slots', 0)} espacios", expand=True),
+                        ft.Button(content="Despertar", disabled=bool(awakened),
+                                  on_click=lambda e, idx=i: magic_awaken_action(idx)),
+                        ft.Button(content="-1 carga", disabled=not (isinstance(maximum, int) and maximum > 0),
+                                  on_click=lambda e, idx=i: magic_charge_action(idx, -1)),
+                        ft.Button(content="+1 carga", disabled=not (isinstance(maximum, int) and maximum > 0),
+                                  on_click=lambda e, idx=i: magic_charge_action(idx, 1)),
+                    ], wrap=True)
+                ], spacing=4), padding=8, bgcolor="#101827", border_radius=8
+            ))
+        magic_items_summary.value = (
+            "\n".join(f"- **{it.get('name','')}** — {it.get('rarity','')} — "
+                      f"{'despertado' if it.get('awakened', True) else 'inactivo'}"
+                      for it in items)
+            if items else "Sin objetos mágicos."
+        )
         severed_dc_text.value = f"Severed Soul DC: {severed_soul_dc()}"
         edge_result.value = edge_result_text(edge_roll_tf.value, edge_has_chk.value, edge_enemy_chk.value)
         rules_info.value = rules_markdown()
 
+    def magic_action_error(exc):
+        page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+        page.snack_bar.open = True
+        page.update()
+
     def add_magic_item(_=None):
         update_state_from_controls()
-        if not magic_item_name.value:
+        raw = (magic_item_charges_input.value or "").strip()
+        try:
+            maximum = int(raw) if raw else None
+            rules_add_magic_item(
+                state, name=magic_item_name.value,
+                rarity=magic_item_rarity.value,
+                attunement=bool(magic_item_attunement.value),
+                awakened=bool(magic_item_awaken_input.value),
+                max_charges=maximum,
+            )
+        except (ValueError, TypeError) as exc:
+            magic_action_error(exc)
             return
-        slots = magic_item_required_slots(magic_item_rarity.value, bool(magic_item_attunement.value))
-        state.setdefault("magic_items", []).append({
-            "name": magic_item_name.value,
-            "rarity": magic_item_rarity.value,
-            "attunement": bool(magic_item_attunement.value),
-            "slots": slots,
-        })
         magic_item_name.value = ""
-        magic_item_attunement.value = False
+        magic_item_charges_input.value = ""
         refresh_magic_items()
+        page.update()
+
+    def magic_awaken_action(index):
+        update_state_from_controls()
+        try:
+            awaken_magic_item(state, index)
+        except (ValueError, IndexError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        refresh_magic_items()
+        page.update()
+
+    def magic_charge_action(index, delta):
+        update_state_from_controls()
+        try:
+            set_magic_item_charges(state, index, delta)
+        except (ValueError, IndexError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        refresh_magic_items()
+        page.update()
+
+    def magic_recharge_action(_=None):
+        update_state_from_controls()
+        try:
+            count = recharge_magic_items(
+                state, long_rest_completed=bool(magic_item_ritual_confirmation.value),
+                ritual_confirmed=bool(magic_item_ritual_confirmation.value),
+            )
+        except (ValueError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        magic_item_ritual_confirmation.value = False
+        refresh_magic_items()
+        page.snack_bar = ft.SnackBar(ft.Text(f"Recargados {count} objetos."))
+        page.snack_bar.open = True
         page.update()
 
     def remove_magic_item(idx):
@@ -9501,6 +9576,32 @@ td:nth-child(3) {{
         if 0 <= idx < len(state.get("magic_items", [])):
             state["magic_items"].pop(idx)
         refresh_magic_items()
+        page.update()
+
+    def load_campaign_rule_controls(_=None):
+        try:
+            config_path = ensure_campaign(CAMPAIGNS_DIR, campaign_dir().name)
+            config = read_character_json(config_path)
+            selected = campaign_rules(config)
+        except (OSError, ValueError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        for key, control in rule_toggle_controls.items():
+            control.value = selected[key]
+        campaign_rules_status.value = f"Reglas de campaña: {campaign_dir().name}"
+        page.update()
+
+    def save_campaign_rule_controls(_=None):
+        try:
+            config_path = ensure_campaign(CAMPAIGNS_DIR, campaign_dir().name)
+            config = read_character_json(config_path)
+            for key, control in rule_toggle_controls.items():
+                update_campaign_rule(config, key, bool(control.value))
+            write_character_json(config_path, config, keep_backups=5)
+        except (OSError, ValueError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        campaign_rules_status.value = f"Configuración guardada: {campaign_dir().name}"
         page.update()
 
     def refresh_rules_panel(e=None):
@@ -10724,7 +10825,28 @@ td:nth-child(3) {{
                 rules_info,
                 ft.Divider(),
                 ft.Text("Control rápido removido", size=16, color="#FF3B7F"),
-                ft.Text("La zona de magic items / edge die / resurrection era la que generaba el cuadro gris en esta vista. La lógica sigue existiendo internamente, pero la vista queda limpia por ahora.", color="#8EA3B0"),
+                ft.Text("Reglas y objetos mágicos configurables por campaña.", color="#8EA3B0"),
+                ft.Row([
+                    ft.Button(content="Cargar reglas de campaña", on_click=load_campaign_rule_controls),
+                    ft.Button(content="Guardar reglas de campaña", on_click=save_campaign_rule_controls),
+                ], wrap=True),
+                campaign_rules_status,
+                ft.Column(controls=list(rule_toggle_controls.values()), spacing=4),
+                ft.Divider(),
+                magic_slots_text, magic_item_warnings,
+                ft.Row([
+                    magic_item_name, magic_item_rarity, magic_item_attunement,
+                    magic_item_charges_input, magic_item_awaken_input,
+                    ft.Button(content="Agregar objeto", on_click=add_magic_item),
+                ], wrap=True),
+                magic_items_list_box,
+                ft.Row([
+                    magic_item_ritual_confirmation,
+                    ft.Button(content="Recargar cargas (descanso y ritual)", on_click=magic_recharge_action),
+                ], wrap=True),
+                magic_items_summary,
+                ft.Divider(),
+                severed_dc_text, edge_result,
             ], expand=True),
         ],
         expand=True,
