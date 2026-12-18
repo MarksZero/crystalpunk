@@ -19,6 +19,11 @@ from skill_guidance import (choice_groups, fixed_background_skills, group_select
 from ability_consistency import (selected_bonuses, bonuses_for_applied_key,
                                  replace_fixed_bonuses, empty_bonuses)
 from character_files import normalize_character_filename, read_character_json, write_character_json
+from game_table import (
+    CONDITIONS, table_state, record_roll, roll_dice, apply_damage,
+    heal as tabletop_heal, death_save, toggle_condition,
+    spend_hit_die, take_rest, change_gems,
+)
 from character_services import (
     migrate_character, ensure_campaign, duplicate_character, send_character_to_trash,
     restore_latest_character_backup, export_character_json, import_character_json,
@@ -360,6 +365,7 @@ def default_character():
         "severed_soul_penalty": 0,
         "builder_choices_pending": [],
         "notes": "",
+        "tabletop": {},
     }
 
 
@@ -5261,6 +5267,28 @@ td:nth-child(3) {{
     class_info = ft.Markdown("", selectable=True)
     background_info = ft.Markdown("", selectable=True)
 
+    # Sprint 2: Mesa, estado persistente en el JSON del personaje.
+    tabletop_status = ft.Text("", selectable=True, color="#00E5FF")
+    tabletop_dice_expression = ft.TextField(label="Dados", value="1d20", width=150)
+    tabletop_roll_mode = ft.Dropdown(label="Tipo de tirada", width=170, value="normal", options=[
+        dd_option("normal", "Normal"), dd_option("ventaja", "Ventaja"),
+        dd_option("desventaja", "Desventaja"),
+    ])
+    tabletop_dice_result = ft.Text("—", selectable=True)
+    tabletop_dice_history = ft.Column(spacing=4)
+    tabletop_hp_amount = ft.TextField(label="PV para daño/curación", value="1", width=185)
+    tabletop_condition = ft.Dropdown(label="Condición", width=185,
+                                     options=[dd_option(x) for x in CONDITIONS])
+    tabletop_conditions_list = ft.Column(spacing=4)
+    tabletop_death_status = ft.Text("")
+    tabletop_hit_dice_status = ft.Text("")
+    tabletop_rest_confirm = ft.Checkbox(label="Confirmo cinco días en lugar seguro", value=False)
+    tabletop_short_rest_status = ft.Text("")
+    tabletop_gems_amount = ft.TextField(label="Gem pieces", value="1", width=140)
+    tabletop_gems_note = ft.TextField(label="Concepto", width=220)
+    tabletop_money_status = ft.Text("")
+    tabletop_money_history = ft.Column(spacing=4)
+
     # Stats controls
     ability_fields = {}
     ability_mod_text = {}
@@ -9827,7 +9855,127 @@ td:nth-child(3) {{
             pass
 
 
+    def tabletop_notice(message):
+        page.snack_bar = ft.SnackBar(ft.Text(str(message)))
+        page.snack_bar.open = True
+        page.update()
+
+    def refresh_tabletop():
+        table = table_state(state)
+        tabletop_status.value = (
+            f"PV {state.get('current_hp', 0)}/{state.get('max_hp', 0)} "
+            f"(temporales {state.get('temp_hp', 0)}) | "
+            f"CA {state.get('armor_class', 10)} | "
+            f"Nivel {state.get('level', 1)}"
+        )
+        tabletop_conditions_list.controls = [
+            ft.Row([
+                ft.Text(item),
+                ft.Button(content="Quitar", on_click=lambda e, key=item: tabletop_condition_action(key)),
+            ]) for item in list(table["conditions"])
+        ] or [ft.Text("Sin condiciones")]
+        saves = table["death_saves"]
+        tabletop_death_status.value = (
+            f"Salvaciones de muerte: {saves['success']}/3 éxitos · {saves['failure']}/3 fallos"
+        )
+        tabletop_hit_dice_status.value = (
+            f"Dados de golpe usados: {table['hit_dice_used']} / {state.get('level', 1)}"
+        )
+        tabletop_short_rest_status.value = (
+            f"Beneficios de descanso corto: {table['short_rest_benefits']} / 2"
+        )
+        tabletop_money_status.value = f"Saldo: {table['currency']['gem_pieces']} gem pieces"
+        tabletop_dice_history.controls = [
+            ft.Text(
+                f"{item['expression']} ({item['mode']}): {item['dice']} = {item['total']}",
+                size=12, color="#8EA3B0",
+            ) for item in table["dice_history"][:5]
+        ]
+        tabletop_money_history.controls = [
+            ft.Text(f"{item['delta']:+d} gp — {item['reason']}", size=12, color="#8EA3B0")
+            for item in table["currency"]["transactions"][:5]
+        ]
+
+    def tabletop_action(operation, message):
+        update_state_from_controls()
+        try:
+            result = operation()
+        except (ValueError, TypeError, KeyError, IndexError) as exc:
+            tabletop_notice(exc)
+            return
+        hp_current_tf.value = str(state.get("current_hp", 0))
+        hp_temp_tf.value = str(state.get("temp_hp", 0))
+        refresh_tabletop()
+        page.update()
+        if message:
+            tabletop_notice(message(result) if callable(message) else message)
+
+    def tabletop_roll_action(_=None):
+        def operation():
+            value = record_roll(
+                state, tabletop_dice_expression.value or "1d20",
+                tabletop_roll_mode.value or "normal",
+            )
+            tabletop_dice_result.value = (
+                f"{value['dice']} {value['modifier']:+d} = {value['total']}"
+            )
+            return value
+        tabletop_action(operation, "")
+
+    def tabletop_hp_action(kind):
+        def operation():
+            amount = int(tabletop_hp_amount.value or "0")
+            return apply_damage(state, amount) if kind == "damage" else tabletop_heal(state, amount)
+        tabletop_action(operation, "")
+
+    def tabletop_condition_action(key=None):
+        name = key or tabletop_condition.value
+        tabletop_action(lambda: toggle_condition(state, name), "")
+
+    def tabletop_death_action(kind):
+        tabletop_action(lambda: death_save(state, kind), "")
+
+    def tabletop_hit_die_action(_=None):
+        def operation():
+            selected = get_selected(classes, class_dd.value)
+            hit_die_value_from_class = selected.get("hit_die", "") if selected else ""
+            sides = hit_die_value(hit_die_value_from_class)
+            if sides not in (6, 8, 10, 12):
+                raise ValueError("Selecciona una clase con dado de golpe documentado")
+            used = table_state(state)["hit_dice_used"]
+            if used >= max(1, int(state.get("level") or 1)):
+                raise ValueError("No quedan dados de golpe disponibles")
+            value = roll_dice(f"1d{sides}")["total"]
+            constitution_modifier = ability_modifier(int(state.get("abilities", {}).get("con", 10)))
+            actual_heal = tabletop_heal(state, max(1, value + constitution_modifier))
+            spend_hit_die(state)
+            return {"roll": value, "heal": actual_heal}
+        tabletop_action(operation, lambda result: (
+            f"Dado: {result['roll']}; PV recuperados: {result['heal']}"
+        ))
+
+    def tabletop_rest_action(kind):
+        def operation():
+            if kind == "long" and not tabletop_rest_confirm.value:
+                raise ValueError("Confirma cinco días de descanso en un lugar seguro")
+            result = take_rest(state, kind)
+            if kind == "long":
+                tabletop_rest_confirm.value = False
+                # Las condiciones y recursos especiales no se borran ni reinician sin reglas.
+            return result
+        tabletop_action(operation, "Descanso registrado; revisar recuperación de recursos de clase manualmente.")
+
+    def tabletop_money_action(kind):
+        def operation():
+            amount = int(tabletop_gems_amount.value or "0")
+            return change_gems(
+                state, amount if kind == "income" else -amount,
+                tabletop_gems_note.value or "",
+            )
+        tabletop_action(operation, "")
+
     def refresh_all(_=None):
+        refresh_tabletop()
         refresh_identity()
         refresh_stats()
         refresh_skill_guide()
@@ -10419,8 +10567,54 @@ td:nth-child(3) {{
         expand=True,
     )
 
-    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Módulo Clase", "Stats", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas"]
-    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, class_module_tab, stats_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab]
+    tabletop_tab = ft.Column(
+        expand=True,
+        scroll=ft.ScrollMode.AUTO,
+        spacing=12,
+        controls=[
+            panel("Estado de mesa", [tabletop_status, tabletop_hit_dice_status,
+                ft.Row([tabletop_hp_amount,
+                        ft.Button(content="Aplicar daño", on_click=lambda e: tabletop_hp_action("damage")),
+                        ft.Button(content="Curar", on_click=lambda e: tabletop_hp_action("heal")),
+                        ft.Button(content="Gastar dado de golpe", on_click=tabletop_hit_die_action)], wrap=True),
+                tabletop_death_status,
+                ft.Row([
+                    ft.Button(content="Éxito", on_click=lambda e: tabletop_death_action("success")),
+                    ft.Button(content="Fallo", on_click=lambda e: tabletop_death_action("failure")),
+                    ft.Button(content="Reiniciar salvaciones", on_click=lambda e: tabletop_death_action("reset")),
+                ], wrap=True),
+            ]),
+            panel("Tiradas", [
+                ft.Row([tabletop_dice_expression, tabletop_roll_mode,
+                    ft.Button(content="Tirar", on_click=tabletop_roll_action)], wrap=True),
+                tabletop_dice_result, tabletop_dice_history,
+            ]),
+            panel("Condiciones", [
+                ft.Row([tabletop_condition,
+                    ft.Button(content="Activar / quitar", on_click=lambda e: tabletop_condition_action())], wrap=True),
+                tabletop_conditions_list,
+            ]),
+            panel("Descansos", [
+                tabletop_short_rest_status, tabletop_rest_confirm,
+                ft.Row([
+                    ft.Button(content="Descanso corto (10 min a 8 h)", on_click=lambda e: tabletop_rest_action("short")),
+                    ft.Button(content="Descanso largo (5 días)", on_click=lambda e: tabletop_rest_action("long")),
+                ], wrap=True),
+                ft.Text("Los descansos no reinician recursos especiales sin reglas verificadas.",
+                        color="#8EA3B0", size=12),
+            ]),
+            panel("Economía: gem pieces", [
+                tabletop_money_status,
+                ft.Row([tabletop_gems_amount, tabletop_gems_note,
+                    ft.Button(content="Ingreso", on_click=lambda e: tabletop_money_action("income")),
+                    ft.Button(content="Gasto", on_click=lambda e: tabletop_money_action("expense"))], wrap=True),
+                tabletop_money_history,
+            ]),
+        ],
+    )
+
+    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Módulo Clase", "Stats", "Mesa", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas"]
+    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, class_module_tab, stats_tab, tabletop_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab]
 
     try:
         validation_show_ok_chk.on_change = lambda e: (refresh_final_validation(), page.update())
