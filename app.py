@@ -307,7 +307,6 @@ def default_character():
         "temp_hp": 0,
         "abilities": {"str": 10, "dex": 10, "con": 10, "int": 10, "wis": 10, "cha": 10},
         "ability_generation": {"method": "manual", "rolls": [], "assignment": {}},
-        "abilities_base": {"str": 10, "dex": 10, "con": 10, "int": 10, "wis": 10, "cha": 10},
         "race_asi_snapshot": {},
         "guided_skill_choices": {},
         "guided_skill_auto_checked": [],
