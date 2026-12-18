@@ -19,6 +19,10 @@ from skill_guidance import (choice_groups, fixed_background_skills, group_select
 from ability_consistency import (selected_bonuses, bonuses_for_applied_key,
                                  replace_fixed_bonuses, empty_bonuses)
 from character_files import normalize_character_filename, read_character_json, write_character_json
+from progression_engine import (
+    preview_level_up, apply_level_up, initialize_hit_points,
+    choose_progression_note, hit_die_sides,
+)
 from game_table import (
     CONDITIONS, table_state, record_roll, roll_dice, apply_damage,
     heal as tabletop_heal, death_save, toggle_condition,
@@ -366,6 +370,8 @@ def default_character():
         "builder_choices_pending": [],
         "notes": "",
         "tabletop": {},
+        "progression_log": [],
+        "progression_decisions": [],
     }
 
 
@@ -5289,6 +5295,28 @@ td:nth-child(3) {{
     tabletop_money_status = ft.Text("")
     tabletop_money_history = ft.Column(spacing=4)
 
+    # Sprint 3: progresión en pasos. Previsualizar no modifica datos.
+    progression_hp_method = ft.Dropdown(
+        label="PV al subir", value="average", width=195,
+        options=[dd_option("average", "Promedio + CON"),
+                 dd_option("dice", "Resultado de dado + CON"),
+                 dd_option("manual", "Incremento final manual")],
+    )
+    progression_hp_roll = ft.TextField(
+        label="Tirada / incremento (si procede)", value="", width=240,
+    )
+    progression_preview_text = ft.Markdown(
+        "Selecciona clase y pulsa «Vista previa» para subir un nivel.", selectable=True,
+    )
+    progression_confirm = ft.Checkbox(
+        label="Confirmo aplicar el nivel y los PV mostrados", value=False,
+    )
+    progression_note_tf = ft.TextField(
+        label="Registrar elección de rasgo, dote o hechizo (manual)", width=490,
+    )
+    progression_log_column = ft.Column(spacing=5)
+    progression_preview = {"value": None}
+
     # Stats controls
     ability_fields = {}
     ability_mod_text = {}
@@ -9974,7 +10002,117 @@ td:nth-child(3) {{
             )
         tabletop_action(operation, "")
 
+    def refresh_progression():
+        entries = state.get("progression_log") or []
+        choices = state.get("progression_decisions") or []
+        progression_log_column.controls = [
+            ft.Text(f"Nv. {row.get('from')} → {row.get('to')}: PV +{row.get('hp_gain')}",
+                    size=12, color="#8EA3B0")
+            for row in entries[-6:][::-1] if isinstance(row, dict)
+        ] + [
+            ft.Text(f"Decisión (nv. {row.get('level')}): {row.get('description')}",
+                    size=12, color="#8EA3B0")
+            for row in choices[-6:][::-1] if isinstance(row, dict)
+        ]
+        if not progression_log_column.controls:
+            progression_log_column.controls = [ft.Text("Sin progresiones registradas.")]
+
+    def progression_get_class():
+        selected = get_selected(classes, class_dd.value)
+        if not selected:
+            raise ValueError("Selecciona primero una clase.")
+        return selected
+
+    def progression_parameters():
+        method = progression_hp_method.value or "average"
+        raw = (progression_hp_roll.value or "").strip()
+        if method == "average":
+            return method, None
+        if not raw or not re.fullmatch(r"[0-9]{1,3}", raw):
+            raise ValueError("Indica un número entero para la tirada o incremento.")
+        return method, int(raw)
+
+    def progression_preview_action(_=None):
+        update_state_from_controls()
+        try:
+            method, roll_value = progression_parameters()
+            proposal = preview_level_up(state, progression_get_class(), method, roll_value)
+        except (ValueError, TypeError) as exc:
+            progression_preview["value"] = None
+            progression_confirm.value = False
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        progression_preview["value"] = proposal
+        progression_confirm.value = False
+        pending = "\n".join(f"- {item}" for item in proposal["pending"])
+        progression_preview_text.value = (
+            f"### Nivel {proposal['from_level']} → {proposal['to_level']}\n"
+            f"PV máximos: {proposal['max_hp_before']} → {proposal['max_hp_after']} "
+            f"(+{proposal['hp_gain']})  \n"
+            f"Bonificación de competencia: +{proposal['proficiency_before']} "
+            f"→ +{proposal['proficiency_after']}  \n"
+            f"**Elecciones o revisiones pendientes:**\n{pending}"
+        )
+        page.update()
+
+    def progression_apply_action(_=None):
+        if not progression_confirm.value or progression_preview["value"] is None:
+            page.snack_bar = ft.SnackBar(ft.Text("Previsualiza y confirma antes de aplicar."))
+            page.snack_bar.open = True
+            page.update()
+            return
+        update_state_from_controls()
+        try:
+            method, roll_value = progression_parameters()
+            new_preview = preview_level_up(state, progression_get_class(), method, roll_value)
+            if new_preview != progression_preview["value"]:
+                raise ValueError("La ficha o el método cambiaron: genera una nueva vista previa.")
+            result = apply_level_up(state, progression_get_class(), method, roll_value)
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        level_dd.value = str(result["to_level"])
+        hp_max_tf.value = str(state["max_hp"])
+        hp_current_tf.value = str(state["current_hp"])
+        progression_preview["value"] = None
+        progression_confirm.value = False
+        progression_preview_text.value = "Nivel aplicado. Revisa elecciones pendientes antes de guardar."
+        refresh_all()
+        page.update()
+
+    def progression_initialize_hp(_=None):
+        update_state_from_controls()
+        try:
+            points = initialize_hit_points(state, progression_get_class())
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        hp_max_tf.value = hp_current_tf.value = str(points)
+        progression_preview["value"] = None
+        refresh_all()
+        page.update()
+
+    def progression_record_choice(_=None):
+        update_state_from_controls()
+        try:
+            choose_progression_note(state, progression_note_tf.value)
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        progression_note_tf.value = ""
+        refresh_progression()
+        page.update()
+
     def refresh_all(_=None):
+        refresh_progression()
         refresh_tabletop()
         refresh_identity()
         refresh_stats()
@@ -10406,6 +10544,31 @@ td:nth-child(3) {{
         expand=True,
     )
 
+    progression_tab = ft.Column(
+        expand=True, scroll=ft.ScrollMode.AUTO, spacing=12,
+        controls=[
+            panel("Asistente de subida de nivel", [
+                ft.Text("Una subida por confirmación; nunca modifica la ficha al previsualizar.",
+                        color="#8EA3B0"),
+                ft.Row([progression_hp_method, progression_hp_roll,
+                        ft.Button(content="Vista previa", on_click=progression_preview_action)], wrap=True),
+                progression_preview_text, progression_confirm,
+                ft.Row([
+                    ft.Button(content="Aplicar nivel y PV", on_click=progression_apply_action),
+                    ft.Button(content="PV iniciales (solo nivel 1, si están vacíos)",
+                              on_click=progression_initialize_hp),
+                ], wrap=True),
+                ft.Text("Dotes, rasgos, subclases y hechizos sin datos completos: revisar y registrar.",
+                        color="#8EA3B0", size=12),
+            ]),
+            panel("Decisiones y seguimiento", [
+                ft.Row([progression_note_tf,
+                        ft.Button(content="Registrar elección", on_click=progression_record_choice)], wrap=True),
+                progression_log_column,
+            ]),
+        ],
+    )
+
     evolutionist_tab = ft.Row(
         [
             panel("Evolutionist", [
@@ -10613,8 +10776,8 @@ td:nth-child(3) {{
         ],
     )
 
-    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Módulo Clase", "Stats", "Mesa", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas"]
-    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, class_module_tab, stats_tab, tabletop_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab]
+    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Progresión", "Módulo Clase", "Stats", "Mesa", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas"]
+    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, progression_tab, class_module_tab, stats_tab, tabletop_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab]
 
     try:
         validation_show_ok_chk.on_change = lambda e: (refresh_final_validation(), page.update())
