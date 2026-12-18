@@ -18,6 +18,7 @@ from skill_guidance import (choice_groups, fixed_background_skills, group_select
                             remaining_choices, toggle_choice, is_selected_elsewhere)
 from ability_consistency import (selected_bonuses, bonuses_for_applied_key,
                                  replace_fixed_bonuses, empty_bonuses)
+from character_files import normalize_character_filename, read_character_json, write_character_json
 
 APP_DIR = Path(__file__).parent
 DATA_DIR = APP_DIR / "data"
@@ -405,14 +406,7 @@ def main(page: ft.Page):
         return ft.dropdown.Option(str(key), str(text))
 
     def slugify_filename(value: str, fallback: str = "personaje") -> str:
-        value = (value or "").strip().lower()
-        value = re.sub(r"[^a-z0-9áéíóúñü_-]+", "_", value, flags=re.IGNORECASE)
-        value = re.sub(r"_+", "_", value).strip("._-")
-        if not value:
-            value = fallback
-        if not value.endswith(".json"):
-            value += ".json"
-        return value
+        return normalize_character_filename(value, fallback=fallback)
 
     def slugify_export_stem(value: str, fallback: str = "personaje_sin_nombre") -> str:
         value = (value or "").strip().lower()
@@ -4922,9 +4916,8 @@ td:nth-child(3) {{
             "storage": "mysql+local_backup" if db_enabled() else "local_files",
         }
 
-        # Backup local siempre activo, incluso si se guarda en DB.
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(state, f, ensure_ascii=False, indent=2)
+        # Escritura atomica con retencion de hasta cinco versiones anteriores.
+        write_character_json(path, state, keep_backups=5)
 
         message = f"Backup local guardado: characters/{campaign}/{path.name}"
 
@@ -4975,8 +4968,7 @@ td:nth-child(3) {{
                 page.update()
                 return
 
-            with open(path, "r", encoding="utf-8") as f:
-                loaded = json.load(f)
+            loaded = read_character_json(path)
             source = "archivo local"
             filename = path.name
 
