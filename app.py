@@ -19,11 +19,17 @@ from skill_guidance import (choice_groups, fixed_background_skills, group_select
 from ability_consistency import (selected_bonuses, bonuses_for_applied_key,
                                  replace_fixed_bonuses, empty_bonuses)
 from character_files import normalize_character_filename, read_character_json, write_character_json
+from character_services import (
+    migrate_character, ensure_campaign, duplicate_character, send_character_to_trash,
+    restore_latest_character_backup, export_character_json, import_character_json,
+    create_campaign_zip, restore_campaign_zip, unique_name,
+)
 
 APP_DIR = Path(__file__).parent
 DATA_DIR = APP_DIR / "data"
 CHAR_DIR = APP_DIR / "characters"
 EXPORT_DIR = APP_DIR / "exports"
+CAMPAIGNS_DIR = APP_DIR / "campaigns"
 ASSETS_DIR = APP_DIR / "assets"
 ASSETS_DOWNLOAD_DIR = ASSETS_DIR / "downloads"
 BACKGROUND_POOL_DIR = ASSETS_DIR / "backgrounds"
@@ -301,6 +307,7 @@ def default_character():
         "temp_hp": 0,
         "abilities": {"str": 10, "dex": 10, "con": 10, "int": 10, "wis": 10, "cha": 10},
         "ability_generation": {"method": "manual", "rolls": [], "assignment": {}},
+        "abilities_base": {"str": 10, "dex": 10, "con": 10, "int": 10, "wis": 10, "cha": 10},
         "race_asi_snapshot": {},
         "guided_skill_choices": {},
         "guided_skill_auto_checked": [],
@@ -4911,12 +4918,15 @@ td:nth-child(3) {{
         state["_meta"] = {
             "app": "Crystalpunk Character Sheet",
             "schema": "save_load_v3_mysql_optional",
+            "schema_version": 1,
             "campaign": campaign,
             "saved_at": datetime.now().isoformat(timespec="seconds"),
             "storage": "mysql+local_backup" if db_enabled() else "local_files",
         }
 
         # Escritura atomica con retencion de hasta cinco versiones anteriores.
+        ensure_campaign(CAMPAIGNS_DIR, campaign)
+        state.update(migrate_character(state))
         write_character_json(path, state, keep_backups=5)
 
         message = f"Backup local guardado: characters/{campaign}/{path.name}"
@@ -4972,6 +4982,13 @@ td:nth-child(3) {{
             source = "archivo local"
             filename = path.name
 
+        try:
+            loaded = migrate_character(loaded)
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(f"Ficha incompatible o dañada: {exc}"))
+            page.snack_bar.open = True
+            page.update()
+            return
         state = deep_merge_defaults(loaded, default_character())
         character_file_tf.value = filename
         apply_state_to_controls()
@@ -4994,10 +5011,116 @@ td:nth-child(3) {{
         page.snack_bar.open = True
         page.update()
 
+    # Gestión local de personajes y respaldo. Nunca borrar sin confirmación escrita.
+    def notify_character_storage(message):
+        page.snack_bar = ft.SnackBar(ft.Text(str(message)))
+        page.snack_bar.open = True
+        page.update()
+
+    def duplicate_selected_character(_=None):
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        try:
+            duplicated = duplicate_character(path)
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo duplicar: {exc}")
+            return
+        refresh_character_selector()
+        notify_character_storage(f"Copia creada: {duplicated.name}")
+
+    def trash_selected_character(_=None):
+        if character_delete_confirmation_tf.value != "ELIMINAR":
+            notify_character_storage("Para enviar a papelera escribe ELIMINAR y vuelve a pulsar.")
+            return
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        try:
+            deleted = send_character_to_trash(path)
+        except (OSError, ValueError) as exc:
+            notify_character_storage(f"No se pudo retirar: {exc}")
+            return
+        character_delete_confirmation_tf.value = ""
+        clear_character()
+        refresh_character_selector()
+        notify_character_storage(f"Ficha movida a _papelera/: {deleted.name}")
+
+    def restore_character_backup(_=None):
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        try:
+            restore_latest_character_backup(path)
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo recuperar: {exc}")
+            return
+        character_select_dd.value = path.name
+        load_character()
+        notify_character_storage(f"Versión anterior restaurada: {path.name}")
+
+    def export_selected_json(_=None):
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        if not path.is_file():
+            notify_character_storage("Guarda primero el personaje.")
+            return
+        try:
+            exported = export_character_json(path, campaign_export_dir())
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo exportar JSON: {exc}")
+            return
+        notify_character_storage(f"JSON exportado en {exported}")
+
+    def import_json_from_path(_=None):
+        try:
+            imported = import_character_json(character_import_path_tf.value or "", campaign_dir())
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo importar JSON: {exc}")
+            return
+        refresh_character_selector()
+        character_select_dd.value = imported.name
+        load_character()
+        notify_character_storage(f"Ficha importada: {imported.name}")
+
+    def export_campaign_archive(_=None):
+        campaign = campaign_dir().name
+        config = ensure_campaign(CAMPAIGNS_DIR, campaign)
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        export_path = campaign_export_dir() / f"campana-{campaign}-{stamp}.zip"
+        try:
+            create_campaign_zip(campaign_dir(), config, export_path)
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo crear ZIP: {exc}")
+            return
+        notify_character_storage(f"Respaldo ZIP creado en {export_path}")
+
+    def import_campaign_archive(_=None):
+        desired = character_restore_name_tf.value or f"{campaign_tf.value or 'campana'}-restaurada"
+        try:
+            new_name = restore_campaign_zip(
+                character_import_path_tf.value or "", CHAR_DIR, CAMPAIGNS_DIR, desired
+            )
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            notify_character_storage(f"No se pudo restaurar el ZIP: {exc}")
+            return
+        campaign_tf.value = new_name
+        refresh_character_selector()
+        notify_character_storage(f"Campaña restaurada como {new_name}; no se sobrescribió la anterior.")
+
     # Save/Load v2 controls
     campaign_tf = ft.TextField(label="Campaña", value="default", width=190)
     character_select_dd = ft.Dropdown(label="Personajes guardados", options=[], width=260)
     character_file_tf = ft.TextField(label="Archivo", value="", width=260, hint_text="felipe_runner.json")
+    character_import_path_tf = ft.TextField(
+        label="Ruta local al JSON o ZIP de origen", value="", width=420,
+        hint_text="C:/Users/.../ficha.json o /home/.../campana.zip",
+    )
+    character_restore_name_tf = ft.TextField(label="Nombre para campaña restaurada", width=260)
+    character_delete_confirmation_tf = ft.TextField(
+        label="Escribe ELIMINAR para mover una ficha a la papelera", width=360,
+    )
 
     try:
         character_select_dd.on_select = on_character_select
@@ -5043,6 +5166,22 @@ td:nth-child(3) {{
                     ],
                     wrap=True,
                 ),
+                ft.Row([
+                    ft.Button(content="Duplicar", on_click=duplicate_selected_character),
+                    ft.Button(content="Restaurar copia anterior", on_click=restore_character_backup),
+                    ft.Button(content="Exportar JSON", on_click=export_selected_json),
+                    ft.Button(content="Respaldar campaña ZIP", on_click=export_campaign_archive),
+                ], wrap=True),
+                ft.Row([
+                    character_import_path_tf,
+                    ft.Button(content="Importar JSON", on_click=import_json_from_path),
+                    character_restore_name_tf,
+                    ft.Button(content="Restaurar ZIP en nueva campaña", on_click=import_campaign_archive),
+                ], wrap=True),
+                ft.Row([
+                    character_delete_confirmation_tf,
+                    ft.Button(content="Mover ficha a papelera", on_click=trash_selected_character),
+                ], wrap=True),
             ],
             spacing=10,
         ),
@@ -5549,6 +5688,7 @@ td:nth-child(3) {{
             state["race_asi_snapshot"] = {}
         for key, score in finished.items():
             ability_fields[key].value = str(score)
+        state["abilities_base"] = dict(base)
         update_state_from_controls()
         refresh_all()
         message = "Atributos aplicados. " + (

@@ -152,7 +152,7 @@ def restore_latest_character_backup(path):
 
 def export_character_json(source, export_dir):
     data = migrate_character(read_character_json(source))
-    output = Path(export_dir) / normalize_character_filename(Path(source).name)
+    output = unique_name(export_dir, Path(source).name)
     write_character_json(output, data, keep_backups=0)
     return output
 
