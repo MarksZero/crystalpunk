@@ -68,7 +68,8 @@ def normalize_gm(data):
         raise ValueError("Versión de dirección de juego no compatible")
     result = deepcopy(data)
     defaults = default_gm()
-    group = result.get("group")
+    result.setdefault("schema_version", GM_SCHEMA_VERSION)
+    group = result.setdefault("group", deepcopy(defaults["group"]))
     if not isinstance(group, dict):
         raise ValueError("Grupo: estructura inválida")
     for name, value in defaults["group"].items():
@@ -82,7 +83,7 @@ def normalize_gm(data):
 def validate_gm(data):
     if not isinstance(data, dict):
         raise ValueError("Datos inválidos")
-    if data.get("schema_version") != GM_SCHEMA_VERSION:
+    if type(data.get("schema_version")) is not int or data["schema_version"] != GM_SCHEMA_VERSION:
         raise ValueError("Versión inválida")
     group = data.get("group")
     if not isinstance(group, dict) or not isinstance(group.get("members"), list):
@@ -93,7 +94,7 @@ def validate_gm(data):
         raise ValueError("Demasiados integrantes")
     seen = set()
     for member in group["members"]:
-        if not isinstance(member, dict) or not isinstance(member.get("id"), str):
+        if not isinstance(member, dict) or not isinstance(member.get("id"), str) or not member["id"]:
             raise ValueError("Integrante inválido")
         _text(member.get("name"), "Nombre de integrante", 100, required=True)
         if member["id"] in seen:
@@ -123,8 +124,10 @@ def validate_gm(data):
                     raise ValueError("Los PV actuales superan el máximo")
             if kind == "vehicles":
                 _number(record.get("speed", 0), "Velocidad", 10000)
-                if not isinstance(record.get("upgrades", []), list):
+                if not isinstance(record.get("upgrades"), list) or len(record["upgrades"]) > 50:
                     raise ValueError("Mejoras de vehículo inválidas")
+                for upgrade in record["upgrades"]:
+                    _text(upgrade, "Mejora de vehículo", 200, required=True)
             if kind == "creatures" and record.get("creature_kind") not in CREATURE_KINDS:
                 raise ValueError("Tipo de criatura inválido")
             if kind in STATUSES and record.get("status") not in STATUSES[kind]:
@@ -141,9 +144,10 @@ def validate_gm(data):
                     if not isinstance(participant, dict):
                         raise ValueError("Participante inválido")
                     pid = participant.get("id")
-                    if not isinstance(pid, str) or pid in pids:
+                    if not isinstance(pid, str) or not pid or pid in pids:
                         raise ValueError("ID de participante repetido")
                     pids.add(pid)
+                    _text(participant.get("name"), "Participante", 100, required=True)
                     _number(participant.get("hp"), "PV de participante", 100000)
                     _number(participant.get("max_hp"), "PV máximos de participante", 100000, minimum=1)
                     if participant["hp"] > participant["max_hp"]:
@@ -151,7 +155,8 @@ def validate_gm(data):
                     _number(participant.get("initiative", 0), "Iniciativa", 1000, minimum=-1000)
     for encounter in data["encounters"]:
         for p in encounter.get("participants", []):
-            if p.get("creature_id") not in ids_by_kind["creatures"]:
+            source_kind = p.get("source_kind", "creatures")
+            if source_kind not in ("creatures", "vehicles") or p.get("creature_id") not in ids_by_kind[source_kind]:
                 raise ValueError("Participante enlazado con una criatura inexistente")
     for event in data["events"]:
         mission_id = event.get("mission_id")
@@ -183,6 +188,8 @@ def set_group(data, name, notes=""):
 def add_member(data, name):
     data = normalize_gm(data)
     name = _text(name, "Integrante", 100, required=True)
+    if len(data["group"]["members"]) >= MAX_ITEMS_PER_KIND:
+        raise ValueError("Demasiados integrantes")
     if any(m["name"].casefold() == name.casefold() for m in data["group"]["members"]):
         raise ValueError("Ese integrante ya pertenece al grupo")
     data["group"]["members"].append({"id": _id(), "name": name})
@@ -253,8 +260,8 @@ def set_status(data, kind, record_id, status):
 def delete_entry(data, kind, record_id):
     data = normalize_gm(data)
     get_entry(data, kind, record_id)
-    if kind == "creatures" and any(
-        p.get("creature_id") == record_id
+    if kind in ("creatures", "vehicles") and any(
+        p.get("source_kind", "creatures") == kind and p.get("creature_id") == record_id
         for enc in data["encounters"] for p in enc.get("participants", [])
     ):
         raise ValueError("La criatura está en un encuentro; elimínala del encuentro primero")
@@ -290,16 +297,18 @@ def adjust_hp(data, kind, record_id, delta):
     return data
 
 
-def add_participant(data, encounter_id, creature_id, initiative=0):
+def add_participant(data, encounter_id, creature_id, initiative=0, source_kind="creatures"):
     """Cada participante tiene PV propios; el monstruo plantilla permanece intacto."""
     data = normalize_gm(data)
     encounter = get_entry(data, "encounters", encounter_id)
-    creature = get_entry(data, "creatures", creature_id)
+    if source_kind not in ("creatures", "vehicles"):
+        raise ValueError("Tipo de participante inválido")
+    creature = get_entry(data, source_kind, creature_id)
     if len(encounter["participants"]) >= MAX_PARTICIPANTS:
         raise ValueError("Demasiados participantes")
     initiative = _number(initiative, "Iniciativa", 1000, minimum=-1000)
     encounter["participants"].append({
-        "id": _id(), "creature_id": creature_id,
+        "id": _id(), "creature_id": creature_id, "source_kind": source_kind,
         "name": creature["name"], "initiative": initiative,
         "max_hp": creature["max_hp"], "hp": creature["max_hp"],
     })
@@ -354,3 +363,57 @@ def mission_event(data, mission_id, name, notes=""):
         data, "events", name, notes, mission_id=mission_id
     )
     return updated, event_id
+
+
+def gm_from_config(config):
+    """Lee la sección GM sin alterar reglas ni otros datos de campaña."""
+    if not isinstance(config, dict):
+        raise ValueError("Configuración de campaña inválida")
+    if "gm" in config:
+        return normalize_gm(config["gm"])
+    data = default_gm()
+    group = config.get("group")
+    if isinstance(group, dict):
+        for key in ("name", "notes"):
+            if isinstance(group.get(key), str):
+                data["group"][key] = group[key]
+    validate_gm(data)
+    return data
+
+
+def update_gm_config(path, operation, *args, **kwargs):
+    """Lee la configuración vigente y guarda únicamente cambios válidos."""
+    path = Path(path)
+    config = read_character_json(path)
+    result = operation(gm_from_config(config), *args, **kwargs)
+    data = normalize_gm(result[0] if isinstance(result, tuple) else result)
+    config["gm"] = data
+    group = config.get("group")
+    if not isinstance(group, dict):
+        group = {}
+    config["group"] = {**group, "name": data["group"]["name"], "notes": data["group"]["notes"]}
+    write_character_json(path, config, keep_backups=5)
+    return data
+
+
+def edit_entry(data, kind, record_id, name, notes, *, ac=None, hp=None,
+               speed=0, creature_kind="npc", reward_gems=0, mission_id=None):
+    data = normalize_gm(data)
+    entry = get_entry(data, kind, record_id)
+    entry["name"] = _text(name, "Nombre", 100, required=True)
+    entry["notes"] = _text(notes, "Notas", 3000)
+    if kind in ("vehicles", "creatures"):
+        entry["ac"] = _number(ac, "CA", 100)
+        entry["max_hp"] = _number(hp, "PV", minimum=1)
+        entry["current_hp"] = min(entry["current_hp"], entry["max_hp"])
+        if kind == "vehicles":
+            entry["speed"] = _number(speed, "Velocidad", 10000)
+        else:
+            entry["creature_kind"] = creature_kind
+    elif kind == "missions":
+        entry["reward_gems"] = _number(reward_gems, "Recompensa", 1_000_000_000)
+    elif kind == "events":
+        entry["mission_id"] = mission_id or None
+    entry["updated_at"] = _timestamp()
+    validate_gm(data)
+    return data

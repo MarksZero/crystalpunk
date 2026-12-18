@@ -222,6 +222,9 @@ def restore_campaign_zip(source, characters_root, campaigns_root, preferred_name
         config = json.loads(archive.read("config.json")) if "config.json" in archive.namelist() else local_campaign_config(name)
         if not isinstance(config, dict):
             raise ValueError("Configuración de campaña inválida")
+        if "gm" in config:
+            from gm_campaign import gm_from_config
+            gm_from_config(config)
     folder = Path(characters_root) / name
     config_dir = Path(campaigns_root) / name
     try:

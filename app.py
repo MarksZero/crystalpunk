@@ -34,6 +34,7 @@ from game_table import (
     heal as tabletop_heal, death_save, toggle_condition,
     spend_hit_die, take_rest, change_gems,
 )
+from gm_ui import build_gm_tab
 from character_services import (
     migrate_character, ensure_campaign, duplicate_character, send_character_to_trash,
     restore_latest_character_backup, export_character_json, import_character_json,
@@ -10942,8 +10943,10 @@ td:nth-child(3) {{
         ],
     )
 
-    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Progresión", "Módulo Clase", "Stats", "Mesa", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas"]
-    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, progression_tab, class_module_tab, stats_tab, tabletop_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab]
+    gm_tab = build_gm_tab(page, campaign_dir, CAMPAIGNS_DIR, dd_option)
+
+    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Progresión", "Módulo Clase", "Stats", "Mesa", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas", "Director"]
+    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, progression_tab, class_module_tab, stats_tab, tabletop_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab, gm_tab]
 
     try:
         validation_show_ok_chk.on_change = lambda e: (refresh_final_validation(), page.update())
