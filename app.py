@@ -18,11 +18,34 @@ from skill_guidance import (choice_groups, fixed_background_skills, group_select
                             remaining_choices, toggle_choice, is_selected_elsewhere)
 from ability_consistency import (selected_bonuses, bonuses_for_applied_key,
                                  replace_fixed_bonuses, empty_bonuses)
+from character_files import normalize_character_filename, read_character_json, write_character_json
+from quality_tools import record_change, readonly_character_html, glossary_markdown
+from crystalpunk_rules import (
+    CAMPAIGN_DEFAULTS, campaign_rules, update_campaign_rule, magic_summary,
+    add_magic_item as rules_add_magic_item, awaken_magic_item,
+    set_magic_item_charges, recharge_magic_items, special_weapon_properties,
+)
+from progression_engine import (
+    preview_level_up, apply_level_up, initialize_hit_points,
+    choose_progression_note, hit_die_sides,
+)
+from game_table import (
+    CONDITIONS, table_state, record_roll, roll_dice, apply_damage,
+    heal as tabletop_heal, death_save, toggle_condition,
+    spend_hit_die, take_rest, change_gems,
+)
+from gm_ui import build_gm_tab
+from character_services import (
+    migrate_character, ensure_campaign, duplicate_character, send_character_to_trash,
+    restore_latest_character_backup, export_character_json, import_character_json,
+    create_campaign_zip, restore_campaign_zip, unique_name,
+)
 
 APP_DIR = Path(__file__).parent
 DATA_DIR = APP_DIR / "data"
 CHAR_DIR = APP_DIR / "characters"
 EXPORT_DIR = APP_DIR / "exports"
+CAMPAIGNS_DIR = APP_DIR / "campaigns"
 ASSETS_DIR = APP_DIR / "assets"
 ASSETS_DOWNLOAD_DIR = ASSETS_DIR / "downloads"
 BACKGROUND_POOL_DIR = ASSETS_DIR / "backgrounds"
@@ -353,6 +376,9 @@ def default_character():
         "severed_soul_penalty": 0,
         "builder_choices_pending": [],
         "notes": "",
+        "tabletop": {},
+        "progression_log": [],
+        "progression_decisions": [],
     }
 
 
@@ -405,14 +431,7 @@ def main(page: ft.Page):
         return ft.dropdown.Option(str(key), str(text))
 
     def slugify_filename(value: str, fallback: str = "personaje") -> str:
-        value = (value or "").strip().lower()
-        value = re.sub(r"[^a-z0-9áéíóúñü_-]+", "_", value, flags=re.IGNORECASE)
-        value = re.sub(r"_+", "_", value).strip("._-")
-        if not value:
-            value = fallback
-        if not value.endswith(".json"):
-            value += ".json"
-        return value
+        return normalize_character_filename(value, fallback=fallback)
 
     def slugify_export_stem(value: str, fallback: str = "personaje_sin_nombre") -> str:
         value = (value or "").strip().lower()
@@ -4006,6 +4025,20 @@ ul.clean li{margin:0 0 8px; color:#dfe8f2}
         path.write_text(character_html(), encoding="utf-8")
         finish_export("HTML", "html", path)
 
+    def export_character_readonly(_=None):
+        """Exporta una ficha estática para consulta."""
+        update_state_from_controls()
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        path = campaign_export_dir() / f"{character_export_stem()}_{timestamp}_consulta.html"
+        try:
+            path.write_text(readonly_character_html(state), encoding="utf-8")
+        except (OSError, ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(f"No se pudo exportar: {exc}"))
+            page.snack_bar.open = True
+            page.update()
+            return
+        finish_export("Ficha solo lectura HTML", "html", path)
+
     def export_character_md(_=None):
         md = character_markdown()
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -4917,14 +4950,24 @@ td:nth-child(3) {{
         state["_meta"] = {
             "app": "Crystalpunk Character Sheet",
             "schema": "save_load_v3_mysql_optional",
+            "schema_version": 1,
             "campaign": campaign,
             "saved_at": datetime.now().isoformat(timespec="seconds"),
             "storage": "mysql+local_backup" if db_enabled() else "local_files",
         }
 
-        # Backup local siempre activo, incluso si se guarda en DB.
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(state, f, ensure_ascii=False, indent=2)
+        # Escritura atomica con retencion de hasta cinco versiones anteriores.
+        ensure_campaign(CAMPAIGNS_DIR, campaign)
+        state.update(migrate_character(state))
+        try:
+            previous = read_character_json(path) if path.exists() else None
+            record_change(state, previous, source="guardado")
+            write_character_json(path, state, keep_backups=5)
+        except (OSError, ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(f"No se pudo guardar: {exc}"))
+            page.snack_bar.open = True
+            page.update()
+            return
 
         message = f"Backup local guardado: characters/{campaign}/{path.name}"
 
@@ -4975,11 +5018,17 @@ td:nth-child(3) {{
                 page.update()
                 return
 
-            with open(path, "r", encoding="utf-8") as f:
-                loaded = json.load(f)
+            loaded = read_character_json(path)
             source = "archivo local"
             filename = path.name
 
+        try:
+            loaded = migrate_character(loaded)
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(f"Ficha incompatible o dañada: {exc}"))
+            page.snack_bar.open = True
+            page.update()
+            return
         state = deep_merge_defaults(loaded, default_character())
         character_file_tf.value = filename
         apply_state_to_controls()
@@ -5002,10 +5051,116 @@ td:nth-child(3) {{
         page.snack_bar.open = True
         page.update()
 
+    # Gestión local de personajes y respaldo. Nunca borrar sin confirmación escrita.
+    def notify_character_storage(message):
+        page.snack_bar = ft.SnackBar(ft.Text(str(message)))
+        page.snack_bar.open = True
+        page.update()
+
+    def duplicate_selected_character(_=None):
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        try:
+            duplicated = duplicate_character(path)
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo duplicar: {exc}")
+            return
+        refresh_character_selector()
+        notify_character_storage(f"Copia creada: {duplicated.name}")
+
+    def trash_selected_character(_=None):
+        if character_delete_confirmation_tf.value != "ELIMINAR":
+            notify_character_storage("Para enviar a papelera escribe ELIMINAR y vuelve a pulsar.")
+            return
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        try:
+            deleted = send_character_to_trash(path)
+        except (OSError, ValueError) as exc:
+            notify_character_storage(f"No se pudo retirar: {exc}")
+            return
+        character_delete_confirmation_tf.value = ""
+        clear_character()
+        refresh_character_selector()
+        notify_character_storage(f"Ficha movida a _papelera/: {deleted.name}")
+
+    def restore_character_backup(_=None):
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        try:
+            restore_latest_character_backup(path)
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo recuperar: {exc}")
+            return
+        character_select_dd.value = path.name
+        load_character()
+        notify_character_storage(f"Versión anterior restaurada: {path.name}")
+
+    def export_selected_json(_=None):
+        path = campaign_dir() / slugify_filename(
+            character_select_dd.value or character_file_tf.value, fallback="personaje"
+        )
+        if not path.is_file():
+            notify_character_storage("Guarda primero el personaje.")
+            return
+        try:
+            exported = export_character_json(path, campaign_export_dir())
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo exportar JSON: {exc}")
+            return
+        notify_character_storage(f"JSON exportado en {exported}")
+
+    def import_json_from_path(_=None):
+        try:
+            imported = import_character_json(character_import_path_tf.value or "", campaign_dir())
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo importar JSON: {exc}")
+            return
+        refresh_character_selector()
+        character_select_dd.value = imported.name
+        load_character()
+        notify_character_storage(f"Ficha importada: {imported.name}")
+
+    def export_campaign_archive(_=None):
+        campaign = campaign_dir().name
+        config = ensure_campaign(CAMPAIGNS_DIR, campaign)
+        stamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")
+        export_path = campaign_export_dir() / f"campana-{campaign}-{stamp}.zip"
+        try:
+            create_campaign_zip(campaign_dir(), config, export_path)
+        except (OSError, ValueError, TypeError) as exc:
+            notify_character_storage(f"No se pudo crear ZIP: {exc}")
+            return
+        notify_character_storage(f"Respaldo ZIP creado en {export_path}")
+
+    def import_campaign_archive(_=None):
+        desired = character_restore_name_tf.value or f"{campaign_tf.value or 'campana'}-restaurada"
+        try:
+            new_name = restore_campaign_zip(
+                character_import_path_tf.value or "", CHAR_DIR, CAMPAIGNS_DIR, desired
+            )
+        except (OSError, ValueError, TypeError, KeyError) as exc:
+            notify_character_storage(f"No se pudo restaurar el ZIP: {exc}")
+            return
+        campaign_tf.value = new_name
+        refresh_character_selector()
+        notify_character_storage(f"Campaña restaurada como {new_name}; no se sobrescribió la anterior.")
+
     # Save/Load v2 controls
     campaign_tf = ft.TextField(label="Campaña", value="default", width=190)
     character_select_dd = ft.Dropdown(label="Personajes guardados", options=[], width=260)
     character_file_tf = ft.TextField(label="Archivo", value="", width=260, hint_text="felipe_runner.json")
+    character_import_path_tf = ft.TextField(
+        label="Ruta local al JSON o ZIP de origen", value="", width=420,
+        hint_text="C:/Users/.../ficha.json o /home/.../campana.zip",
+    )
+    character_restore_name_tf = ft.TextField(label="Nombre para campaña restaurada", width=260)
+    character_delete_confirmation_tf = ft.TextField(
+        label="Escribe ELIMINAR para mover una ficha a la papelera", width=360,
+    )
 
     try:
         character_select_dd.on_select = on_character_select
@@ -5051,6 +5206,22 @@ td:nth-child(3) {{
                     ],
                     wrap=True,
                 ),
+                ft.Row([
+                    ft.Button(content="Duplicar", on_click=duplicate_selected_character),
+                    ft.Button(content="Restaurar copia anterior", on_click=restore_character_backup),
+                    ft.Button(content="Exportar JSON", on_click=export_selected_json),
+                    ft.Button(content="Respaldar campaña ZIP", on_click=export_campaign_archive),
+                ], wrap=True),
+                ft.Row([
+                    character_import_path_tf,
+                    ft.Button(content="Importar JSON", on_click=import_json_from_path),
+                    character_restore_name_tf,
+                    ft.Button(content="Restaurar ZIP en nueva campaña", on_click=import_campaign_archive),
+                ], wrap=True),
+                ft.Row([
+                    character_delete_confirmation_tf,
+                    ft.Button(content="Mover ficha a papelera", on_click=trash_selected_character),
+                ], wrap=True),
             ],
             spacing=10,
         ),
@@ -5130,6 +5301,50 @@ td:nth-child(3) {{
     race_info = ft.Markdown("", selectable=True)
     class_info = ft.Markdown("", selectable=True)
     background_info = ft.Markdown("", selectable=True)
+
+    # Sprint 2: Mesa, estado persistente en el JSON del personaje.
+    tabletop_status = ft.Text("", selectable=True, color="#00E5FF")
+    tabletop_dice_expression = ft.TextField(label="Dados", value="1d20", width=150)
+    tabletop_roll_mode = ft.Dropdown(label="Tipo de tirada", width=170, value="normal", options=[
+        dd_option("normal", "Normal"), dd_option("ventaja", "Ventaja"),
+        dd_option("desventaja", "Desventaja"),
+    ])
+    tabletop_dice_result = ft.Text("—", selectable=True)
+    tabletop_dice_history = ft.Column(spacing=4)
+    tabletop_hp_amount = ft.TextField(label="PV para daño/curación", value="1", width=185)
+    tabletop_condition = ft.Dropdown(label="Condición", width=185,
+                                     options=[dd_option(x) for x in CONDITIONS])
+    tabletop_conditions_list = ft.Column(spacing=4)
+    tabletop_death_status = ft.Text("")
+    tabletop_hit_dice_status = ft.Text("")
+    tabletop_rest_confirm = ft.Checkbox(label="Confirmo cinco días en lugar seguro", value=False)
+    tabletop_short_rest_status = ft.Text("")
+    tabletop_gems_amount = ft.TextField(label="Gem pieces", value="1", width=140)
+    tabletop_gems_note = ft.TextField(label="Concepto", width=220)
+    tabletop_money_status = ft.Text("")
+    tabletop_money_history = ft.Column(spacing=4)
+
+    # Sprint 3: progresión en pasos. Previsualizar no modifica datos.
+    progression_hp_method = ft.Dropdown(
+        label="PV al subir", value="average", width=195,
+        options=[dd_option("average", "Promedio + CON"),
+                 dd_option("dice", "Resultado de dado + CON"),
+                 dd_option("manual", "Incremento final manual")],
+    )
+    progression_hp_roll = ft.TextField(
+        label="Tirada / incremento (si procede)", value="", width=240,
+    )
+    progression_preview_text = ft.Markdown(
+        "Selecciona clase y pulsa «Vista previa» para subir un nivel.", selectable=True,
+    )
+    progression_confirm = ft.Checkbox(
+        label="Confirmo aplicar el nivel y los PV mostrados", value=False,
+    )
+    progression_note_tf = ft.TextField(
+        label="Registrar elección de rasgo, dote o hechizo (manual)", width=490,
+    )
+    progression_log_column = ft.Column(spacing=5)
+    progression_preview = {"value": None}
 
     # Stats controls
     ability_fields = {}
@@ -5414,6 +5629,22 @@ td:nth-child(3) {{
     magic_item_rarity = ft.Dropdown(label="Rareza", options=[dd_option(x) for x in ["Common", "Uncommon", "Rare", "Very Rare", "Legendary"]], value="Common", width=180)
     magic_item_attunement = ft.Checkbox(label="Requiere attunement", value=False)
     magic_items_list = ft.Column(expand=True, spacing=4, scroll=ft.ScrollMode.AUTO)
+    magic_item_charges_input = ft.TextField(label="Cargas máximas (opcional)", width=200)
+    magic_item_awaken_input = ft.Checkbox(label="Despertar inmediatamente", value=True)
+    magic_item_ritual_confirmation = ft.Checkbox(
+        label="Confirmo descanso largo y ritual de recarga", value=False)
+    magic_item_warnings = ft.Text("", size=12, color="#FFD36E")
+    rule_toggle_controls = {
+        key: ft.Checkbox(label={
+            "crystalpunk_rests": "Descansos extendidos Crystalpunk",
+            "crystalpunk_magic_item_slots": "Espacios mágicos Crystalpunk",
+            "edge_die": "Edge Die (regla opcional)",
+            "resurrection_optional": "Resurrección y alma cercenada",
+            "blaze_of_glory": "Blaze of Glory (opcional)",
+        }[key], value=enabled)
+        for key, enabled in CAMPAIGN_DEFAULTS.items()
+    }
+    campaign_rules_status = ft.Text("", size=12, color="#8EA3B0")
 
     # Dark wrappers to avoid GTK/Flet light-gray surfaces in large empty areas
     weapon_cards_box = ft.Container(content=weapon_cards_list, bgcolor="#080D18", border_radius=10, padding=8, expand=True)
@@ -5557,6 +5788,7 @@ td:nth-child(3) {{
             state["race_asi_snapshot"] = {}
         for key, score in finished.items():
             ability_fields[key].value = str(score)
+        state["abilities_base"] = dict(base)
         update_state_from_controls()
         refresh_all()
         message = "Atributos aplicados. " + (
@@ -9251,62 +9483,116 @@ td:nth-child(3) {{
     def refresh_magic_items():
         update_state_from_controls()
         magic_items_list.controls.clear()
-        total = available_magic_item_slots()
-        used = 0
-        if not state.get("magic_items", []):
-            magic_items_list.controls.append(
-                ft.Container(
-                    content=ft.Text("No hay magic items añadidos.", color="#8EA3B0"),
-                    padding=10,
-                    border_radius=10,
-                    bgcolor="#101827",
-                )
+        level = safe_int(level_dd.value, 1)
+        items = state.get("magic_items") or []
+        try:
+            summary = magic_summary(items, level)
+            magic_slots_text.value = (
+                f"Espacios mágicos despertados: {summary['used']}/{summary['available']}"
             )
-        for i, item in enumerate(state.get("magic_items", [])):
-            used += safe_int(str(item.get("slots", 0)), 0)
-            magic_items_list.controls.append(
-                ft.Container(
-                    content=ft.Row(
-                        [
-                            ft.Text(str(item.get("slots", 0)), width=45, color="#FF3B7F"),
-                            ft.Text(item.get("name", ""), expand=True),
-                            ft.Text(item.get("rarity", ""), width=100, color="#8EA3B0"),
-                            ft.Text("Att." if item.get("attunement") else "", width=50, color="#8EA3B0"),
-                            ft.IconButton(icon=ft.Icons.DELETE, tooltip="Quitar", on_click=lambda e, idx=i: remove_magic_item(idx)),
-                        ]
-                    ),
-                    padding=8,
-                    border_radius=8,
-                    bgcolor="#101827",
-                )
-            )
-        magic_slots_text.value = f"Magic Item Slots: {used}/{total}"
-        if state.get("magic_items"):
-            lines = ["## Magic items"]
-            for item in state.get("magic_items", []):
-                att = " + attunement" if item.get("attunement") else ""
-                lines.append(f"- **{item.get('name','')}** — {item.get('rarity','')} — {item.get('slots', 0)} slots{att}")
-            magic_items_summary.value = "\n".join(lines)
-        else:
-            magic_items_summary.value = "No hay magic items añadidos."
+            magic_item_warnings.value = "; ".join(summary["warnings"])
+        except ValueError as exc:
+            magic_slots_text.value = "Espacios mágicos: error"
+            magic_item_warnings.value = str(exc)
+        if not items:
+            magic_items_list.controls.append(ft.Text("No hay objetos mágicos añadidos."))
+        for i, item in enumerate(items):
+            awakened = item.get("awakened", True)
+            rarity = item.get("rarity", "?")
+            charges = item.get("charges")
+            maximum = item.get("max_charges")
+            charge_label = (f"Cargas {charges}/{maximum}" if isinstance(maximum, int) and maximum > 0
+                            else "Sin cargas registradas")
+            status = "Despertado" if awakened else "Inactivo"
+            magic_items_list.controls.append(ft.Container(
+                content=ft.Column([
+                    ft.Row([
+                        ft.Text(str(item.get("name", "")), expand=True, color="#FFFFFF"),
+                        ft.Text(str(rarity), color="#8EA3B0"),
+                        ft.Text(status, color="#00E5FF" if awakened else "#FFD36E"),
+                        ft.IconButton(icon=ft.Icons.DELETE, tooltip="Quitar",
+                                      on_click=lambda e, idx=i: remove_magic_item(idx)),
+                    ]),
+                    ft.Row([
+                        ft.Text(f"{charge_label} · {item.get('slots', 0)} espacios", expand=True),
+                        ft.Button(content="Despertar", disabled=bool(awakened),
+                                  on_click=lambda e, idx=i: magic_awaken_action(idx)),
+                        ft.Button(content="-1 carga", disabled=not (isinstance(maximum, int) and maximum > 0),
+                                  on_click=lambda e, idx=i: magic_charge_action(idx, -1)),
+                        ft.Button(content="+1 carga", disabled=not (isinstance(maximum, int) and maximum > 0),
+                                  on_click=lambda e, idx=i: magic_charge_action(idx, 1)),
+                    ], wrap=True)
+                ], spacing=4), padding=8, bgcolor="#101827", border_radius=8
+            ))
+        magic_items_summary.value = (
+            "\n".join(f"- **{it.get('name','')}** — {it.get('rarity','')} — "
+                      f"{'despertado' if it.get('awakened', True) else 'inactivo'}"
+                      for it in items)
+            if items else "Sin objetos mágicos."
+        )
         severed_dc_text.value = f"Severed Soul DC: {severed_soul_dc()}"
         edge_result.value = edge_result_text(edge_roll_tf.value, edge_has_chk.value, edge_enemy_chk.value)
         rules_info.value = rules_markdown()
 
+    def magic_action_error(exc):
+        page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+        page.snack_bar.open = True
+        page.update()
+
     def add_magic_item(_=None):
         update_state_from_controls()
-        if not magic_item_name.value:
+        raw = (magic_item_charges_input.value or "").strip()
+        try:
+            maximum = int(raw) if raw else None
+            rules_add_magic_item(
+                state, name=magic_item_name.value,
+                rarity=magic_item_rarity.value,
+                attunement=bool(magic_item_attunement.value),
+                awakened=bool(magic_item_awaken_input.value),
+                max_charges=maximum,
+            )
+        except (ValueError, TypeError) as exc:
+            magic_action_error(exc)
             return
-        slots = magic_item_required_slots(magic_item_rarity.value, bool(magic_item_attunement.value))
-        state.setdefault("magic_items", []).append({
-            "name": magic_item_name.value,
-            "rarity": magic_item_rarity.value,
-            "attunement": bool(magic_item_attunement.value),
-            "slots": slots,
-        })
         magic_item_name.value = ""
-        magic_item_attunement.value = False
+        magic_item_charges_input.value = ""
         refresh_magic_items()
+        page.update()
+
+    def magic_awaken_action(index):
+        update_state_from_controls()
+        try:
+            awaken_magic_item(state, index)
+        except (ValueError, IndexError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        refresh_magic_items()
+        page.update()
+
+    def magic_charge_action(index, delta):
+        update_state_from_controls()
+        try:
+            set_magic_item_charges(state, index, delta)
+        except (ValueError, IndexError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        refresh_magic_items()
+        page.update()
+
+    def magic_recharge_action(_=None):
+        update_state_from_controls()
+        try:
+            count = recharge_magic_items(
+                state, long_rest_completed=bool(magic_item_ritual_confirmation.value),
+                ritual_confirmed=bool(magic_item_ritual_confirmation.value),
+            )
+        except (ValueError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        magic_item_ritual_confirmation.value = False
+        refresh_magic_items()
+        page.snack_bar = ft.SnackBar(ft.Text(f"Recargados {count} objetos."))
+        page.snack_bar.open = True
         page.update()
 
     def remove_magic_item(idx):
@@ -9314,6 +9600,32 @@ td:nth-child(3) {{
         if 0 <= idx < len(state.get("magic_items", [])):
             state["magic_items"].pop(idx)
         refresh_magic_items()
+        page.update()
+
+    def load_campaign_rule_controls(_=None):
+        try:
+            config_path = ensure_campaign(CAMPAIGNS_DIR, campaign_dir().name)
+            config = read_character_json(config_path)
+            selected = campaign_rules(config)
+        except (OSError, ValueError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        for key, control in rule_toggle_controls.items():
+            control.value = selected[key]
+        campaign_rules_status.value = f"Reglas de campaña: {campaign_dir().name}"
+        page.update()
+
+    def save_campaign_rule_controls(_=None):
+        try:
+            config_path = ensure_campaign(CAMPAIGNS_DIR, campaign_dir().name)
+            config = read_character_json(config_path)
+            for key, control in rule_toggle_controls.items():
+                update_campaign_rule(config, key, bool(control.value))
+            write_character_json(config_path, config, keep_backups=5)
+        except (OSError, ValueError, TypeError) as exc:
+            magic_action_error(exc)
+            return
+        campaign_rules_status.value = f"Configuración guardada: {campaign_dir().name}"
         page.update()
 
     def refresh_rules_panel(e=None):
@@ -9696,7 +10008,238 @@ td:nth-child(3) {{
             pass
 
 
+    def tabletop_notice(message):
+        page.snack_bar = ft.SnackBar(ft.Text(str(message)))
+        page.snack_bar.open = True
+        page.update()
+
+    def refresh_tabletop():
+        table = table_state(state)
+        tabletop_status.value = (
+            f"PV {state.get('current_hp', 0)}/{state.get('max_hp', 0)} "
+            f"(temporales {state.get('temp_hp', 0)}) | "
+            f"CA {state.get('armor_class', 10)} | "
+            f"Nivel {state.get('level', 1)}"
+        )
+        tabletop_conditions_list.controls = [
+            ft.Row([
+                ft.Text(item),
+                ft.Button(content="Quitar", on_click=lambda e, key=item: tabletop_condition_action(key)),
+            ]) for item in list(table["conditions"])
+        ] or [ft.Text("Sin condiciones")]
+        saves = table["death_saves"]
+        tabletop_death_status.value = (
+            f"Salvaciones de muerte: {saves['success']}/3 éxitos · {saves['failure']}/3 fallos"
+        )
+        tabletop_hit_dice_status.value = (
+            f"Dados de golpe usados: {table['hit_dice_used']} / {state.get('level', 1)}"
+        )
+        tabletop_short_rest_status.value = (
+            f"Beneficios de descanso corto: {table['short_rest_benefits']} / 2"
+        )
+        tabletop_money_status.value = f"Saldo: {table['currency']['gem_pieces']} gem pieces"
+        tabletop_dice_history.controls = [
+            ft.Text(
+                f"{item['expression']} ({item['mode']}): {item['dice']} = {item['total']}",
+                size=12, color="#8EA3B0",
+            ) for item in table["dice_history"][:5]
+        ]
+        tabletop_money_history.controls = [
+            ft.Text(f"{item['delta']:+d} gp — {item['reason']}", size=12, color="#8EA3B0")
+            for item in table["currency"]["transactions"][:5]
+        ]
+
+    def tabletop_action(operation, message):
+        update_state_from_controls()
+        try:
+            result = operation()
+        except (ValueError, TypeError, KeyError, IndexError) as exc:
+            tabletop_notice(exc)
+            return
+        hp_current_tf.value = str(state.get("current_hp", 0))
+        hp_temp_tf.value = str(state.get("temp_hp", 0))
+        refresh_tabletop()
+        page.update()
+        if message:
+            tabletop_notice(message(result) if callable(message) else message)
+
+    def tabletop_roll_action(_=None):
+        def operation():
+            value = record_roll(
+                state, tabletop_dice_expression.value or "1d20",
+                tabletop_roll_mode.value or "normal",
+            )
+            tabletop_dice_result.value = (
+                f"{value['dice']} {value['modifier']:+d} = {value['total']}"
+            )
+            return value
+        tabletop_action(operation, "")
+
+    def tabletop_hp_action(kind):
+        def operation():
+            amount = int(tabletop_hp_amount.value or "0")
+            return apply_damage(state, amount) if kind == "damage" else tabletop_heal(state, amount)
+        tabletop_action(operation, "")
+
+    def tabletop_condition_action(key=None):
+        name = key or tabletop_condition.value
+        tabletop_action(lambda: toggle_condition(state, name), "")
+
+    def tabletop_death_action(kind):
+        tabletop_action(lambda: death_save(state, kind), "")
+
+    def tabletop_hit_die_action(_=None):
+        def operation():
+            selected = get_selected(classes, class_dd.value)
+            hit_die_value_from_class = selected.get("hit_die", "") if selected else ""
+            sides = hit_die_value(hit_die_value_from_class)
+            if sides not in (6, 8, 10, 12):
+                raise ValueError("Selecciona una clase con dado de golpe documentado")
+            used = table_state(state)["hit_dice_used"]
+            if used >= max(1, int(state.get("level") or 1)):
+                raise ValueError("No quedan dados de golpe disponibles")
+            value = roll_dice(f"1d{sides}")["total"]
+            constitution_modifier = ability_modifier(int(state.get("abilities", {}).get("con", 10)))
+            actual_heal = tabletop_heal(state, max(1, value + constitution_modifier))
+            spend_hit_die(state)
+            return {"roll": value, "heal": actual_heal}
+        tabletop_action(operation, lambda result: (
+            f"Dado: {result['roll']}; PV recuperados: {result['heal']}"
+        ))
+
+    def tabletop_rest_action(kind):
+        def operation():
+            if kind == "long" and not tabletop_rest_confirm.value:
+                raise ValueError("Confirma cinco días de descanso en un lugar seguro")
+            result = take_rest(state, kind)
+            if kind == "long":
+                tabletop_rest_confirm.value = False
+                # Las condiciones y recursos especiales no se borran ni reinician sin reglas.
+            return result
+        tabletop_action(operation, "Descanso registrado; revisar recuperación de recursos de clase manualmente.")
+
+    def tabletop_money_action(kind):
+        def operation():
+            amount = int(tabletop_gems_amount.value or "0")
+            return change_gems(
+                state, amount if kind == "income" else -amount,
+                tabletop_gems_note.value or "",
+            )
+        tabletop_action(operation, "")
+
+    def refresh_progression():
+        entries = state.get("progression_log") or []
+        choices = state.get("progression_decisions") or []
+        progression_log_column.controls = [
+            ft.Text(f"Nv. {row.get('from')} → {row.get('to')}: PV +{row.get('hp_gain')}",
+                    size=12, color="#8EA3B0")
+            for row in entries[-6:][::-1] if isinstance(row, dict)
+        ] + [
+            ft.Text(f"Decisión (nv. {row.get('level')}): {row.get('description')}",
+                    size=12, color="#8EA3B0")
+            for row in choices[-6:][::-1] if isinstance(row, dict)
+        ]
+        if not progression_log_column.controls:
+            progression_log_column.controls = [ft.Text("Sin progresiones registradas.")]
+
+    def progression_get_class():
+        selected = get_selected(classes, class_dd.value)
+        if not selected:
+            raise ValueError("Selecciona primero una clase.")
+        return selected
+
+    def progression_parameters():
+        method = progression_hp_method.value or "average"
+        raw = (progression_hp_roll.value or "").strip()
+        if method == "average":
+            return method, None
+        if not raw or not re.fullmatch(r"[0-9]{1,3}", raw):
+            raise ValueError("Indica un número entero para la tirada o incremento.")
+        return method, int(raw)
+
+    def progression_preview_action(_=None):
+        update_state_from_controls()
+        try:
+            method, roll_value = progression_parameters()
+            proposal = preview_level_up(state, progression_get_class(), method, roll_value)
+        except (ValueError, TypeError) as exc:
+            progression_preview["value"] = None
+            progression_confirm.value = False
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        progression_preview["value"] = proposal
+        progression_confirm.value = False
+        pending = "\n".join(f"- {item}" for item in proposal["pending"])
+        progression_preview_text.value = (
+            f"### Nivel {proposal['from_level']} → {proposal['to_level']}\n"
+            f"PV máximos: {proposal['max_hp_before']} → {proposal['max_hp_after']} "
+            f"(+{proposal['hp_gain']})  \n"
+            f"Bonificación de competencia: +{proposal['proficiency_before']} "
+            f"→ +{proposal['proficiency_after']}  \n"
+            f"**Elecciones o revisiones pendientes:**\n{pending}"
+        )
+        page.update()
+
+    def progression_apply_action(_=None):
+        if not progression_confirm.value or progression_preview["value"] is None:
+            page.snack_bar = ft.SnackBar(ft.Text("Previsualiza y confirma antes de aplicar."))
+            page.snack_bar.open = True
+            page.update()
+            return
+        update_state_from_controls()
+        try:
+            method, roll_value = progression_parameters()
+            new_preview = preview_level_up(state, progression_get_class(), method, roll_value)
+            if new_preview != progression_preview["value"]:
+                raise ValueError("La ficha o el método cambiaron: genera una nueva vista previa.")
+            result = apply_level_up(state, progression_get_class(), method, roll_value)
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        level_dd.value = str(result["to_level"])
+        hp_max_tf.value = str(state["max_hp"])
+        hp_current_tf.value = str(state["current_hp"])
+        progression_preview["value"] = None
+        progression_confirm.value = False
+        progression_preview_text.value = "Nivel aplicado. Revisa elecciones pendientes antes de guardar."
+        refresh_all()
+        page.update()
+
+    def progression_initialize_hp(_=None):
+        update_state_from_controls()
+        try:
+            points = initialize_hit_points(state, progression_get_class())
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        hp_max_tf.value = hp_current_tf.value = str(points)
+        progression_preview["value"] = None
+        refresh_all()
+        page.update()
+
+    def progression_record_choice(_=None):
+        update_state_from_controls()
+        try:
+            choose_progression_note(state, progression_note_tf.value)
+        except (ValueError, TypeError) as exc:
+            page.snack_bar = ft.SnackBar(ft.Text(str(exc)))
+            page.snack_bar.open = True
+            page.update()
+            return
+        progression_note_tf.value = ""
+        refresh_progression()
+        page.update()
+
     def refresh_all(_=None):
+        refresh_change_history()
+        refresh_progression()
+        refresh_tabletop()
         refresh_identity()
         refresh_stats()
         refresh_skill_guide()
@@ -10127,6 +10670,31 @@ td:nth-child(3) {{
         expand=True,
     )
 
+    progression_tab = ft.Column(
+        expand=True, scroll=ft.ScrollMode.AUTO, spacing=12,
+        controls=[
+            panel("Asistente de subida de nivel", [
+                ft.Text("Una subida por confirmación; nunca modifica la ficha al previsualizar.",
+                        color="#8EA3B0"),
+                ft.Row([progression_hp_method, progression_hp_roll,
+                        ft.Button(content="Vista previa", on_click=progression_preview_action)], wrap=True),
+                progression_preview_text, progression_confirm,
+                ft.Row([
+                    ft.Button(content="Aplicar nivel y PV", on_click=progression_apply_action),
+                    ft.Button(content="PV iniciales (solo nivel 1, si están vacíos)",
+                              on_click=progression_initialize_hp),
+                ], wrap=True),
+                ft.Text("Dotes, rasgos, subclases y hechizos sin datos completos: revisar y registrar.",
+                        color="#8EA3B0", size=12),
+            ]),
+            panel("Decisiones y seguimiento", [
+                ft.Row([progression_note_tf,
+                        ft.Button(content="Registrar elección", on_click=progression_record_choice)], wrap=True),
+                progression_log_column,
+            ]),
+        ],
+    )
+
     evolutionist_tab = ft.Row(
         [
             panel("Evolutionist", [
@@ -10237,6 +10805,20 @@ td:nth-child(3) {{
     export_url_text = ft.Text("", color="#8EA3B0", selectable=True)
     pdf_open_btn = ft.Button(content="Intentar abrir último archivo", on_click=open_last_pdf, visible=False)
 
+    change_history_box = ft.Column(spacing=5, scroll=ft.ScrollMode.AUTO)
+    glossary_info = ft.Markdown(glossary_markdown(), selectable=True)
+
+    def refresh_change_history():
+        changes = state.get("change_history") or []
+        change_history_box.controls = [
+            ft.Text(
+                f"{entry.get('at', '—')} · {entry.get('source', 'guardado')} · "
+                f"{', '.join(entry.get('fields', []))}",
+                size=12, color="#8EA3B0",
+            )
+            for entry in changes[:15] if isinstance(entry, dict)
+        ] or [ft.Text("Sin cambios registrados.")]
+
     notes_tab = ft.Row(
         [
             panel("Notas", [notes_tf], expand=True),
@@ -10246,10 +10828,16 @@ td:nth-child(3) {{
                 ft.Button(content="Exportar TXT", on_click=export_character_txt),
                 ft.Button(content="Exportar HTML", on_click=export_character_html),
                 ft.Button(content="Exportar PDF", on_click=export_character_pdf),
+                ft.Button(content="Ficha solo lectura HTML", on_click=export_character_readonly),
                 pdf_open_btn,
                 export_link_md,
                 export_url_text,
                 pdf_download_status,
+                ft.Divider(),
+                ft.Text("Historial de cambios", size=15, color="#FF3B7F"),
+                change_history_box,
+                ft.Divider(),
+                glossary_info,
                 ft.Divider(),
                 ft.Text("Cada exportación se abre en una nueva pestaña y queda respaldada en exports/ y assets/downloads/.", color="#8EA3B0"),
             ], expand=True),
@@ -10282,14 +10870,83 @@ td:nth-child(3) {{
                 rules_info,
                 ft.Divider(),
                 ft.Text("Control rápido removido", size=16, color="#FF3B7F"),
-                ft.Text("La zona de magic items / edge die / resurrection era la que generaba el cuadro gris en esta vista. La lógica sigue existiendo internamente, pero la vista queda limpia por ahora.", color="#8EA3B0"),
+                ft.Text("Reglas y objetos mágicos configurables por campaña.", color="#8EA3B0"),
+                ft.Row([
+                    ft.Button(content="Cargar reglas de campaña", on_click=load_campaign_rule_controls),
+                    ft.Button(content="Guardar reglas de campaña", on_click=save_campaign_rule_controls),
+                ], wrap=True),
+                campaign_rules_status,
+                ft.Column(controls=list(rule_toggle_controls.values()), spacing=4),
+                ft.Divider(),
+                magic_slots_text, magic_item_warnings,
+                ft.Row([
+                    magic_item_name, magic_item_rarity, magic_item_attunement,
+                    magic_item_charges_input, magic_item_awaken_input,
+                    ft.Button(content="Agregar objeto", on_click=add_magic_item),
+                ], wrap=True),
+                magic_items_list_box,
+                ft.Row([
+                    magic_item_ritual_confirmation,
+                    ft.Button(content="Recargar cargas (descanso y ritual)", on_click=magic_recharge_action),
+                ], wrap=True),
+                magic_items_summary,
+                ft.Divider(),
+                severed_dc_text, edge_result,
             ], expand=True),
         ],
         expand=True,
     )
 
-    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Módulo Clase", "Stats", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas"]
-    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, class_module_tab, stats_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab]
+    tabletop_tab = ft.Column(
+        expand=True,
+        scroll=ft.ScrollMode.AUTO,
+        spacing=12,
+        controls=[
+            panel("Estado de mesa", [tabletop_status, tabletop_hit_dice_status,
+                ft.Row([tabletop_hp_amount,
+                        ft.Button(content="Aplicar daño", on_click=lambda e: tabletop_hp_action("damage")),
+                        ft.Button(content="Curar", on_click=lambda e: tabletop_hp_action("heal")),
+                        ft.Button(content="Gastar dado de golpe", on_click=tabletop_hit_die_action)], wrap=True),
+                tabletop_death_status,
+                ft.Row([
+                    ft.Button(content="Éxito", on_click=lambda e: tabletop_death_action("success")),
+                    ft.Button(content="Fallo", on_click=lambda e: tabletop_death_action("failure")),
+                    ft.Button(content="Reiniciar salvaciones", on_click=lambda e: tabletop_death_action("reset")),
+                ], wrap=True),
+            ]),
+            panel("Tiradas", [
+                ft.Row([tabletop_dice_expression, tabletop_roll_mode,
+                    ft.Button(content="Tirar", on_click=tabletop_roll_action)], wrap=True),
+                tabletop_dice_result, tabletop_dice_history,
+            ]),
+            panel("Condiciones", [
+                ft.Row([tabletop_condition,
+                    ft.Button(content="Activar / quitar", on_click=lambda e: tabletop_condition_action())], wrap=True),
+                tabletop_conditions_list,
+            ]),
+            panel("Descansos", [
+                tabletop_short_rest_status, tabletop_rest_confirm,
+                ft.Row([
+                    ft.Button(content="Descanso corto (10 min a 8 h)", on_click=lambda e: tabletop_rest_action("short")),
+                    ft.Button(content="Descanso largo (5 días)", on_click=lambda e: tabletop_rest_action("long")),
+                ], wrap=True),
+                ft.Text("Los descansos no reinician recursos especiales sin reglas verificadas.",
+                        color="#8EA3B0", size=12),
+            ]),
+            panel("Economía: gem pieces", [
+                tabletop_money_status,
+                ft.Row([tabletop_gems_amount, tabletop_gems_note,
+                    ft.Button(content="Ingreso", on_click=lambda e: tabletop_money_action("income")),
+                    ft.Button(content="Gasto", on_click=lambda e: tabletop_money_action("expense"))], wrap=True),
+                tabletop_money_history,
+            ]),
+        ],
+    )
+
+    gm_tab = build_gm_tab(page, campaign_dir, CAMPAIGNS_DIR, dd_option)
+
+    tab_labels = ["Identidad", "Flujo", "Builder", "Clase", "Progresión", "Módulo Clase", "Stats", "Mesa", "Armas", "Equipo", "Hechizos", "Validación", "Reglas", "Notas", "Director"]
+    tab_contents = [identity_tab, creation_flow_tab, builder_tab, class_auto_tab, progression_tab, class_module_tab, stats_tab, tabletop_tab, weapons_tab, equipment_tab, spells_tab, validation_tab, rules_tab, notes_tab, gm_tab]
 
     try:
         validation_show_ok_chk.on_change = lambda e: (refresh_final_validation(), page.update())
